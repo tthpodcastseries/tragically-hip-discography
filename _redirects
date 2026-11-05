@@ -11,9 +11,16 @@ https://thehiphandbook.com/*  https://thehiphandbook.tthpods.com/:splat  301!
 http://www.thehiphandbook.com/*  https://thehiphandbook.tthpods.com/:splat  301!
 https://www.thehiphandbook.com/*  https://thehiphandbook.tthpods.com/:splat  301!
 /my-shows  /passport.html  200
+# The tour map retired in v6.0: About This Map replaced it. The browser keeps the
+# #play= or #show= part, and About This Map forwards it to the show's page.
+/tour-map  /about-this-map  301!
+/tour-map.html  /about-this-map  301!
 /song/just-another-midnight  /song/another-midnight  301!
 /song  /song.html  200
 /song/*  /404.html  404
+/show/*  /404.html  404
+/venue/*  /404.html  404
+/city/*  /404.html  404
 /scripts/*  /404.html  404!
 /audits/*  /404.html  404!
 /docs/*  /404.html  404!

@@ -1,0 +1,4 @@
+{
+  "note": "Podcast episodes about a single show, listed on that show's page (scripts/build-show-pages.js). jD fills this by hand, since the podcast feed has titles only. Key: the show's setlist.fm id (the end of its setlist.fm address, or the id in an old tour map link). Each episode: { \"title\": \"...\", \"url\": \"https://...\" }. Run node scripts/build-show-pages.js after a change.",
+  "byShow": {}
+}

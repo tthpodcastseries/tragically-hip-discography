@@ -293,11 +293,11 @@
     links.textContent = '';
     if (show.r === 1) {
       const play = el('a', '', 'Play this show');
-      play.href = 'tour-map.html#play=' + show.id;
+      play.href = '/about-this-map#play=' + show.id;
       links.appendChild(play);
     }
-    const map = el('a', '', 'View on map');
-    map.href = 'tour-map.html#show=' + show.id;
+    const map = el('a', '', 'Show page');
+    map.href = '/about-this-map#show=' + show.id;
     links.appendChild(map);
 
     $('biaShareText').textContent = shareText();

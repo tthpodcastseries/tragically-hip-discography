@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About This Map: Every Show by The Tragically Hip - The Hip Handbook</title>
+  <meta name="description" content="Every show by The Tragically Hip, from 1985 to 2022, on one map, with a page for every show, venue, and city: setlists, live recordings, and video.">
+  <meta property="og:title" content="About This Map: Every Show by The Tragically Hip - The Hip Handbook">
+  <meta property="og:description" content="Every show by The Tragically Hip, from 1985 to 2022, on one map, with a page for every show, venue, and city: setlists, live recordings, and video.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://thehiphandbook.tthpods.com/assets-optimized/band/link-preview-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Tragically Hip - The Final Show, Kingston 2016">
+  <meta property="og:url" content="https://thehiphandbook.tthpods.com/about-this-map">
+  <meta property="og:site_name" content="The Hip Handbook">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://thehiphandbook.tthpods.com/about-this-map">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.tthpods.com,forum-portal.tthpods.com" data-do-not-track="true" data-exclude-search="true"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="The Handbook">
+  <meta name="theme-color" content="#0e0b16">
+  <link rel="preconnect" href="https://a.basemaps.cartocdn.com">
+  <link rel="preconnect" href="https://b.basemaps.cartocdn.com">
+  <link rel="preload" href="/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/vendor/leaflet-1.9.4.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/vendor/MarkerCluster-1.5.3.css" integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/vendor/MarkerCluster.Default-1.5.3.css" integrity="sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/shared.css">
+  <link rel="stylesheet" href="/css/about-this-map.css">
+</head>
+<body>
+<script src="/js/tth-member-gate.js"></script>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<header class="page-header">
+  <div class="subtitle">Every Live Show</div>
+  <h1>About This Map</h1>
+  <p class="header-desc">Every show by The Tragically Hip, from 1985 to 2022, with a page for every show, venue, and city.</p>
+  <a href="/" class="back-link">&larr; Home</a>
+</header>
+
+<main id="main-content" class="atm-main">
+  <p class="atm-status" id="atmStatus" role="status">Loading the shows...</p>
+
+  <div class="atm-top">
+    <p class="atm-stats" id="atmStats"></p>
+    <button type="button" class="atm-btn atm-btn-main" id="atmRandom" hidden>🎧 Play a random show</button>
+  </div>
+
+  <section class="atm-map-wrap" aria-label="Map of every venue">
+    <div id="atmMap" class="atm-map"></div>
+    <p class="atm-hint" id="atmHint">Tap a pin for the city, its venues, and its shows. The + and - buttons zoom.</p>
+  </section>
+
+  <section class="atm-search" aria-labelledby="atmSearchHead">
+    <h2 class="atm-heading" id="atmSearchHead">Find a Show</h2>
+    <label class="vh" for="atmQuery">Search by venue, city, or date</label>
+    <input type="search" id="atmQuery" class="atm-input" placeholder="Venue, city, or date" autocomplete="off" spellcheck="false">
+    <p class="atm-count" id="atmCount" role="status" aria-live="polite"></p>
+    <ul class="atm-rows" id="atmResults"></ul>
+  </section>
+
+  <section class="atm-browse" aria-labelledby="atmBrowseHead">
+    <h2 class="atm-heading" id="atmBrowseHead">Browse Every Show</h2>
+    <div class="atm-tabs" role="tablist" aria-label="Browse by">
+      <button type="button" role="tab" id="atmTabYear" aria-controls="atmPanel" aria-selected="true" data-view="year">By Year</button>
+      <button type="button" role="tab" id="atmTabTour" aria-controls="atmPanel" aria-selected="false" data-view="tour" tabindex="-1">By Tour</button>
+      <button type="button" role="tab" id="atmTabPlace" aria-controls="atmPanel" aria-selected="false" data-view="place" tabindex="-1">By Place</button>
+    </div>
+    <div id="atmPanel" role="tabpanel" aria-labelledby="atmTabYear" class="atm-panel"></div>
+  </section>
+
+  <p class="atm-credits">Setlists from <a href="https://www.setlist.fm/setlists/the-tragically-hip-33d6892d.html" target="_blank" rel="noopener">setlist.fm</a>. Show dates from <a href="https://www.hipbase.com" target="_blank" rel="noopener">Hipbase</a> (Lance Robinson). Live recordings from <a href="https://www.thehiparchive.com" target="_blank" rel="noopener">The Tragically Hip Archive</a> (Darrin Cappe). Map by <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> and <a href="https://carto.com/" target="_blank" rel="noopener">CARTO</a>.</p>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="/js/vendor/leaflet-1.9.4.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="/js/vendor/leaflet.markercluster-1.5.3.js" integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous"></script>
+<script src="/js/map-key.js"></script>
+<script src="/js/about-this-map.js"></script>
+<script src="/js/shared-footer.js"></script>
+</body>
+</html>

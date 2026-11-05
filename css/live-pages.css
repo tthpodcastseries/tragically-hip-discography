@@ -1,0 +1,84 @@
+/* live-pages.css - show, venue, and city pages (v6.0, 'Trouble at the Henhouse'), built by
+   scripts/build-show-pages.js. Gold and red are borders and fills only, never text. */
+
+.lp-main { max-width: 760px; margin: 0 auto; padding: 28px 16px 48px; }
+.page-header .header-desc a { color: inherit; text-decoration: underline; text-decoration-color: rgba(204, 162, 60, 0.6); text-underline-offset: 3px; }
+
+.lp-main a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(204, 162, 60, 0.55); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lp-main a:hover { text-decoration-color: var(--gold); }
+.lp-main a:focus-visible, .lp-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lp-muted { color: var(--muted2); font-weight: 400; }
+
+.lp-lede { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+
+/* The facts at the top of a show page */
+.lp-facts { display: grid; gap: 0; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
+.lp-facts > div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.lp-facts > div:first-child { border-top: 0; }
+.lp-facts dt { font-size: 0.72rem; font-weight: 600; color: var(--muted2); text-transform: uppercase; letter-spacing: 1.2px; padding-top: 2px; }
+.lp-facts dd { font-size: 0.9rem; color: var(--text); line-height: 1.45; margin: 0; }
+.lp-note { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin: 0 0 10px; padding-left: 12px; border-left: 2px solid rgba(204, 162, 60, 0.5); }
+
+/* Buttons */
+.lp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.lp-actions-line { margin: 0 0 8px; }
+.lp-btn, .lp-main a.lp-btn {
+  display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: 0.8rem; font-weight: 600;
+  color: var(--text); background: none; text-decoration: none; cursor: pointer;
+  padding: 8px 16px; border: 1px solid rgba(204, 162, 60, 0.45); border-radius: 30px; min-height: 40px;
+}
+.lp-btn:hover, .lp-main a.lp-btn:hover { border-color: var(--gold); background: rgba(204, 162, 60, 0.08); }
+.lp-btn-main { border-color: var(--gold); background: rgba(204, 162, 60, 0.12); }
+.lp-iwt[aria-pressed="true"] { border-color: var(--red); background: rgba(200, 16, 46, 0.18); }
+.lp-iwt-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+.lp-iwt-note a { color: var(--text); }
+
+/* Section headings */
+.lp-heading {
+  font-size: 0.82rem; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 1.5px;
+  margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.lp-set, .lp-year { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; margin: 18px 0 6px; }
+
+/* Setlist */
+.lp-setlist { padding-left: 2.2em; margin: 0; }
+.lp-setlist li { font-size: 0.92rem; color: var(--text); line-height: 1.5; padding: 3px 0; }
+.lp-setlist li::marker { color: var(--muted2); font-size: 0.78rem; }
+.lp-tape { color: var(--muted); }
+.lp-songnote { font-size: 0.76rem; color: var(--muted2); }
+.lp-credit { font-size: 0.76rem; color: var(--muted2); margin-top: 14px; line-height: 1.5; }
+.lp-credit a { color: var(--muted) !important; }
+.lp-empty { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+/* Video */
+.lp-videos { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 0; }
+.lp-videos a { display: block; text-decoration: none !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; }
+.lp-videos a:hover { border-color: var(--gold); }
+.lp-videos img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg3); }
+.lp-videos span { display: block; font-size: 0.76rem; color: var(--muted); line-height: 1.4; padding: 8px 10px; }
+
+/* Lists of shows and venues */
+.lp-list { list-style: none; padding: 0; }
+.lp-list li { font-size: 0.88rem; line-height: 1.5; padding: 4px 0; }
+.lp-cols { columns: 2; column-gap: 24px; }
+.lp-cols li { break-inside: avoid; }
+.lp-shows { list-style: none; padding: 0; }
+.lp-shows li { font-size: 0.88rem; color: var(--text); line-height: 1.5; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); scroll-margin-top: 16px; }
+.lp-shows li:target { background: rgba(204, 162, 60, 0.08); box-shadow: inset 3px 0 0 var(--gold); padding-left: 8px; }
+.lp-nolink { color: var(--muted); }
+.lp-where { margin-left: 4px; }
+.lp-flags { font-size: 0.72rem; color: var(--muted2); margin-left: 6px; }
+.lp-flags::before { content: "·"; margin-right: 6px; }
+
+/* The shows before and after */
+.lp-prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 36px; }
+.lp-prevnext a { display: flex; flex-direction: column; gap: 2px; font-size: 0.84rem; text-decoration: none !important; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; }
+.lp-prevnext a:hover { border-color: rgba(204, 162, 60, 0.6); }
+.lp-prevnext .lp-muted { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+.lp-next { text-align: right; }
+
+@media (max-width: 640px) {
+  .lp-facts > div { grid-template-columns: 1fr; gap: 2px; }
+  .lp-cols { columns: 1; }
+  .lp-btn, .lp-main a.lp-btn { flex: 1 1 100%; justify-content: center; }
+}

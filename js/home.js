@@ -119,7 +119,7 @@ function httpsOnly(u) {
     container.innerHTML = events.map(function(e) {
       var inner = '<span class="otd-year">' + e.year + '</span><span class="otd-desc"><span class="otd-tag otd-tag-' + e.tag + '">' + e.tag + '</span> ' + e.desc + (e.showId ? ' <span class="otd-view">' + (e.hasVideo ? '🎬 ' : '') + 'View show →</span>' : '') + '</span>';
       if (e.showId) {
-        return '<a class="otd-event" href="tour-map.html#show=' + encodeURIComponent(e.showId) + '" title="Open this show on the Interactive Tour Map">' + inner + '</a>';
+        return '<a class="otd-event" href="/about-this-map#show=' + encodeURIComponent(e.showId) + '" title="Open this show\'s page">' + inner + '</a>';
       }
       return '<div class="otd-event">' + inner + '</div>';
     }).join('');
@@ -145,7 +145,7 @@ function httpsOnly(u) {
       document.getElementById('sotdVenue').textContent = pick.venue || 'A show by The Hip';
       document.getElementById('sotdMeta').textContent = [new Date(+pp[2], +pp[1] - 1, +pp[0]).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }), loc, pick.tour, songCount ? songCount + ' songs' : ''].filter(Boolean).join(' \u00b7 ');
       document.getElementById('sotdWhy').textContent = onThisDate.length ? 'Played on this day in ' + pp[2] + '.' : 'Today\'s pick from The Hip Archive.';
-      document.getElementById('sotdPlay').href = 'tour-map.html#play=' + encodeURIComponent(pick.id);
+      document.getElementById('sotdPlay').href = '/about-this-map#play=' + encodeURIComponent(pick.id);
     } else {
       document.getElementById('sotd').hidden = true;
     }
@@ -554,7 +554,7 @@ function httpsOnly(u) {
       playBtn.textContent = '🎧 Play this show';
       playBtn.addEventListener('click', function() {
         document.getElementById('showDetailOverlay').classList.remove('active');
-        window.location.href = 'tour-map.html#play=' + encodeURIComponent(g.id);
+        window.location.href = '/about-this-map#play=' + encodeURIComponent(g.id);
       });
       actions.appendChild(playBtn);
     }
@@ -585,8 +585,8 @@ function httpsOnly(u) {
     // Show on map
     var mapBtn = document.createElement('a');
     mapBtn.className = 'sd-setlist-link';
-    mapBtn.href = 'tour-map.html';
-    mapBtn.textContent = 'View on map';
+    mapBtn.href = '/about-this-map';
+    mapBtn.textContent = 'About This Map';
     actions.appendChild(mapBtn);
 
     document.getElementById('showDetailOverlay').classList.add('active');
@@ -702,7 +702,7 @@ function httpsOnly(u) {
       playBtn.textContent = '\uD83C\uDFA7 Play this show';
       playBtn.addEventListener('click', function() {
         overlay.classList.remove('active');
-        window.location.href = 'tour-map.html#play=' + encodeURIComponent(g.id);
+        window.location.href = '/about-this-map#play=' + encodeURIComponent(g.id);
       });
       slActions.appendChild(playBtn);
     }

@@ -167,9 +167,9 @@
     if (matchedShow && matchedShow.showId) {
       var showLabel = [matchedShow.venue, matchedShow.city].filter(Boolean).join(', ') || 'this show';
       showLinkHtml =
-        '<a class="video-show-link" href="tour-map.html#show=' + esc(matchedShow.showId) + '" ' +
-          'aria-label="View on map: ' + esc(showLabel) + '">' +
-          'View on map &rarr;' +
+        '<a class="video-show-link" href="/about-this-map#show=' + esc(matchedShow.showId) + '" ' +
+          'aria-label="Show page: ' + esc(showLabel) + '">' +
+          'Show page &rarr;' +
         '</a>';
     }
 

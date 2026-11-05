@@ -485,7 +485,7 @@
     const links = $('lbLinks');
     links.textContent = '';
     const show = el('a', '', 'Play the whole show');
-    show.href = 'tour-map.html#play=' + puzzle.id;
+    show.href = '/about-this-map#play=' + puzzle.id;
     show.addEventListener('click', () => track('Little Bones - Whole show'));
     links.appendChild(show);
     const song = el('a', '', 'Song page');

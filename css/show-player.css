@@ -1,0 +1,231 @@
+/* show-player.css - the live recording player on show pages (v6.0). Lifted from css/tour-map.css,
+   which retires with the old tour map. Gold is borders and fills only. */
+.audio-player { --white: #ffffff; --muted: #929292; --bg3: #1a1a1a; }
+/* AUDIO PLAYER */
+.audio-player {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1500;
+  background: rgba(14, 11, 22, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 2px solid var(--gold);
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+}
+.audio-player.active { display: block; }
+.ap-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+.ap-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ap-btn {
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.15s;
+}
+.ap-btn:hover { background: rgba(255,255,255,0.1); }
+.ap-btn svg { width: 20px; height: 20px; }
+.ap-btn-play svg { width: 28px; height: 28px; }
+/* "Tap play to start the show" on iPhone: a gold ring on the play button (audit DEV-04) */
+.ap-btn-play.ap-needs-tap { border-radius: 50%; box-shadow: 0 0 0 2px var(--gold); animation: ap-tap-pulse 1.6s ease-in-out infinite; }
+@keyframes ap-tap-pulse { 50% { box-shadow: 0 0 0 6px rgba(204, 162, 60, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .ap-btn-play.ap-needs-tap { animation: none; } }
+.ap-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.ap-show-title {
+  font-size: 0.7rem;
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ap-track-title {
+  font-size: 0.8rem;
+  color: var(--white);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ap-time {
+  font-size: 0.65rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  min-width: 80px;
+  text-align: right;
+}
+.ap-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px 8px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.ap-close:hover { color: var(--white); }
+.ap-progress-wrap {
+  position: relative;
+  height: 4px;
+  background: var(--bg3);
+  cursor: pointer;
+}
+.ap-progress-bar {
+  height: 100%;
+  background: var(--gold);
+  width: 0%;
+  transition: width 0.2s linear;
+  border-radius: 0 2px 2px 0;
+}
+.ap-progress-wrap:hover { height: 6px; margin-top: -2px; }
+.ap-tracklist {
+  display: none;
+  max-height: 240px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.ap-tracklist.open { display: block; }
+.ap-track-note { padding: 6px 16px; color: var(--muted); font-size: 0.7rem; }
+.ap-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: background 0.15s;
+}
+.ap-track:hover { background: rgba(255,255,255,0.05); }
+.ap-track.active { color: var(--text); background: rgba(204,162,60,0.08); }
+.ap-track-num { width: 20px; text-align: right; font-size: 0.65rem; flex-shrink: 0; }
+.ap-track-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ap-track-dur { font-size: 0.65rem; flex-shrink: 0; }
+.ap-loading {
+  display: none;
+  padding: 20px 16px;
+  text-align: center;
+}
+.ap-loading.active { display: block; }
+.ap-loading-text {
+  font-size: 0.8rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.ap-loading-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.ap-loading-bar {
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.ap-loading-fill {
+  height: 100%;
+  background: var(--gold);
+  width: 0%;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+.ap-volume {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.ap-volume input[type="range"] {
+  position: relative;
+  width: 60px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--bg3);
+  border-radius: 2px;
+  outline: none;
+  pointer-events: all;
+  margin: 0;
+}
+.ap-volume input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+  margin-top: -4px;
+  border: none;
+  pointer-events: all;
+}
+.ap-volume input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: transparent;
+}
+.ap-volume input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+  border: none;
+}
+.ap-volume input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: transparent;
+}
+
+
+/* The seek bar is a real slider laid invisibly over the thin progress line, so
+   a click, a tap, a drag, or the arrow keys all work. It used to pick up the year
+   slider's "pointer-events: none" and ignored clicks (audit A11Y-01). */
+.ap-seek { position: absolute; left: 0; right: 0; top: -10px; width: 100%; height: 24px; margin: 0; opacity: 0; cursor: pointer; pointer-events: auto; z-index: 2; }
+.ap-progress-wrap:has(.ap-seek:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+.ap-track:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+
+@media (max-width: 768px) {
+  .ap-volume { display: none; }
+  .ap-main { gap: 8px; padding: 8px 12px; }
+  .ap-tracklist { max-height: 180px; }
+}
+/* PLAYER ON PHONES (audit FUNC-03): the show and the song get their own full-width
+   row above the buttons, and can wrap to two lines instead of cutting off */
+@media (max-width: 600px) {
+  .ap-main { flex-wrap: wrap; row-gap: 4px; }
+  .ap-info { order: -1; flex: 1 1 100%; }
+  .ap-show-title,
+  .ap-track-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .ap-time { min-width: 0; margin-left: auto; }
+}
+

@@ -10,7 +10,7 @@ const CORE_ASSETS = [
   '/index.html',
   '/discography.html',
   '/links.html',
-  '/tour-map.html',
+  '/about-this-map.html',
   '/player.html',
   '/unplucked-gems.html',
   '/video-for-new-recruits.html',
@@ -56,7 +56,9 @@ const CORE_ASSETS = [
   '/css/home.css',
   '/css/shuffle-machine.css',
   '/css/discography.css',
-  '/css/tour-map.css',
+  '/css/about-this-map.css',
+  '/css/live-pages.css',
+  '/css/show-player.css',
   '/css/player.css',
   '/css/unplucked-gems.css',
   '/css/video-for-new-recruits.css',
@@ -83,7 +85,8 @@ const CORE_ASSETS = [
   '/js/shuffle-machine.js',
   '/js/track-names.js',
   '/js/dialog-a11y.js',
-  '/js/tour-map.js',
+  '/js/about-this-map.js',
+  '/js/show-page.js',
   '/js/tour-map-player.js',
   '/js/player-page.js',
   '/js/forum-invite.js',
@@ -151,8 +154,8 @@ function save(request, response) {
 // still lands in the cache in the background, ready for the next visit.
 const NETWORK_WAIT_MS = 4000;
 
-// Saved pages (audit FUNC-01 / PERF-08). Fans tap the short addresses (/tour-map,
-// /my-shows), the shell above is saved under the file names (/tour-map.html), and a
+// Saved pages (audit FUNC-01 / PERF-08). Fans tap the short addresses (/about-this-map,
+// /my-shows), the shell above is saved under the file names (/about-this-map.html), and a
 // search address (/lyrics?q=...) is the same page. So a page is saved under its address
 // without the ?search part, and looked up under every name it goes by.
 const PAGE_ALIASES = { '/my-shows': '/passport.html', '/song': '/song.html' };
@@ -168,7 +171,7 @@ function pageKeys(pathname) {
   return [...new Set(keys)];
 }
 
-// A copy saved after a redirect (say /tour-map.html -> /tour-map) can't answer a page
+// A copy saved after a redirect (say /about-this-map.html -> /about-this-map) can't answer a page
 // load as it is: the browser refuses it. Hand back a plain copy of it instead.
 function usable(response) {
   if (!response || !response.redirected) return response;

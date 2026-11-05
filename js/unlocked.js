@@ -730,7 +730,7 @@
     });
     if (puzzle.lv) {
       const live = el('a', 'ul-play-btn ul-play-live', 'Live in the Archive');
-      live.href = 'tour-map.html#play=' + puzzle.lv;
+      live.href = '/about-this-map#play=' + puzzle.lv;
       live.addEventListener('click', () => track('Unlocked - Play - live'));
       play.appendChild(live);
     }

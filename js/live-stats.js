@@ -121,7 +121,7 @@
   const renderOneTimers = limit => {
     $('oneTimers').innerHTML = oneTimers.slice(0, limit).map(o =>
       '<li class="detail-row">' + songLink(o.display) +
-      '<div class="detail-meta">Played once - <a href="tour-map.html#show=' + esc(o.p.id) + '">' +
+      '<div class="detail-meta">Played once - <a href="/about-this-map#show=' + esc(o.p.id) + '">' +
       esc(o.p.venue) + (o.p.city ? ', ' + esc(o.p.city) : '') + ' - ' + fmtDate(o.p.d) + ' &rarr;</a></div></li>'
     ).join('');
   };

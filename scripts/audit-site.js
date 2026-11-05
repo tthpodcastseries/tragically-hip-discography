@@ -67,9 +67,11 @@ function existsLocal(ref) {
 }
 
 // ---- 1. Internal refs in HTML pages ----
-// The Radio Show show pages live in podcasts/ (v5.7, scripts/build-podcasts.js)
-const pages = [...fs.readdirSync(ROOT).filter(f => f.endsWith('.html')),
-  ...(fs.existsSync(path.join(ROOT, 'podcasts')) ? fs.readdirSync(path.join(ROOT, 'podcasts')).filter(f => f.endsWith('.html')).map(f => 'podcasts/' + f) : [])];
+// The Radio Show show pages live in podcasts/ (v5.7, scripts/build-podcasts.js); the
+// show, venue, and city pages in show/, venue/, and city/ (v6.0, scripts/build-show-pages.js)
+const pagesIn = dir => fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.html')).map(f => dir + '/' + f) : [];
+const livePages = [...pagesIn('show'), ...pagesIn('venue'), ...pagesIn('city')];
+const pages = [...fs.readdirSync(ROOT).filter(f => f.endsWith('.html')), ...pagesIn('podcasts'), ...livePages];
 const externals = new Set();
 for (const page of pages) {
   const src = fs.readFileSync(path.join(ROOT, page), 'utf8');
@@ -335,6 +337,11 @@ if (stalePages.status !== 0) problems.push(`generated pages (song/*.html, lyrics
 const stalePods = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'build-podcasts.js'), '--check'], { encoding: 'utf8' });
 if (stalePods.status !== 0) problems.push(`podcast pages (podcasts.html, podcasts/*.html) are out of date: ${(stalePods.stderr || stalePods.stdout || '').trim().split('\n').slice(-1)[0]}`);
 
+// Show, venue, and city pages (v6.0): rebuilt whenever shows, setlists, songs, videos, or
+// data/show-episodes.json change
+const staleShows = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'build-show-pages.js'), '--check'], { encoding: 'utf8' });
+if (staleShows.status !== 0) problems.push(`show, venue, and city pages are out of date: ${(staleShows.stderr || staleShows.stdout || '').trim().split('\n').slice(-1)[0]}`);
+
 // song.html is served at /song/<slug>, so a relative link in it points inside /song/
 {
   const src = fs.readFileSync(path.join(ROOT, 'song.html'), 'utf8');
@@ -343,7 +350,7 @@ if (stalePods.status !== 0) problems.push(`podcast pages (podcasts.html, podcast
   }
 }
 
-const pageFiles = [...pages, ...(fs.existsSync(path.join(ROOT, 'song')) ? fs.readdirSync(path.join(ROOT, 'song')).filter(f => f.endsWith('.html')).map(f => 'song/' + f) : [])];
+const pageFiles = [...pages, ...pagesIn('song')];
 const canonicalOf = f => (fs.readFileSync(path.join(ROOT, f), 'utf8').match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
 const sitemapLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
 for (const f of pageFiles) {
@@ -412,7 +419,8 @@ for (const f of pageFiles) {
   inlineChecked++;
   for (const m of html.matchAll(/<script\b([^>]*)>/g)) {
     const attrs = m[1];
-    if (/\bsrc=/.test(attrs) || /type="application\/ld\+json"/.test(attrs)) {
+    // A data block (JSON-LD, or a show page's track list) is never run, so the CSP allows it
+    if (/\bsrc=/.test(attrs) || /type="application\/(?:ld\+)?json"/.test(attrs)) {
       // A CSP source is a whole host, a folder ending in "/", or one exact file (SEC-10)
       const url = ((attrs.match(/src="(https:\/\/[^"?#]+)/) || [])[1]);
       const host = url && url.split('/')[2];

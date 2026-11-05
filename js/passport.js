@@ -199,8 +199,8 @@
       const loc = [s.city, s.state, s.country].filter(Boolean).join(', ');
       const n = (s.songs || []).filter(x => !x.tape && x.name).length;
       const idx = showIdx[s.id];
-      const links = ['<a href="tour-map.html#show=' + esc(s.id) + '">View on map</a>'];
-      if (idx && idx[2]) links.push('<a href="tour-map.html#play=' + esc(s.id) + '">Play this show</a>');
+      const links = ['<a href="/about-this-map#show=' + esc(s.id) + '">Show page</a>'];
+      if (idx && idx[2]) links.push('<a href="/about-this-map#play=' + esc(s.id) + '">Play this show</a>');
       if (s.url) links.push('<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">setlist.fm</a>');
       return '<div class="pp-show"><div>' +
         '<div class="pp-show-date">' + esc(fmtDate(s.date)) + '</div>' +

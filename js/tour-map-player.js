@@ -141,7 +141,7 @@
   // Track lists for every recording, fetched the first time a show is played (audit PERF-04)
   let tracksPromise = null;
   function loadTracks() {
-    if (!tracksPromise) tracksPromise = fetch('data/tour-tracks.json').then(r => {
+    if (!tracksPromise) tracksPromise = fetch('/data/tour-tracks.json').then(r => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     }).catch(e => { tracksPromise = null; throw e; });
