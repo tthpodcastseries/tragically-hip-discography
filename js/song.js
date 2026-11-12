@@ -153,6 +153,18 @@
     $('spSong').hidden = false;
   }
 
+  // One show in a list: the date, where it was, and a link to the show's page
+  function showRow(x) {
+    const li = el('li', 'sp-row');
+    li.appendChild(el('span', 'sp-date', fmtDate(x.iso)));
+    const where = el('span', 'sp-where');
+    where.appendChild(el('b', '', x.venue || placeOf(x)));
+    where.appendChild(el('small', '', [placeOf(x), x.tour].filter(Boolean).join(' - ')));
+    li.appendChild(where);
+    li.appendChild(x.rec ? link('▶ Play', '/about-this-map#play=' + x.id) : link('Show', '/about-this-map#show=' + x.id));
+    return li;
+  }
+
   function renderYears(plays) {
     if (!plays.length) return;
     const counts = {};
@@ -163,7 +175,28 @@
     const box = $('spYears');
     const note = $('spYearNote');
     const busiest = +Object.keys(counts).find(y => counts[y] === max);
+    const hint = 'Busiest year: ' + busiest + ' (' + plural(max, 'play', 'plays') + '). Tap a bar, or pick a year, to see that year\'s shows.';
+    const sel = el('select');
     const say = y => { note.textContent = y + ': ' + (counts[y] ? plural(counts[y], 'play', 'plays') : 'not played'); };
+    // Tapping a bar (or picking a year) lists that year's shows under the chart (v6.0);
+    // tapping the same bar again puts the list away
+    const bars = {};
+    const yearShows = el('ul', 'sp-list sp-yearshows');
+    yearShows.hidden = true;
+    let openYear = null;
+    const pickYear = y => {
+      if (openYear !== null && bars[openYear]) bars[openYear].classList.remove('on');
+      openYear = y === openYear ? null : y;
+      yearShows.textContent = '';
+      yearShows.hidden = true;
+      sel.value = openYear === null ? '' : openYear;
+      if (openYear === null) { note.textContent = hint; return; }
+      bars[y].classList.add('on');
+      say(y);
+      if (!counts[y]) return;
+      plays.filter(x => +x.iso.slice(0, 4) === y).forEach(x => yearShows.appendChild(showRow(x)));
+      yearShows.hidden = false;
+    };
     for (let y = lo; y <= hi; y++) {
       const n = counts[y] || 0;
       // The bars are for mouse and touch; the year picker below does the same job from
@@ -173,8 +206,9 @@
       const bar = el('i');
       bar.style.height = n ? Math.max(4, Math.round(100 * n / max)) + '%' : '';
       b.appendChild(bar);
-      b.addEventListener('click', () => say(y));
-      b.addEventListener('mouseenter', () => say(y));
+      b.addEventListener('click', () => pickYear(y));
+      b.addEventListener('mouseenter', () => { if (openYear === null) say(y); });
+      bars[y] = b;
       box.appendChild(b);
     }
     const axis = el('div', 'sp-axis');
@@ -183,15 +217,15 @@
     const pick = el('div', 'sp-yearpick');
     const lbl = el('label', '', 'Pick a year');
     lbl.setAttribute('for', 'spYearSelect');
-    const sel = el('select');
     sel.id = 'spYearSelect';
     sel.appendChild(new Option('Choose a year', ''));
     for (let y = lo; y <= hi; y++) sel.appendChild(new Option(y + ' - ' + plural(counts[y] || 0, 'play', 'plays'), y));
-    sel.addEventListener('change', () => { if (sel.value) say(+sel.value); });
+    sel.addEventListener('change', () => { if (sel.value) { if (+sel.value !== openYear) pickYear(+sel.value); } else if (openYear !== null) pickYear(openYear); });
     pick.appendChild(lbl);
     pick.appendChild(sel);
     box.parentNode.insertBefore(pick, $('spYearNote'));
-    note.textContent = 'Busiest year: ' + busiest + ' (' + plural(max, 'play', 'plays') + '). Tap a bar, or pick a year below.';
+    note.parentNode.insertBefore(yearShows, note.nextSibling);
+    note.textContent = hint;
     $('spYearsCard').hidden = false;
   }
 
@@ -347,14 +381,7 @@
           list = el('ul', 'sp-list');
           body.appendChild(list);
         }
-        const li = el('li', 'sp-row');
-        li.appendChild(el('span', 'sp-date', fmtDate(x.iso)));
-        const where = el('span', 'sp-where');
-        where.appendChild(el('b', '', x.venue || placeOf(x)));
-        where.appendChild(el('small', '', [placeOf(x), x.tour].filter(Boolean).join(' - ')));
-        li.appendChild(where);
-        li.appendChild(x.rec ? link('▶ Play', '/about-this-map#play=' + x.id) : link('Show', '/about-this-map#show=' + x.id));
-        list.appendChild(li);
+        list.appendChild(showRow(x));
       });
     });
   }

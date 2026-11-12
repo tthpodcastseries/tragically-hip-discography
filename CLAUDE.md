@@ -81,6 +81,7 @@ jD is not a developer. Explain in plain words, lead with problems, show a plan b
 - Privacy: `privacy.html` says what the site keeps and where it goes (Supabase, Umami, Backblaze and the rest). If a change collects anything new or adds an outside service, update that page in the same release and show jD the wording.
 - Outside hosts: any new one (scripts, images, audio, APIs) must be added to the CSP in `_headers`, or it works locally and breaks live. The local preview ignores `_headers` and `_redirects`.
 - Redirects and blocked paths live in `_redirects` only. `netlify.toml` holds the deploy steps (see Deploying).
+- Site menu and search (v6.0): `js/shared-footer.js` puts the search box and the six home-page sections at the top of the `<header>` on every page (wide screens get six buttons, phones one Menu button). Not on the home page, which has its own search and the full menu, or on pages with no `<header>` (404, offline, the membersHIP claim page). The menu list is `SECTIONS` in that file and must match the menu in `index.html`: change both; `audit-site.js` fails if they disagree. The search itself is `js/site-search.js`, shared with the home page. `css/shared.css` holds the menu's space open so nothing jumps (`--site-nav-h`): if the menu's height changes, change that number too.
 - Offline: `service-worker.js` precaches the small shell (`CORE_ASSETS`) and is network-first for pages, CSS, JS and data.
 - More detail: `docs/The Hip Handbook - Overview.md`. History: `docs/CHANGELOG.md`.
 

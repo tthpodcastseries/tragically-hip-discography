@@ -36,6 +36,10 @@
 .sp-bar.top i { background: var(--gold); }
 .sp-bar:hover i, .sp-bar:focus-visible i { filter: brightness(1.3); }
 .sp-bar:focus-visible { outline: 1px solid var(--gold); }
+/* The year whose shows are listed under the chart (v6.0) */
+.sp-bar.on { background: rgba(255, 255, 255, 0.1); border-radius: 2px 2px 0 0; }
+.sp-yearshows { margin-top: 10px; border-top: 1px solid var(--border); }
+.sp-yearshows[hidden] { display: none; }
 .sp-axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 0.64rem; color: var(--muted2); }
 .sp-yearnote { min-height: 1.4em; margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
 

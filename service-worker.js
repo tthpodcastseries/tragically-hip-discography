@@ -68,6 +68,7 @@ const CORE_ASSETS = [
   // JS
   '/js/shared-footer.js',
   '/js/clean-address.js',
+  '/js/site-search.js',
   '/js/discography-app.js',
   '/js/live-stats.js',
   '/js/map-key.js',

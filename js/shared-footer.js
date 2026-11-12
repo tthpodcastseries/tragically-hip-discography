@@ -92,6 +92,133 @@
       '<span style="color:#929292;font-size:0.7rem;">' + version + '</span>';
   }
 
+  // ─── Site search and section menu (v6.0) ───
+  // Every page gets the search box and the six sections of the home page at the top of
+  // its header, so nobody has to go Home to find the next thing. Wide screens show six
+  // buttons, each opening its section's pages; phones show one Menu button that opens
+  // all six. css/shared.css holds the space open (header::before), so nothing jumps.
+  // The home page keeps its own search box and full menu, and gets only the search.
+  // SECTIONS mirrors the menu in index.html: scripts/audit-site.js fails if they differ.
+  var SECTIONS = [
+    ['Shuffle', [
+      ['/discography.html#randomSong', 'Random Song', 'Spin one from the catalogue'],
+      ['/about-this-map#play=random', 'Random Live Show', 'Play a live recording']
+    ]],
+    ['Games', [
+      ['/bring-it-all-back.html', 'Daily Setlist Game', 'Bring It All Back'],
+      ['/unlocked.html', 'Daily Lyrics Game', '(Un)Locked in the Trunk of a Car'],
+      ['/little-bones.html', 'Daily Live Clip Game', 'Little Bones'],
+      ['/are-we-family.html', 'Weekly Grouping Game', 'Are We Family'],
+      ['/words-into-birds.html', 'Weekly Crossword', 'Words Into Birds']
+    ]],
+    ['Listen', [
+      ['/discography.html', 'The Discography', 'Music @ Work'],
+      ['/top-40', 'Fan-Ranked Top 40', 'The Tragically Hip Top Forty Countdown'],
+      ['/unplucked-gems.html', 'Unreleased Recordings', 'Unplucked Gems'],
+      ['/podcasts', 'Podcasts', 'Radio Show']
+    ]],
+    ['Live Shows', [
+      ['/about-this-map', 'Every Show, Venue, and City', 'About This Map'],
+      ['/setlists', 'Setlist Explorer', 'Family Band'],
+      ['/my-shows', 'Yer Hip Passport', 'In View'],
+      ['/live-stats.html', 'Live Show Stats', '38 Years Old']
+    ]],
+    ['Watch', [
+      ['/video-for-new-recruits.html', 'Live Concert Videos', 'Video For New Recruits'],
+      ['/music-videos.html', 'Official Music Videos', 'They Shot A Movie Once']
+    ]],
+    ['Dig Deeper', [
+      ['/lyrics', 'Lyrics Search', 'Poets'],
+      ['/links.html', 'Fan Community Links', 'Yer Hip Links']
+    ]]
+  ];
+  var escHtml = function(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var navHost = document.querySelector('body > header:not(.home-header):not(.map-header)');
+  if (navHost) {
+    // A div, not a <nav>: the Discography styles every <nav> in its header as its own
+    var nav = document.createElement('div');
+    nav.className = 'site-nav';
+    nav.setAttribute('role', 'navigation');
+    nav.setAttribute('aria-label', 'Search and sections');
+    nav.innerHTML =
+      '<div class="site-nav-inner">' +
+        '<div class="site-nav-top">' +
+          '<div class="site-nav-search">' +
+            '<input type="text" class="site-nav-input" id="siteSearchInput" data-site-search placeholder="Search songs, lyrics, shows..." autocomplete="off" aria-label="Search songs, lyrics, and shows">' +
+            '<div id="siteSearchDropdown" data-site-search-results></div>' +
+          '</div>' +
+          '<button type="button" class="site-nav-menu-btn" aria-expanded="false" aria-controls="siteNavPanel">Menu</button>' +
+        '</div>' +
+        '<div class="site-nav-tabs">' +
+          SECTIONS.map(function(sec, i) {
+            return '<button type="button" class="site-nav-tab" data-section="' + i + '" aria-expanded="false" aria-controls="siteNavPanel">' + escHtml(sec[0]) + '</button>';
+          }).join('') +
+        '</div>' +
+        '<div class="site-nav-panel" id="siteNavPanel" hidden>' +
+          SECTIONS.map(function(sec, i) {
+            return '<div class="site-nav-group" role="group" aria-label="' + escHtml(sec[0]) + '" data-section="' + i + '">' +
+              '<div class="site-nav-group-title" aria-hidden="true">' + escHtml(sec[0]) + '</div>' +
+              '<div class="site-nav-links">' +
+                sec[1].map(function(l) {
+                  return '<a class="site-nav-link" href="' + escHtml(l[0]) + '">' + escHtml(l[1]) + '<small>' + escHtml(l[2]) + '</small></a>';
+                }).join('') +
+              '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    navHost.insertBefore(nav, navHost.firstChild);
+
+    var navPanel = nav.querySelector('.site-nav-panel');
+    var navButtons = nav.querySelectorAll('.site-nav-tab, .site-nav-menu-btn');
+    var navOpen = null; // the button whose pages are showing
+    var closeNav = function() {
+      navPanel.hidden = true;
+      Array.prototype.forEach.call(navButtons, function(b) { b.setAttribute('aria-expanded', 'false'); });
+      navOpen = null;
+    };
+    // A section button shows that section's pages; the phone's Menu button shows all six
+    var openNav = function(btn) {
+      var want = btn.getAttribute('data-section');
+      Array.prototype.forEach.call(navPanel.querySelectorAll('.site-nav-group'), function(g) {
+        g.hidden = want !== null && g.getAttribute('data-section') !== want;
+      });
+      Array.prototype.forEach.call(navButtons, function(b) { b.setAttribute('aria-expanded', String(b === btn)); });
+      navPanel.hidden = false;
+      navPanel.scrollTop = 0;
+      navOpen = btn;
+    };
+    Array.prototype.forEach.call(navButtons, function(btn) {
+      btn.addEventListener('click', function() { if (navOpen === btn) closeNav(); else openNav(btn); });
+    });
+    document.addEventListener('click', function(e) {
+      if (navOpen && !navPanel.contains(e.target) && !(e.target.closest && e.target.closest('.site-nav-tab, .site-nav-menu-btn'))) closeNav();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && navOpen) { var back = navOpen; closeNav(); back.focus(); }
+    });
+    nav.querySelector('.site-nav-input').addEventListener('focus', closeNav);
+    // A link to the page the fan is already on, with a new #link (Random Song from the
+    // Discography): page scripts read the link once, on load, so load the page again
+    navPanel.addEventListener('click', function(e) {
+      var a = e.target.closest ? e.target.closest('a.site-nav-link') : null;
+      if (!a) return;
+      var clean = function(p) { return p.replace(/\.html$/, '').replace(/\/$/, ''); };
+      if (a.hash && clean(a.pathname) === clean(location.pathname)) {
+        e.preventDefault();
+        location.hash = a.hash;
+        location.reload();
+      } else closeNav();
+    });
+  }
+
+  // The search itself (js/site-search.js), for the box above or the home page's own
+  if (document.querySelector('input[data-site-search]')) {
+    var searchScript = document.createElement('script');
+    searchScript.src = '/js/site-search.js';
+    document.body.appendChild(searchScript);
+  }
+
   // Pictures that fail to load (inline onerror until v5.4.17, audit SEC-03):
   // data-onerror="hide" hides the picture, "placeholder" swaps in its data-placeholder text.
   // Error events don't bubble, so this listens in the capture phase.

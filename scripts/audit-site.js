@@ -122,6 +122,22 @@ for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if (!fs.existsSync(path.join(ROOT, p))) problems.push(`sitemap.xml: no local page for -> ${m[1]}`);
 }
 
+// ---- 4b. Site menu (v6.0) ----
+// The menu at the top of every page (SECTIONS in js/shared-footer.js) must have the same
+// headings and the same pages, in the same order, as the home page menu in index.html
+{
+  const abs = h => '/' + h.replace(/^\//, '');
+  const homeMenu = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/<section class="nav-group"[\s\S]*?<\/section>/g)]
+    .map(m => [(m[0].match(/class="nav-group-title"[^>]*>([^<]+)</) || [])[1], [...m[0].matchAll(/<a href="([^"]+)" class="nav-card/g)].map(a => abs(a[1]))]);
+  const src = (fs.readFileSync(path.join(ROOT, 'js/shared-footer.js'), 'utf8').match(/var SECTIONS = (\[[\s\S]*?\n  \]);/) || [])[1];
+  let siteMenu = null;
+  try { siteMenu = new Function('return ' + src)().map(([title, links]) => [title, links.map(l => abs(l[0]))]); } catch (e) { /* reported below */ }
+  if (!siteMenu) problems.push('js/shared-footer.js: could not read SECTIONS (the menu at the top of every page)');
+  else if (JSON.stringify(siteMenu) !== JSON.stringify(homeMenu)) {
+    problems.push('The menu at the top of every page (SECTIONS in js/shared-footer.js) and the home page menu (index.html) list different pages: change both together.\n      home: ' + JSON.stringify(homeMenu) + '\n      menu: ' + JSON.stringify(siteMenu));
+  }
+}
+
 // ---- 5. Data cross-references ----
 const tour = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tth-tour-data.json'), 'utf8'));
 const tourIds = new Set(tour.map(g => g.id));
