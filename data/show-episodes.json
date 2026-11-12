@@ -1,4 +1,119 @@
 {
   "note": "Podcast episodes about a single show, listed on that show's page (scripts/build-show-pages.js). jD fills this by hand, since the podcast feed has titles only. Key: the show's setlist.fm id (the end of its setlist.fm address, or the id in an old tour map link). Each episode: { \"title\": \"...\", \"url\": \"https://...\" }. Run node scripts/build-show-pages.js after a change.",
-  "byShow": {}
+  "byShow": {
+    "4bff077e": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Victoria",
+        "url": "https://redcircle.com/shows/tthtop40/ep/99071e40-9d10-48f8-9b5d-f92416e791c3"
+      }
+    ],
+    "4bff77c6": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Vancouver Night 1",
+        "url": "https://redcircle.com/shows/tthtop40/ep/573fe04b-9e3a-4ab5-9b96-720ee33a03c0"
+      }
+    ],
+    "23ff640f": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Vancouver Night 2",
+        "url": "https://redcircle.com/shows/tthtop40/ep/7cc9891e-fafb-46fa-a7ec-acc492380800"
+      }
+    ],
+    "2bff5ce6": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Edmonton Night 1",
+        "url": "https://redcircle.com/shows/tthtop40/ep/918bd90d-0dfb-42d3-bb53-44d2596f8883"
+      }
+    ],
+    "4bff4f1e": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Edmonton Night 2",
+        "url": "https://redcircle.com/shows/tthtop40/ep/02241b34-372c-4ceb-9783-99fba9219eb0"
+      }
+    ],
+    "3bff40cc": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Calgary Night 1",
+        "url": "https://redcircle.com/shows/tthtop40/ep/2937266e-6c5a-4435-87a8-dcc35b478f37"
+      }
+    ],
+    "13fcb1d9": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Calgary Night 2",
+        "url": "https://redcircle.com/shows/tthtop40/ep/98943c27-bdae-4f56-84d4-a57754be7719"
+      }
+    ],
+    "23fca8b7": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Winnipeg",
+        "url": "https://redcircle.com/shows/tthtop40/ep/bf776e9a-c431-41bc-b605-f73fff1155d3"
+      }
+    ],
+    "13fc956d": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - London",
+        "url": "https://redcircle.com/shows/tthtop40/ep/d9dd6900-3a75-498d-b827-fed013dc5101"
+      }
+    ],
+    "bfc894e": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Toronto Night 1",
+        "url": "https://redcircle.com/shows/tthtop40/ep/ea8fa1cb-fca0-4ff6-9acf-91358a5883e6"
+      }
+    ],
+    "13fcfd6d": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Toronto Night 2",
+        "url": "https://redcircle.com/shows/tthtop40/ep/dea3a0bd-59d1-4941-a666-46fa2241640e"
+      }
+    ],
+    "2bfcf02e": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Toronto Night 3",
+        "url": "https://redcircle.com/shows/tthtop40/ep/807c8d55-47ad-4099-8835-1f5918fc37da"
+      }
+    ],
+    "7bfce2c8": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Hamilton",
+        "url": "https://redcircle.com/shows/tthtop40/ep/fae76ee3-738f-4007-80c8-7140729bb295"
+      }
+    ],
+    "33fcd805": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Ottawa",
+        "url": "https://redcircle.com/shows/tthtop40/ep/7fb753ff-654b-4be4-ab44-3cbae3b7a68b"
+      }
+    ],
+    "43fccf3b": [
+      {
+        "title": "Yer Hipstories: Reflections From The Final Tour - Kingston",
+        "url": "https://redcircle.com/shows/tthtop40/ep/c37eccb0-036d-45d0-827b-08582d3f8bba"
+      },
+      {
+        "title": "Yer Hipstories - Reflections From The Final Tour: August 20th Bathouse Finale",
+        "url": "https://redcircle.com/shows/tthtop40/ep/05f8d5cd-8460-461f-9e6d-51bcfaa28822"
+      },
+      {
+        "title": "That Night in Kingston: Nine Years Later - Live Stream",
+        "url": "https://redcircle.com/shows/tthtop40/ep/cf053452-781f-43e2-914e-5ccd8a26b165"
+      }
+    ],
+    "63fe7e9f": [
+      {
+        "title": "The Tragically Hip Podcast Series - \"March 25th 1995\" a podUMENTARY",
+        "url": "https://redcircle.com/shows/tthtop40/ep/e32e704d-3347-4875-8e68-df5ccba487eb"
+      }
+    ],
+    "5bc24774": [
+      {
+        "title": "Hipstories - Eric Alper & Live Between Us",
+        "url": "https://redcircle.com/shows/tthtop40/ep/3fe3f1ef-fc8b-4b78-970c-cf42a9415de2"
+      },
+      {
+        "title": "Fully & Completely: redux - Live Between Us",
+        "url": "https://redcircle.com/shows/tthtop40/ep/767648de-afb0-4565-91e7-8a9e57bf9c4e"
+      }
+    ]
+  }
 }
