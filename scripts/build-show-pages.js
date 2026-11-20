@@ -179,7 +179,8 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : ''}  <meta pr
   <meta property="og:site_name" content="The Hip Handbook">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="${url}">
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.tthpods.com,forum-portal.tthpods.com" data-do-not-track="true" data-exclude-search="true"></script>
+  <script src="/js/clean-address.js"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.tthpods.com,forum-portal.tthpods.com" data-do-not-track="true" data-before-send="tthCleanAddress"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png">
@@ -488,7 +489,9 @@ const locs = [
 ];
 const smPath = 'sitemap.xml';
 const sm = read(smPath);
-const block = `<!-- shows:start -->\n${locs.map(l => `  <url>\n    <loc>${SITE}${l}</loc>\n    <priority>0.4</priority>\n  </url>`).join('\n')}\n  <!-- shows:end -->`;
+// Dates already in the sitemap are kept; a new address is left undated for build-sitemap-dates.js
+const lastmods = Object.fromEntries([...sm.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
+const block = `<!-- shows:start -->\n${locs.map(l => `  <url>\n    <loc>${SITE}${l}</loc>\n${lastmods[SITE + l] ? `    <lastmod>${lastmods[SITE + l]}</lastmod>\n` : ''}    <priority>0.4</priority>\n  </url>`).join('\n')}\n  <!-- shows:end -->`;
 let newSm;
 if (sm.includes('<!-- shows:start -->')) newSm = sm.replace(/<!-- shows:start -->[\s\S]*?<!-- shows:end -->/, block);
 else newSm = sm.replace('<!-- songs:end -->', '<!-- songs:end -->\n  ' + block);
