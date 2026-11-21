@@ -6,7 +6,7 @@
 // Two checks on data/game-pool.json ('Bring It All Back'), data/trunk-pool.json
 // ('(Un)Locked'), data/clip-pool.json ('Little Bones'), data/family-puzzles.json
 // ('Are We Family', weekly: one puzzle every 7 days) and data/bird-puzzles.json
-// ('Words Into Birds', weekly). Until a game opens its puzzles may
+// ('Words Into Birds', weekly) and data/mystery-pool.json ('Mystery'). Until a game opens its puzzles may
 // still change (nobody has played one); they're listed, and the lock just needs updating.
 //
 // 1. The lock (data/game-schedule-lock.json, committed). It holds each game's start
@@ -103,6 +103,12 @@ const GAMES = [
     // lengths shown after a clue (enum) are a refreshed detail
     name: "'Words Into Birds'", file: 'bird-puzzles.json', jsFile: 'words-into-birds.js', listKey: 'puzzles', step: 7,
     keyOf: p => JSON.stringify([p.rows, p.cols, p.clues.map(c => [c.answer, c.clue, c.row, c.col, c.dir])]), label: p => `the grid with ${p.clues.length} clues, ${p.clues[0].answer} first`,
+    detailNote: () => '',
+  },
+  {
+    // Daily. The puzzle is the word; where it comes from (song, album, note) is a refreshed detail
+    name: "'Mystery'", file: 'mystery-pool.json', jsFile: 'mystery.js', listKey: 'puzzles',
+    keyOf: p => p.w, label: p => `${p.w.length} letters`,
     detailNote: () => '',
   },
 ];

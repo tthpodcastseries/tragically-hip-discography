@@ -127,8 +127,10 @@ for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 // headings and the same pages, in the same order, as the home page menu in index.html
 {
   const abs = h => '/' + h.replace(/^\//, '');
-  const homeMenu = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/<section class="nav-group"[\s\S]*?<\/section>/g)]
-    .map(m => [(m[0].match(/class="nav-group-title"[^>]*>([^<]+)</) || [])[1], [...m[0].matchAll(/<a href="([^"]+)" class="nav-card/g)].map(a => abs(a[1]))]);
+  // Each group runs to the next one (the Shuffle group has sections of its own inside it,
+  // the two shuffle machines, whose plain links stand in until the machines load)
+  const homeMenu = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').split('<section class="nav-group"').slice(1)
+    .map(g => [(g.match(/class="nav-group-title"[^>]*>([^<]+)</) || [])[1], [...g.matchAll(/<a href="([^"]+)" class="(?:sm-fallback )?nav-card/g)].map(a => abs(a[1]))]);
   const src = (fs.readFileSync(path.join(ROOT, 'js/shared-footer.js'), 'utf8').match(/var SECTIONS = (\[[\s\S]*?\n  \]);/) || [])[1];
   let siteMenu = null;
   try { siteMenu = new Function('return ' + src)().map(([title, links]) => [title, links.map(l => abs(l[0]))]); } catch (e) { /* reported below */ }
@@ -324,7 +326,7 @@ for (const page of pages) {
     if (ownEpoch !== epoch) problems.push(`js/games.js: ${id} starts on ${epoch}, but js/${id}.js says ${ownEpoch}`);
     if (ownKey !== key) problems.push(`js/games.js: ${id} reads ${key}, but js/${id}.js saves to ${ownKey}`);
   }
-  if (listed !== 5) problems.push(`js/games.js: found ${listed} games in its list, expected 5`);
+  if (listed !== 6) problems.push(`js/games.js: found ${listed} games in its list, expected 6`);
   // The Games page shows each game inside itself, so the security policy must let the site
   // frame its own pages (v5.11.1: frame-src 'none' blanked every game on the live site, while
   // the local preview, which ignores _headers, looked fine)
@@ -610,7 +612,7 @@ notes.push(`release ${footerVersion}: footer, cache name and changelog checked`)
     .formatToParts(new Date()).forEach(x => { tp[x.type] = +x.value; });
   const torontoToday = Math.floor(Date.UTC(tp.year, tp.month - 1, tp.day) / 86400000);
   // [name, script, data file, list key, days between puzzles]
-  for (const [name, js, file, key, step = 1] of [["'Bring It All Back'", 'bring-it-all-back.js', 'game-pool.json', 'shows'], ["'(Un)Locked'", 'unlocked.js', 'trunk-pool.json', 'puzzles'], ["'Little Bones'", 'little-bones.js', 'clip-pool.json', 'puzzles'], ["'Are We Family'", 'are-we-family.js', 'family-puzzles.json', 'puzzles', 7], ["'Words Into Birds'", 'words-into-birds.js', 'bird-puzzles.json', 'puzzles', 7]]) {
+  for (const [name, js, file, key, step = 1] of [["'Bring It All Back'", 'bring-it-all-back.js', 'game-pool.json', 'shows'], ["'(Un)Locked'", 'unlocked.js', 'trunk-pool.json', 'puzzles'], ["'Little Bones'", 'little-bones.js', 'clip-pool.json', 'puzzles'], ["'Are We Family'", 'are-we-family.js', 'family-puzzles.json', 'puzzles', 7], ["'Words Into Birds'", 'words-into-birds.js', 'bird-puzzles.json', 'puzzles', 7], ["'Mystery'", 'mystery.js', 'mystery-pool.json', 'puzzles']]) {
     const m = fs.readFileSync(path.join(ROOT, 'js', js), 'utf8').match(/const EPOCH = '(\d{4})-(\d{2})-(\d{2})'/);
     if (!m) { problems.push(`js/${js}: could not find EPOCH, so the game schedule run-out check was skipped`); continue; }
     const count = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', file), 'utf8'))[key].length;

@@ -151,7 +151,7 @@
       show: function (item, main, detail, actions) {
         main.textContent = item.venue || item.place;
         detail.textContent = longDate(item.iso) + (item.venue ? ' - ' + item.place : '');
-        var play = el('a', 'sm-link play', 'Play this show'); play.href = 'tour-map.html#play=' + encodeURIComponent(item.id);
+        var play = el('a', 'sm-link play', 'Play this show'); play.href = '/about-this-map#play=' + encodeURIComponent(item.id);
         actions.appendChild(play);
       }
     }

@@ -105,11 +105,12 @@
       ['/about-this-map#play=random', 'Random Live Show', 'Play a live recording']
     ]],
     ['Games', [
-      ['/bring-it-all-back.html', 'Daily Setlist Game', 'Bring It All Back'],
-      ['/unlocked.html', 'Daily Lyrics Game', '(Un)Locked in the Trunk of a Car'],
-      ['/little-bones.html', 'Daily Live Clip Game', 'Little Bones'],
-      ['/are-we-family.html', 'Weekly Grouping Game', 'Are We Family'],
-      ['/words-into-birds.html', 'Weekly Crossword', 'Words Into Birds']
+      ['/games.html#bring-it-all-back', 'Daily Setlist Game', 'Bring It All Back'],
+      ['/games.html#unlocked', 'Daily Lyrics Game', '(Un)Locked in the Trunk of a Car'],
+      ['/games.html#little-bones', 'Daily Live Clip Game', 'Little Bones'],
+      ['/games.html#mystery', 'Daily Word Game', 'Mystery'],
+      ['/games.html#are-we-family', 'Weekly Grouping Game', 'Are We Family'],
+      ['/games.html#words-into-birds', 'Weekly Crossword', 'Words Into Birds']
     ]],
     ['Listen', [
       ['/discography.html', 'The Discography', 'Music @ Work'],

@@ -1,4 +1,4 @@
-// games.js - the Games page (/games, v5.11 'An Inch an Hour'): all five games on one page,
+// games.js - the Games page (/games, v5.11 'An Inch an Hour'): every game on one page (six since v6.0 'Trouble at the Henhouse'),
 // one tab each, so fans can play them in a row without going home in between.
 // Each game runs in its own frame (its own page, its own saved game), stripped down by
 // js/embed-mode.js. A tab's status (Done, Started, New) is read from the game's saved game on
@@ -11,6 +11,7 @@
     { id: 'bring-it-all-back', name: 'Bring It All Back', kind: 'Daily Setlist Game', key: 'tth_bia_v2', epoch: '2026-10-30', step: 1 },
     { id: 'unlocked', name: '(Un)Locked', kind: 'Daily Lyrics Game', key: 'tth_unlocked_v1', epoch: '2026-11-02', step: 1 },
     { id: 'little-bones', name: 'Little Bones', kind: 'Daily Live Clip Game', key: 'tth_littlebones_v1', epoch: '2026-11-16', step: 1 },
+    { id: 'mystery', name: 'Mystery', kind: 'Daily Word Game', key: 'tth_mystery_v1', epoch: '2026-12-01', step: 1 },
     { id: 'are-we-family', name: 'Are We Family', kind: 'Weekly Grouping Game', key: 'tth_family_v1', epoch: '2026-11-21', step: 7 },
     { id: 'words-into-birds', name: 'Words Into Birds', kind: 'Weekly Crossword', key: 'tth_birds_v1', epoch: '2026-11-21', step: 7 }
   ];
@@ -52,7 +53,7 @@
   var tabs = document.createElement('div');
   tabs.className = 'arcade-tabs';
   tabs.setAttribute('role', 'tablist');
-  tabs.setAttribute('aria-label', 'The five games');
+  tabs.setAttribute('aria-label', 'The six games');
   var panels = document.createElement('div');
   panels.className = 'arcade-panels';
 

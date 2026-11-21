@@ -1,0 +1,44 @@
+/* mystery.html - 'Mystery', the daily word game (v6.0).
+   Builds on bring-it-all-back.css (loaded first); only what's new lives here.
+   Gold and red are fills only, never the colour of words (jD, 2026-10-31): gold boxes take
+   Deep Black letters, red boxes white ones. Each colour also has its own mark (a bar for
+   gold, a dot for red), so the boxes read without colour. */
+
+/* The board: six rows, one box a letter. Boxes shrink to fit eight letters on a phone. */
+.my-board { --len: 5; --gap: 6px; display: grid; gap: var(--gap); margin: 14px auto 0; width: 100%; max-width: calc(var(--len) * 62px + (var(--len) - 1) * var(--gap)); }
+.my-row { display: grid; grid-template-columns: repeat(var(--len), 1fr); gap: var(--gap); }
+.my-tile { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 2px solid #2a2a2a; border-radius: 8px; background: #141414; color: #fff; font-size: clamp(1.1rem, 6.2vw, 1.9rem); font-weight: 800; text-transform: uppercase; line-height: 1; user-select: none; }
+.len-7 .my-tile, .len-8 .my-tile { font-size: clamp(1rem, 5vw, 1.6rem); }
+.my-row.current .my-tile { border-color: #3a3546; }
+.my-tile.filled { border-color: #929292; }
+.my-tile.hit { background: var(--gold); border-color: var(--gold); color: #0e0b16; }
+.my-tile.near { background: var(--red); border-color: var(--red); color: #fff; }
+.my-tile.miss { background: #2a2635; border-color: #2a2635; color: #d9d9d9; }
+.my-tile.hit::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 3px; border-radius: 2px; background: #0e0b16; }
+.my-tile.near::after { content: ''; position: absolute; top: 9%; right: 9%; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+
+.my-row.flip .my-tile { animation: my-flip 0.4s ease; }
+@keyframes my-flip { 0% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.my-row.shake { animation: my-shake 0.35s ease; }
+@keyframes my-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .my-row.flip .my-tile, .my-row.shake { animation: none; } }
+
+.my-msg { text-align: center; min-height: 1.4em; }
+
+/* The keyboard */
+.my-keys { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.my-key-row { display: flex; justify-content: center; gap: 5px; }
+.my-key { flex: 1 1 0; max-width: 44px; min-width: 0; height: 52px; padding: 0; border: 1px solid #3a3546; border-radius: 8px; background: #1d1a26; color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.my-key.wide { flex: 1.6 1 0; max-width: 70px; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.my-key:hover:not(:disabled) { border-color: var(--gold); }
+.my-key:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.my-key:disabled { cursor: default; }
+.my-key.hit { background: var(--gold); border-color: var(--gold); color: #0e0b16; }
+.my-key.near { background: var(--red); border-color: var(--red); }
+.my-key.miss { background: #141414; border-color: #141414; color: #929292; }
+
+/* The end */
+.my-word { letter-spacing: 0.14em; }
+.my-source a { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.my-source a:hover { color: #fff; }
+.my-dist-h { margin: 14px 0 6px; font-size: 0.74rem; color: var(--muted2); }
