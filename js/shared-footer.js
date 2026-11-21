@@ -114,6 +114,7 @@
     ]],
     ['Listen', [
       ['/discography.html', 'The Discography', 'Music @ Work'],
+      ['/song', 'Songs', 'Every Song'],
       ['/top-40', 'Fan-Ranked Top 40', 'The Tragically Hip Top Forty Countdown'],
       ['/unplucked-gems.html', 'Unreleased Recordings', 'Unplucked Gems'],
       ['/podcasts', 'Podcasts', 'Radio Show']

@@ -181,7 +181,7 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : ''}  <meta pr
   <link rel="canonical" href="${url}">
   <script src="/js/clean-address.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.tthpods.com,forum-portal.tthpods.com" data-do-not-track="true" data-before-send="tthCleanAddress"></script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍁</text></svg>">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -321,7 +321,7 @@ function showPage(g, idx) {
 
   const actions = [];
   if (tracks.length) actions.push(`<button type="button" class="lp-btn lp-btn-main" id="lpPlay">🎧 Play this show <span class="lp-muted">(${tracks.length} track${tracks.length === 1 ? '' : 's'})</span></button>`);
-  if (/^https:\/\//.test(g.archiveUrl || '')) actions.push(`<a class="lp-btn" href="${esc(g.archiveUrl)}" target="_blank" rel="noopener">Download it from The Tragically Hip Archive</a>`);
+  if (/^https:\/\//.test(g.archiveUrl || '')) actions.push(`<a class="lp-btn" href="${esc(g.archiveUrl)}" target="_blank" rel="noopener">Download it from The Hip Archive</a>`);
   actions.push(`<button type="button" class="lp-btn lp-iwt" id="lpIwt" aria-pressed="false" data-show="${esc(g.id)}">I Was There</button>`);
 
   const slUrl = /^https:\/\//.test((sl && sl.url) || g.setlistUrl || '') ? ((sl && sl.url) || g.setlistUrl) : '';
