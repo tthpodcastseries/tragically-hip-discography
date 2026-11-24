@@ -46,6 +46,8 @@ header h1 {
 /* ON THIS DAY */
 .on-this-day { max-width: 600px; margin: 24px auto 0; padding: 16px 20px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); text-align: left; }
 .on-this-day[hidden] { display: none; }
+.otd-whole-day { display: block; margin-top: 12px; text-align: center; font-size: 0.82rem; font-weight: 600; color: var(--muted); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.otd-whole-day:hover { color: var(--text); }
 /* Room for a typical day's events while they load, so the page below doesn't jump (audit PERF-06) */
 .otd-loading #onThisDayEvents { min-height: 220px; }
 .on-this-day-header { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; font-size: 0.82rem; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: 1.5px; }

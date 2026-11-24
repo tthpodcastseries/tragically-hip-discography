@@ -1,0 +1,177 @@
+{
+  "_about": "Hand-checked facts for On This Day (the Handbook's /on-this-day page and the Mac widget): jD's rulings, November 23 and 24, 2026, moved here from the widget project on November 24, 2026 so both read one file. scripts/build-on-this-day.js turns them, with the Handbook's own data, into data/on-this-day/01.json to 12.json. Edit here, then run that script.",
+  "releaseDateOverrides": {
+    "The Tragically Hip": "December 15, 1987"
+  },
+  "birthdays": [
+    {
+      "name": "Gord Downie",
+      "month": 2,
+      "day": 6,
+      "year": 1964,
+      "text": "Gord Downie would have been {age} today."
+    },
+    {
+      "name": "Gord Sinclair",
+      "month": 11,
+      "day": 19,
+      "text": "Happy birthday, Gord Sinclair."
+    },
+    {
+      "name": "Robby Baker",
+      "month": 4,
+      "day": 12,
+      "text": "Happy birthday, Robby Baker."
+    },
+    {
+      "name": "Paul Langlois",
+      "month": 8,
+      "day": 23,
+      "text": "Happy birthday, Paul Langlois."
+    },
+    {
+      "name": "Johnny Fay",
+      "month": 7,
+      "day": 7,
+      "text": "Happy birthday, Johnny Fay."
+    }
+  ],
+  "awards": [
+    {
+      "date": "1990-03-18",
+      "text": "JUNO Award for Most Promising Group of the Year.",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_1990"
+    },
+    {
+      "date": "1991-03-03",
+      "text": "JUNO Award for Canadian Entertainer of the Year.",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_1991"
+    },
+    {
+      "date": "1993-03-21",
+      "text": "JUNO Award for Canadian Entertainer of the Year.",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_1993"
+    },
+    {
+      "date": "1995-03-26",
+      "text": "JUNO Awards for Entertainer of the Year and Group of the Year.",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_1995"
+    },
+    {
+      "date": "1997-03-09",
+      "text": "JUNO Awards for Group of the Year, Album of the Year, and Rock Album of the Year (\"Trouble at the Henhouse\").",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_1997"
+    },
+    {
+      "date": "1999-03-07",
+      "text": "JUNO Awards for Best Rock Album and Best Album Design (\"Phantom Power\").",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_1999"
+    },
+    {
+      "date": "2006-05-24",
+      "text": "Honorary fellowship from The Royal Conservatory of Music.",
+      "source": "https://en.wikipedia.org/wiki/The_Tragically_Hip"
+    },
+    {
+      "date": "2017-04-01",
+      "text": "JUNO Award for Rock Album of the Year (\"Man Machine Poem\").",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_2017"
+    },
+    {
+      "date": "2017-04-01",
+      "text": "Gord Downie: JUNO Award for Adult Alternative Album of the Year (\"Secret Path\").",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_2017"
+    },
+    {
+      "date": "2017-06-15",
+      "text": "All five members appointed to the Order of Canada.",
+      "source": "https://en.wikipedia.org/wiki/The_Tragically_Hip"
+    },
+    {
+      "date": "2018-03-25",
+      "text": "Gord Downie: JUNO Award for Artist of the Year.",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_2018"
+    },
+    {
+      "date": "2021-06-06",
+      "text": "JUNO Humanitarian Award.",
+      "source": "https://en.wikipedia.org/wiki/Juno_Awards_of_2021"
+    }
+  ],
+  "remembering": [
+    {
+      "month": 10,
+      "day": 17,
+      "year": 2017,
+      "_note": "Gord Downie's passing: tagged Remembering, never Notable Factoid (jD, November 23, 2026)"
+    }
+  ],
+  "launches": [
+    {
+      "date": "2027-05-21",
+      "text": "podList 8 - Pod Between Us arrives.",
+      "detail": "A one-off special"
+    }
+  ],
+  "_albumLinks": "Exact album links for the Listen button, copied from The Hip Handbook's js/discography-app.js (appleMusicAlbumURLs and spotifyAlbumURLs) on November 24, 2026. The Handbook checked each one against Apple's and Spotify's catalogues (Apple: Canadian store, October 31, 2026). From the Vault Vol. 1 to 5 aren't on Apple Music, so with Apple Music picked they get no Listen button. If the Handbook's lists change, copy them here again, then run node scripts/build-data.js.",
+  "albumLinks": {
+    "apple": {
+      "Up to Here": "https://music.apple.com/ca/album/up-to-here/1440842642",
+      "Road Apples": "https://music.apple.com/ca/album/road-apples/1440845275",
+      "Fully Completely": "https://music.apple.com/ca/album/fully-completely/1469548485",
+      "Day for Night": "https://music.apple.com/ca/album/day-for-night/1440826552",
+      "Trouble at the Henhouse": "https://music.apple.com/ca/album/trouble-at-the-henhouse/1440855998",
+      "Phantom Power": "https://music.apple.com/ca/album/phantom-power/1440826990",
+      "Music @ Work": "https://music.apple.com/ca/album/music-work/1440829579",
+      "In Violet Light": "https://music.apple.com/ca/album/in-violet-light/1469546313",
+      "In Between Evolution": "https://music.apple.com/ca/album/in-between-evolution/1440828991",
+      "World Container": "https://music.apple.com/ca/album/world-container/1443560147",
+      "We Are the Same": "https://music.apple.com/ca/album/we-are-the-same/1440831279",
+      "Now for Plan A": "https://music.apple.com/ca/album/now-for-plan-a/1442445847",
+      "Man Machine Poem": "https://music.apple.com/ca/album/man-machine-poem/1444160103",
+      "Live Between Us": "https://music.apple.com/ca/album/live-between-us/1440844264",
+      "Live at the Roxy": "https://music.apple.com/ca/album/live-at-the-roxy/1621335855",
+      "That Night in Toronto": "https://music.apple.com/ca/album/that-night-in-toronto-live/1440776402",
+      "Yer Favourites": "https://music.apple.com/ca/album/yer-favourites/1440817057",
+      "Fully Completely Box Set": "https://music.apple.com/ca/album/fully-completely-deluxe-version/1422703267",
+      "Up to Here Box Set": "https://music.apple.com/ca/album/up-to-here-deluxe/1750989687",
+      "Phantom Power Box Set": "https://music.apple.com/ca/album/phantom-power-deluxe/1704043571",
+      "The Tragically Hip": "https://music.apple.com/ca/album/the-tragically-hip-ep/1440827504",
+      "Saskadelphia": "https://music.apple.com/ca/album/saskadelphia-ep/1566475818",
+      "From the Vault: Vol. 6 - Cleveland 1996": "https://music.apple.com/ca/album/live-from-the-vault-volume-6-the-odeon-cleveland/6766691195",
+      "Road Apples Box Set": "https://music.apple.com/ca/album/road-apples-deluxe/1585698841",
+      "Live July 22 - August 20, 2016": "https://music.apple.com/ca/album/live-july-22-august-20-2016/6766353779"
+    },
+    "spotify": {
+      "Up to Here": "https://open.spotify.com/album/4gmKiB0dtmPWjzbDM5N7Jv",
+      "Road Apples": "https://open.spotify.com/album/2QNTZHxK2b7QAHiKbZZHzz",
+      "Fully Completely": "https://open.spotify.com/album/60peDyBYVk0DWanN2GPxhO",
+      "Day for Night": "https://open.spotify.com/album/3qtWDY2yl7NGrpCYqxrUt6",
+      "Trouble at the Henhouse": "https://open.spotify.com/album/5mMBYPBUI6jHW40ASk1ekn",
+      "Phantom Power": "https://open.spotify.com/album/3HWQXn3dGZPSnIhVkvHIOz",
+      "Music @ Work": "https://open.spotify.com/album/33aItQcQU8wZdqj25tfnwP",
+      "In Violet Light": "https://open.spotify.com/album/6ELgeslYai1AYmzrehK2vn",
+      "In Between Evolution": "https://open.spotify.com/album/4gasnW501ssEcS9bX3UVel",
+      "World Container": "https://open.spotify.com/album/4EMDD5Pi0mPIHQB3sGPUW0",
+      "We Are the Same": "https://open.spotify.com/album/7mMiw4UfyLUXO500JB31ye",
+      "Now for Plan A": "https://open.spotify.com/album/58DjhjESh15Ms8pJu2yjUB",
+      "Man Machine Poem": "https://open.spotify.com/album/7n8zDZnmmoo7OZv3OkdR7u",
+      "Live Between Us": "https://open.spotify.com/album/4TDw74VAtcfQgE7Db59sqt",
+      "Live at the Roxy": "https://open.spotify.com/album/3FSeD7FOkS9u8tgy1xk8tB",
+      "From the Vault: Vol. 1 - Halifax 1995": "https://open.spotify.com/album/5W2ractcP5gBYBFF4XjUuu",
+      "From the Vault: Vol. 2 - Austin 2002": "https://open.spotify.com/album/1cuAGadCZ7eiygNMbOAUdl",
+      "From the Vault: Vol. 3 - Hamilton 2007": "https://open.spotify.com/album/1OvgkveMKDrtitpJLscIxs",
+      "From the Vault: Vol. 4 - Brussels 1994": "https://open.spotify.com/album/2Ckj5o0evvJE0oimf3Tvj4",
+      "From the Vault: Vol. 5 - Los Angeles 2004": "https://open.spotify.com/album/0Ef5LyxsEYepSROsnutNLz",
+      "From the Vault: Vol. 6 - Cleveland 1996": "https://open.spotify.com/album/2jfMAO4b28AFjEQJaRMvYy",
+      "That Night in Toronto": "https://open.spotify.com/album/2FI07Cg55A8xTuowS3uprb",
+      "Yer Favourites": "https://open.spotify.com/album/6tcv9H1TNubc9o0gy2eIAG",
+      "Fully Completely Box Set": "https://open.spotify.com/album/6dWzo61hYvRtiKDblfwU4C",
+      "Road Apples Box Set": "https://open.spotify.com/album/6DZzcs4OnSsyUWIWb3TnSA",
+      "Phantom Power Box Set": "https://open.spotify.com/album/1HSX49MRRoXiT8DCN2xTet",
+      "Up to Here Box Set": "https://open.spotify.com/album/5548ROx9ZxjJ2iXCq9DLI6",
+      "The Tragically Hip": "https://open.spotify.com/album/40agYF5r1Q9nra0qu8qPSs",
+      "Saskadelphia": "https://open.spotify.com/album/4K4TmKxqAJLQfsIuwb7per"
+    }
+  }
+}

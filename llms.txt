@@ -29,6 +29,7 @@ The Tragically Hip formed in Kingston, Ontario in 1984: Gord Downie, Rob Baker, 
 - [Lyrics Search](https://thehiphandbook.tthpods.com/lyrics): find a song from a word or phrase
 - [Setlist Explorer](https://thehiphandbook.tthpods.com/setlists): live shows and appearances by song, venue, city, tour, or year
 - [Live Show Stats](https://thehiphandbook.tthpods.com/live-stats): most-played songs, one-timers, longest gaps, openers, and closers
+- [On This Day](https://thehiphandbook.tthpods.com/on-this-day): any day of the year in The Tragically Hip's history: birthdays, anniversaries, notable factoids, shows (with recordings), and podcast episodes. A day has its own address, like /on-this-day#02-19
 - [Tour Map](https://thehiphandbook.tthpods.com/tour-map): every live show on a map, with recordings where one exists
 - [Live Show Player](https://thehiphandbook.tthpods.com/player): the Tour Map's player in its own small window, so a recording keeps playing while you browse the rest of the site
 - [Fan-Ranked Top 40](https://thehiphandbook.tthpods.com/top-40): the songs fans voted for in the 2025 countdown

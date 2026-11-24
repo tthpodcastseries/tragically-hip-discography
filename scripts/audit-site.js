@@ -352,6 +352,8 @@ for (const page of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
 // Preview robots read the raw HTML, so each route needs its own file with its own tags.
 const stalePages = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'build-seo-pages.js'), '--check'], { encoding: 'utf8' });
 if (stalePages.status !== 0) problems.push(`generated pages (song/*.html, lyrics.html, setlists.html, top-40.html) are out of date: ${(stalePages.stderr || stalePages.stdout || '').trim().split('\n').slice(-1)[0]}`);
+const staleOtd = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'build-on-this-day.js'), '--check'], { encoding: 'utf8' });
+if (staleOtd.status !== 0) problems.push(`data/on-this-day/*.json (the On This Day page) are out of date: ${(staleOtd.stderr || staleOtd.stdout || '').trim().split('\n').slice(-1)[0]}`);
 const stalePods = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'build-podcasts.js'), '--check'], { encoding: 'utf8' });
 if (stalePods.status !== 0) problems.push(`podcast pages (podcasts.html, podcasts/*.html) are out of date: ${(stalePods.stderr || stalePods.stdout || '').trim().split('\n').slice(-1)[0]}`);
 

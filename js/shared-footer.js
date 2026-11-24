@@ -121,6 +121,7 @@
     ]],
     ['Live Shows', [
       ['/about-this-map', 'Every Show, Venue, and City', 'About This Map'],
+      ['/on-this-day', 'Hip History, Every Day', 'On This Day'],
       ['/setlists', 'Setlist Explorer', 'Family Band'],
       ['/my-shows', 'Yer Hip Passport', 'In View'],
       ['/live-stats.html', 'Live Show Stats', '38 Years Old']

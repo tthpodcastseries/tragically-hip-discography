@@ -1,0 +1,60 @@
+/* on-this-day.css - On This Day (/on-this-day). Brand: Poppins; Red and Gold for fills,
+   bars, borders, and dots only, never words. */
+
+.otdp-main { max-width: 640px; margin: 0 auto; padding: 8px 16px 40px; font-family: 'Poppins', sans-serif; }
+
+/* Day picker */
+.otdp-daynav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 4px; }
+.otdp-date { text-align: center; flex: 1; }
+.otdp-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; color: var(--muted2); }
+.otdp-eyebrow::before { content: ''; width: 3px; height: 12px; border-radius: 2px; background: var(--red); }
+.otdp-title { margin: 4px 0 0; font-size: 2rem; font-weight: 700; color: var(--text); line-height: 1.15; }
+.otdp-step { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #3a3a3a; background: transparent; color: var(--muted); font: 600 1.1rem 'Poppins', sans-serif; cursor: pointer; flex: none; }
+.otdp-step:hover { border-color: var(--red); color: var(--text); }
+.otdp-step:focus-visible, .otdp-today:focus-visible, .otdp-choice:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.otdp-today-wrap { text-align: center; margin: 0 0 12px; min-height: 30px; }
+.otdp-today { border: 1px solid #3a3a3a; background: transparent; color: var(--muted); border-radius: 20px; padding: 4px 14px; font: 600 0.8rem 'Poppins', sans-serif; cursor: pointer; }
+.otdp-today:hover { border-color: var(--red); color: var(--text); }
+.otdp-status { text-align: center; color: var(--muted2); font-size: 0.9rem; }
+
+/* Events */
+.otdp-card { position: relative; padding: 14px 16px; margin: 0 0 10px; border-radius: 12px; background: #171322; }
+.otdp-card-live { border: 1px solid var(--red); }
+.otdp-label { display: flex; align-items: center; gap: 8px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 4px; }
+.otdp-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted2); }
+.otdp-dot-birthday { background: #ffffff; }
+.otdp-dot-anniversary { background: var(--red); }
+.otdp-dot-factoid { background: var(--gold); }
+.otdp-dot-remembering { background: var(--muted); }
+.otdp-dot-podcast { background: #646464; }
+.otdp-text { display: block; font-size: 1.05rem; color: var(--text); line-height: 1.4; text-decoration: none; }
+a.otdp-text:hover, a.otdp-show-venue:hover, .otdp-next a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.otdp-detail, .otdp-countdown { font-size: 0.85rem; color: var(--muted2); margin-top: 2px; }
+.otdp-countdown { font-weight: 600; }
+.otdp-listen-btn { display: inline-block; margin-top: 8px; padding: 3px 12px; border: 1px solid var(--red); border-radius: 20px; color: var(--muted); font-size: 0.78rem; font-weight: 600; text-decoration: none; }
+.otdp-listen-btn:hover { color: var(--text); background: var(--red-dim); }
+
+/* Shows */
+.otdp-shows { margin-top: 18px; }
+.otdp-show-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.otdp-show { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.otdp-show-year { flex: none; width: 46px; font-weight: 700; color: var(--text); }
+.otdp-show-body { min-width: 0; }
+.otdp-show-venue { color: var(--text); text-decoration: none; }
+.otdp-show-place { font-size: 0.82rem; color: var(--muted2); }
+.otdp-play { display: inline-block; width: 0; height: 0; margin-left: 7px; border-left: 7px solid var(--red); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; vertical-align: 1px; }
+.otdp-note { font-size: 0.8rem; color: var(--muted2); margin-top: 10px; }
+.otdp-note .otdp-play { margin: 0 4px 0 0; }
+.otdp-empty { font-size: 1.05rem; color: var(--text); text-align: center; margin-top: 18px; }
+.otdp-next { text-align: center; color: var(--muted2); font-size: 0.9rem; }
+.otdp-next a { color: var(--muted); font-weight: 600; text-decoration: none; }
+
+/* Listen on, and installing */
+.otdp-listen, .otdp-install { margin-top: 30px; padding: 16px; border-radius: 12px; background: #171322; }
+.otdp-listen h2, .otdp-install h2 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; color: var(--text); }
+.otdp-listen p, .otdp-install p { margin: 0; font-size: 0.85rem; color: var(--muted2); line-height: 1.5; }
+.otdp-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+@media (max-width: 480px) { .otdp-choices { grid-template-columns: repeat(2, 1fr); } }
+.otdp-choice { min-height: 40px; padding: 6px 8px; border-radius: 8px; border: 1px solid #3a3a3a; background: var(--bg); color: var(--muted); font: 600 0.82rem 'Poppins', sans-serif; cursor: pointer; }
+.otdp-choice:hover { border-color: var(--red); }
+.otdp-choice[aria-checked="true"] { background: var(--red); border-color: var(--red); color: #ffffff; }

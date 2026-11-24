@@ -1,0 +1,18 @@
+{
+  "id": "/on-this-day",
+  "lang": "en",
+  "categories": ["music", "entertainment"],
+  "name": "On This Day - The Hip Handbook",
+  "short_name": "On This Day",
+  "description": "Birthdays, anniversaries, notable factoids, shows, and podcast episodes from The Tragically Hip's history, for every day of the year.",
+  "start_url": "/on-this-day",
+  "scope": "/on-this-day",
+  "display": "standalone",
+  "theme_color": "#0e0b16",
+  "background_color": "#0e0b16",
+  "icons": [
+    { "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

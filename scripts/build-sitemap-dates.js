@@ -45,10 +45,11 @@ const fileOf = loc => {
   return p.slice(1) + '.html';
 };
 
-// The last commit date of every .html file, in one pass (newest commit first)
+// The day each .html file last changed, in one pass (newest commit first). The author date, not
+// the commit date: moving a branch onto a newer main re-stamps every commit, but keeps this.
 const committed = new Map();
 let date = null;
-for (const line of git(['-c', 'core.quotepath=off', 'log', '--format=@%cs', '--name-only', '--', '*.html']).split('\n')) {
+for (const line of git(['-c', 'core.quotepath=off', 'log', '--format=@%as', '--name-only', '--', '*.html']).split('\n')) {
   if (line.startsWith('@')) date = line.slice(1);
   else if (line && !committed.has(line)) committed.set(line, date);
 }
