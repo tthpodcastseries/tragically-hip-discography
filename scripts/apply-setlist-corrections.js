@@ -15,6 +15,7 @@
 //   keepSongs        trim a setlist to the songs that were really played
 //   dateUncertain    adds dateNote; On This Day and the daily game skip these
 //   tour             set the tour name on listed shows
+//   noTour           take a wrong tour name off a show, leaving it with none
 //   removeRecording  detach a Hip Archive recording matched to the wrong show
 //   addRecording     recordings for scripts/add-archive-recordings.js; a "note"
 //                    here becomes the show's recordingNote (shown in the player)
@@ -53,6 +54,10 @@ function fixShow(s, isTourData) {
   }
   if (tourFor[s.id] && s.tour !== tourFor[s.id]) {
     s.tour = tourFor[s.id];
+    if (!isTourData) counts.retoured++;
+  }
+  if ((fix.noTour || {})[s.id] && s.tour) {
+    s.tour = null;
     if (!isTourData) counts.retoured++;
   }
   if (isTourData) {

@@ -29,7 +29,14 @@
     "Day For Night": {
       "ids": ["63fe7223", "73ca8e15", "5bfe037c", "6bfe722e", "73fe7229", "53fe0369", "4bfe0352", "5bf2934c", "7bfe0210", "73fe02f1", "4bcf4352", "73fe02d1", "6bd952c6", "73f5deb5", "43c1e313", "4bc1e312", "7bf5deb4", "63f5deab", "33d100cd", "7bcf82c0", "1bc6ddd8"],
       "why": "Oct-Dec 1994 North American and European legs of the Day for Night tour. Some were untagged, and the five Netherlands shows were tagged Fully Completely Tour."
+    },
+    "Another Roadside Attraction 1995": {
+      "ids": ["63fe72a3", "1bfc8900"],
+      "why": "Thunderbird Stadium, Vancouver, July 13, 1995 (setlist.fm: Day For Night) and Big Valley Park, Craven, July 17, 1995 (setlist.fm: no tour) were festival dates. The Inbreds' gig list labels both Another Roadside Attraction, and the Georgia Straight and Concert Archives agree (jD, 2026-11-24)."
     }
+  },
+  "noTour": {
+    "3f641e3": "Richardson Memorial Stadium, Kingston, Sept 2, 1993: setlist.fm files it under Another Roadside Attraction 1993, but no source lists it with the festival, whose ten dates ran July 16 to August 1, 1993 (jD, 2026-11-24)."
   },
   "removeRecording": {
     "bff811a": "1989-07-01 recording belongs to Molson Park, Barrie (53fc0721).",
