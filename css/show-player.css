@@ -87,6 +87,28 @@
   line-height: 1;
 }
 .ap-close:hover { color: var(--white); }
+/* Keep playing in its own window (v5.13): moves the show to /player, at the same track and
+   second, so it keeps playing while the fan browses. Same button as the Tour Map's. */
+.ap-popout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.ap-popout:hover { background: rgba(255,255,255,0.08); }
+.ap-popout:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.ap-popout svg { width: 14px; height: 14px; flex-shrink: 0; }
 .ap-progress-wrap {
   position: relative;
   height: 4px;
@@ -227,5 +249,7 @@
     line-clamp: 2;
   }
   .ap-time { min-width: 0; margin-left: auto; }
+  /* The pop-out button gets its own full-width row under the buttons */
+  .ap-popout { order: 10; flex: 1 1 100%; justify-content: center; padding: 8px 12px; }
 }
 
