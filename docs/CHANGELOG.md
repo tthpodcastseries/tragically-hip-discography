@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.13.4
+**Titanic Terrarium - Patch** - November 29, 2026
+"Hipeponymous" released November 8, 2005, not November 1 (jD, November 29, 2026), the same day as "Yer Favourites" (fixed in v5.13.3).
+- **Discography:** the box set's release date, in `data/discography.json` and `js/discography-app.js`.
+- **Words Into Birds:** the clue for HIPEPONYMOUS in puzzle No. 7 (January 2, 2027, not yet played) now reads "Box set released November 8, 2005". jD approved the change by puzzle number; the game lock was updated with it (`check-game-schedule.js --update-lock`).
+- Cache bumped to `hh-v5.13.4`; footer label bumped to v5.13.4 (Titanic Terrarium - Patch)
+
 ## v5.13.3
 **Titanic Terrarium - Patch** - November 29, 2026
 Two facts fixed (jD, November 29, 2026), found when the On Shuffle Fact Checker set the Handbook beside its new copy of Hipbase and jD's Shownotes checked facts.

@@ -155,7 +155,7 @@
       "rows": 18, "cols": 14,
       "clues": [
         {"answer":"MIXER","enum":"5","clue":"Desk with a channel for every mic","link":true,"row":0,"col":0,"dir":"across","num":1},
-        {"answer":"HIPEPONYMOUS","enum":"12","clue":"Box set released November 1, 2005","row":3,"col":0,"dir":"across","num":7},
+        {"answer":"HIPEPONYMOUS","enum":"12","clue":"Box set released November 8, 2005","row":3,"col":0,"dir":"across","num":7},
         {"answer":"EVELYN","enum":"6","clue":"Fourth track on the 1987 EP","row":5,"col":6,"dir":"across","num":9},
         {"answer":"MERCH","enum":"5","clue":"Shirts at the side table","link":true,"row":6,"col":0,"dir":"across","num":10},
         {"answer":"BRUSSELS","enum":"8","clue":"City of \"From the Vault: Vol. 4\", recorded December 5, 1994","row":7,"col":6,"dir":"across","num":11},

@@ -332,7 +332,7 @@ const compilationAlbums = [
 ];
 
 const boxSetAlbums = [
-  { num: '01', title: 'Hipeponymous', year: '2005', releaseDate: 'November 1, 2005', type: 'Box Set', img: 'assets-optimized/box-sets/Hipeponymous.webp',
+  { num: '01', title: 'Hipeponymous', year: '2005', releaseDate: 'November 8, 2005', type: 'Box Set', img: 'assets-optimized/box-sets/Hipeponymous.webp',
     gradient: 'linear-gradient(145deg, #1A0020 0%, #3D0048 50%, #0F0012 100%)',
     desc: 'Limited-edition box set featuring the "Yer Favourites" 2-CD compilation, a live concert DVD from the Air Canada Centre (Nov 26, 2004), a complete music video collection, and the "Macroscopic" backstage documentary. Certified Platinum in Canada.',
     junoAwards: ['CD/DVD Artwork Design of the Year (2006)', 'Music DVD of the Year (2006)'],
