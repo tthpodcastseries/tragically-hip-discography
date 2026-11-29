@@ -27,7 +27,7 @@ const studioAlbums = [
   {
     num: '01', title: 'Up to Here', year: '1989', releaseDate: 'September 5, 1989', type: 'Studio', img: 'assets-optimized/studio-albums/Up-to-Here.webp',
     label: 'MCA Records', producer: 'Don Smith',
-    chart: 'No. 9', units: '1M+ (Diamond, Canada)',
+    chart: 'No. 13', units: '1M+ (Diamond, Canada)',
     junoAwards: ['Most Promising Group (1990)'],
     desc: 'Debut full-length, recorded in Memphis. Certified Diamond in Canada. Introduced the band to a national audience and launched four consecutive Canadian radio singles.',
     gradient: 'linear-gradient(145deg, #002040 0%, #003D7A 50%, #001529 100%)',
@@ -162,7 +162,7 @@ const studioAlbums = [
     num: '09', title: 'In Between Evolution', year: '2004', releaseDate: 'June 29, 2004', type: 'Studio', img: 'assets-optimized/studio-albums/In-Between-Evolution.webp',
     label: 'Universal Music Canada', producer: 'Adam Kasper',
     chart: 'No. 1', units: '22,500 (first week)',
-    desc: 'Produced by Adam Kasper (Foo Fighters, Queens of the Stone Age, Pearl Jam). A harder-edged return. Recorded at The Bathouse and The Warehouse Studio, Vancouver.',
+    desc: 'Produced by Adam Kasper (Foo Fighters, Queens of the Stone Age, Pearl Jam). A harder-edged return. Recorded in Seattle, at Studio X (Heart\'s old Bad Animals studio).',
     gradient: 'linear-gradient(145deg, #1A0800 0%, #4A2200 50%, #0F0400 100%)',
     bestRank: 31,
     singles: [
@@ -218,7 +218,7 @@ const studioAlbums = [
     num: '13', title: 'Man Machine Poem', year: '2016', releaseDate: 'June 17, 2016', type: 'Studio', img: 'assets-optimized/studio-albums/Man-Machine-Poem.webp',
     label: 'Universal Music Canada', producer: 'Kevin Drew & Dave Hamelin',
     chart: 'No. 1', units: '20,000 (first week)',
-    desc: 'Final studio album. Recorded following Gord Downie\'s terminal brain cancer diagnosis. The final concert took place August 20, 2016 at K-Rock Centre in Kingston, Ontario - broadcast live on CBC to 11.7 million Canadians.',
+    desc: 'Final studio album. Recorded, mixed, and mastered before Gord Downie\'s terminal brain cancer diagnosis. The final concert took place August 20, 2016 at K-Rock Centre in Kingston, Ontario - broadcast live on CBC to 11.7 million Canadians.',
     gradient: 'linear-gradient(145deg, #08001F 0%, #1A0055 50%, #040010 100%)',
     junoAwards: ['Group of the Year (2017)', 'Rock Album of the Year (2017)'],
     bestRank: 37,
@@ -368,6 +368,7 @@ const epAlbums = [
     singles: [
       { title: 'Small Town Bringdown', rank: 'Road No. 90' },
       { title: 'Highway Girl', rank: 'Road No. 60' },
+      { title: 'Last American Exit', rank: 'Road No. 74' },
     ],
     tracks: ['Small Town Bringdown', 'Last American Exit', 'Killing Time', 'Evelyn', 'Cemetery Sideroad', 'I\'m a Werewolf, Baby', 'Highway Girl', 'All Canadian Surf Club'] },
   { num: '02', title: 'Saskadelphia', year: '2021', releaseDate: 'May 21, 2021', type: 'EP', img: 'assets-optimized/eps/Saskadelphia.webp',

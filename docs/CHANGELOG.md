@@ -1,5 +1,15 @@
 # Changelog
 
+## v5.13.2
+**Titanic Terrarium - Patch** - November 29, 2026
+Four album facts fixed on the Discography page (jD, November 29, 2026), from jD's review of the On Shuffle Fact Checker's checked facts.
+- **"The Tragically Hip" (EP):** three singles, not two. 'Last American Exit' (1988) is the third, after 'Small Town Bringdown' and 'Highway Girl', as Wikipedia lists them.
+- **"Up to Here":** Canadian chart peak is No. 13 (RPM, February 1990), not No. 9, as Wikipedia has it.
+- **"In Between Evolution":** recorded in Seattle, at Studio X (Heart's old Bad Animals studio, renamed in 1997), not The Bathouse and The Warehouse in Vancouver. The Warehouse was "World Container". Michael Barclay's "The Never-Ending Present" (page 257) and Wikipedia agree.
+- **"Man Machine Poem":** recorded, mixed, and mastered before Gord Downie's terminal brain cancer diagnosis, not after it (Barclay, page 356).
+- **How:** `js/discography-app.js`.
+- Cache bumped to `hh-v5.13.2`; footer label bumped to v5.13.2 (Titanic Terrarium - Patch)
+
 ## v5.13.1
 **Titanic Terrarium - Patch** - November 26, 2026
 Save image works in Safari (found by jD, November 26, 2026). On the Games page, pressing Save image under a share card did nothing in Safari, however many times it was pressed. Chrome saved it fine.
