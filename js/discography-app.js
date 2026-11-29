@@ -324,7 +324,7 @@ const liveAlbums = [
 ];
 
 const compilationAlbums = [
-  { num: '01', title: 'Yer Favourites', year: '2005', releaseDate: 'November 1, 2005', type: 'Compilation', img: 'assets-optimized/compilations/Yer-Favourites.webp',
+  { num: '01', title: 'Yer Favourites', year: '2005', releaseDate: 'November 8, 2005', type: 'Compilation', img: 'assets-optimized/compilations/Yer-Favourites.webp',
     gradient: 'linear-gradient(145deg, #200010 0%, #500028 50%, #100008 100%)',
     desc: 'Fan-voted greatest hits collection. 35 remastered classics plus 2 new songs, selected by over 150,000 fans through the band\'s website. Debuted at number one on the Canadian Albums Chart. Certified Diamond in Canada.',
     label: 'Universal Music Canada', producer: '', chart: 'No. 1', units: 'Diamond (Canada)', bestRank: null, singles: [],

@@ -1,6 +1,6 @@
 {
   "note": "Hand-checked fixes layered on top of the setlist.fm pull (data/setlists.min.json) and the tour map data (data/tth-tour-data.json). Applied by scripts/apply-setlist-corrections.js, which is safe to re-run and should be re-run after any fresh setlist.fm fetch. Source notes: audits/The Hip Handbook - Data Fact Check - October 2026.md.",
-  "updated": "2026-10-29",
+  "updated": "2026-11-29",
   "remove": {
     "bc6516e": "Duplicate of bc64de6 (Shaw Millennium Park, Calgary, Sept 7, 2013) with no setlist.",
     "13c6fd91": "Duplicate of 53fc0721 (Molson Park, Barrie, July 1, 1989), same 9-song setlist.",
@@ -10,6 +10,10 @@
     "bdbbde2": {
       "songs": ["Blow at High Dough", "Twist My Arm", "Little Bones"],
       "why": "Pinkpop, May 20, 1991. setlist.fm added Nautical Disaster, Ahead by a Century, and Fire in the Hole (1994-96 songs, copied from Pinkpop 1995). The Hip Archive recording of the 1991 set has only these three."
+    },
+    "23effcff": {
+      "songs": ["Fifty-Mission Cap", "Locked in the Trunk of a Car", "Courage (for Hugh MacLennan)", "Pigeon Camera", "Fully Completely", "Win", "Emergency", "At the Hundredth Meridian", "New Orleans Is Sinking", "Nautical Disaster", "Little Bones", "Scared", "Three Pistols", "Blow at High Dough"],
+      "why": "The Phoenix Concert Theatre, Toronto, Dec 9, 1993. setlist.fm lists Grace, Too third; Hipbase (concert.php?id=1166) has the same night and order without it, and marks the live debut July 1, 1994, Molson Park, Barrie. jD ruled to go with Hipbase (2026-11-29)."
     }
   },
   "dateUncertain": {

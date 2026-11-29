@@ -1,5 +1,13 @@
 # Changelog
 
+## v5.13.3
+**Titanic Terrarium - Patch** - November 29, 2026
+Two facts fixed (jD, November 29, 2026), found when the On Shuffle Fact Checker set the Handbook beside its new copy of Hipbase and jD's Shownotes checked facts.
+- **'Grace, Too' first played live July 1, 1994, Molson Park, Barrie**, not December 9, 1993 at The Phoenix Concert Theatre, Toronto. setlist.fm lists 'Grace, Too' third at the Phoenix; Hipbase has the same night, in the same order, without it, and marks the July 1, 1994 show as its live debut. jD ruled to go with Hipbase. The Phoenix setlist now has 14 songs, and 'Grace, Too' is at 718 shows in the setlists on record (was 719).
+- **"Yer Favourites" released November 8, 2005**, not November 1 (jD's Shownotes checked fact).
+- **How:** a `keepSongs` fix for show `23effcff` in `data/setlist-corrections.json`, then `apply-setlist-corrections.js` and the rebuilds it lists, and `build-seo-pages.js` (the 'Grace, Too' song page). The date in `data/discography.json` and `js/discography-app.js`.
+- Cache bumped to `hh-v5.13.3`; footer label bumped to v5.13.3 (Titanic Terrarium - Patch)
+
 ## v5.13.2
 **Titanic Terrarium - Patch** - November 29, 2026
 Four album facts fixed on the Discography page (jD, November 29, 2026), from jD's review of the On Shuffle Fact Checker's checked facts.

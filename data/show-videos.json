@@ -1,6 +1,6 @@
 {
   "description": "ISO-date match between data/youtube-videos.json and data/tth-tour-data.json. Used by tour-map.html, discography.html (Family Band), and video-for-new-recruits.html for bidirectional show ↔ video links.",
-  "lastUpdated": "2026-11-01",
+  "lastUpdated": "2026-11-29",
   "summary": {
     "totalShowsWithVideo": 206,
     "totalVideosMatched": 238,
