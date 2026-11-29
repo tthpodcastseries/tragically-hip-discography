@@ -62,7 +62,7 @@ const USE_LOCK = !flag('--no-lock') || UPDATE_LOCK;
 // Puzzle changes jD approved by puzzle number, per file, e.g. 'trunk-pool.json': [116].
 // They are listed but don't fail either check, and --update-lock records their new
 // fingerprint. Only add a puzzle here when jD says so; take it out once pushed.
-const APPROVED = { 'bird-puzzles.json': [7] }; // jD, 2026-11-29: No. 7 clue, Hipeponymous released November 8, 2005
+const APPROVED = {};
 
 // A start-date move jD approved, per file, e.g. 'trunk-pool.json': ['2026-11-04', '2026-11-02'].
 // Only for a game nobody has played yet: it lets that exact move through both checks once
