@@ -27,6 +27,12 @@
 /manifest.json
   Cache-Control: max-age=3600
 
+# On This Day installs as its own app (v6.0). Netlify sends .webmanifest files as
+# application/octet-stream, and with nosniff a browser could refuse it, so name the type.
+/*.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: max-age=3600
+
 # Images keep for a week. Replace an image under a new file name, never overwrite it.
 # Pages, CSS, JS and data keep Netlify's default (check for changes every time),
 # because their file names never change between releases.
