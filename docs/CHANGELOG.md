@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.0.1
+**Trouble at the Henhouse - Patch** - December 2, 2026
+New rules for '(Un)Locked' and a text size button on every page (jD, December 2, 2026).
+- **'(Un)Locked' rules 5:** you start on 100 with word 1 on the board, scrambled, and can guess the song at any time. Unscrambling a word yourself is free; "Unscramble it for me" costs 5. A wrong guess costs 10 and opens the next word, and "Next word" opens it for the same 10 without a guess. Words left scrambled stay on the board to work on (tap a word's letters to switch to it). A miss after word 5 opens the album hint (or the year, for a title track), then one last guess. The lowest winning score is 25. A loss still keeps 1 point for each word unscrambled without help. The 10-second clock, the 10 to open a word, the start card, and the blind guess are gone.
+- **'(Un)Locked' word order:** the longest of the first four words shows first, so the word everyone sees first is a hard one; the giveaway stays last. Only the order on screen changes: `data/trunk-pool.json` and the game lock are untouched.
+- **'(Un)Locked' Shuffle:** a button under any scrambled word mixes its letters for a fresh look, free and as often as you like.
+- **'(Un)Locked' squares and stats:** new squares for a word left scrambled (white) and a Next word skip (fast-forward). The wins chart counts words showing (1 to 5, then the hint); old blind wins count in the 1 row. A game half played when the update lands finishes on the rules it started under (rules 4, clock and all).
+- **Text size** (new): an "Aa" button in the menu bar on every page with the menu, and at the top corner of the home page, switches between Regular and Large (about 15% bigger). The choice stays on the device (`tth_text_size`) and applies before the page draws, so nothing jumps. The '(Un)Locked' tiles grow with it. The privacy page says so.
+- **How:** `js/unlocked.js` (`RULES = 5`), `unlocked.html`, `css/unlocked.css`; `js/shared-footer.js` (the button), `js/clean-address.js` (applies Large in the `<head>`), `css/shared.css` (`html.text-large`); `privacy.html`.
+- Cache bumped to `hh-v6.0.1`; footer label bumped to v6.0.1 (Trouble at the Henhouse - Patch)
+
 ## v6.0
 **Trouble at the Henhouse** - December 1, 2026 ('Mystery' opens December 1)
 The first release of v6, on "Trouble at the Henhouse". Every show The Hip played gets its own page, the map is rebuilt around them, and the site gets a menu and search on every page, a sixth daily game, the band's story, and a page for any day of Hip history.

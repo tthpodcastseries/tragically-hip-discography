@@ -12,7 +12,18 @@
   // page says when the game opens instead of showing a puzzle.
   const EPOCH = '2026-11-02';
   const WORDS = 5;
-  // Scoring (jD, 2026-11-12, v5.8.6): start on 100, and three things take points away.
+  // Scoring (jD, 2026-12-02, v6.0.1, rules 5): start on 100 with word 1 on the board,
+  // scrambled. The song can be guessed at any time, even off scrambled letters.
+  //  - Unscrambling a word yourself is free. Having it unscrambled for you costs 5.
+  //  - A wrong guess costs 10 and opens the next word. "Next word" opens it for the same
+  //    10 without a guess. Words left scrambled stay on the board to work on.
+  //  - A miss after word 5 costs 10 and opens the album hint, then one last guess.
+  //  - A loss keeps 1 point for each word unscrambled without help.
+  //  - Word order: the longest of the first four words shows first (ties go to the vaguer
+  //    one); the giveaway stays last. Only the screen order changes, never the pool.
+  const REVEAL5 = 5, MISS5 = 10;
+  // Rules 4 (v5.8.6 to v6.0), kept to finish games half played when rules 5 landed:
+  // start on 100, and three things take points away.
   //  - Opening a word costs 10. No words show until one is opened, so a blind guess is the
   //    only way to 100.
   //  - Each open word has 10 more points on a clock: 1 goes every 10 seconds the word stays
@@ -31,14 +42,14 @@
   // ladder below less 5 a slip (v5.8.5). A game half played under rules 3 finishes on them.
   const LADDER = [100, 90, 80, 70, 60, 50, 30];
   const SLIP = 5, OLD_COST = 10;
-  const RULES = 4;
+  const RULES = 5;
   const STORE_KEY = 'tth_unlocked_v1';
   const SHARE_URL = 'thehiphandbook.tthpods.com/unlocked';
   const NAME = '(Un)Locked in the Trunk of a Car';
   const SHORT = '(Un)Locked';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  const SQ = { solved: '\u{1F7E9}', revealed: '\u{1F7E8}', locked: '\u{2B1B}', hint: '\u{1F4BF}', miss: '\u{1F7E5}' };
+  const SQ = { solved: '\u{1F7E9}', revealed: '\u{1F7E8}', locked: '\u{2B1B}', open: '\u{2B1C}', hint: '\u{1F4BF}', miss: '\u{1F7E5}', skip: '\u{23E9}' };
 
   // ?day=N and ?reset=1 are for testing, and only work on a local address
   const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
@@ -140,32 +151,30 @@
   const rerunOf = puzzleNo > pool.puzzles.length ? ((puzzleNo - 1) % pool.puzzles.length) + 1 : 0;
   const puzzleNote = late => { const tags = [late, rerunOf ? 'rerun' : ''].filter(Boolean); return tags.length ? ' (' + tags.join(', ') + ')' : ''; };
   const rerunTag = puzzleNote('');
-  const words = puzzle.w.map(w => w[0]);
-  const scrambles = puzzle.w.map(w => w[1]);
 
   // Saved game belongs to a different puzzle (or is missing): start today's fresh.
-  // opened: words opened so far; unlocked: how each opened word was cleared ('solved' or
-  // 'revealed'), so one word at most is open and still scrambled.
-  // guesses: { r: rung, s: song slug } ('' was a pass under the old rules)
+  // opened: words showing so far; unlocked[i]: how word i was cleared ('solved' or
+  // 'revealed', empty while it is still scrambled). Under rules 5 more than one word can be
+  // open and scrambled; under the older rules one at most, so their list has no gaps.
+  // guesses: { r: rung, s: song slug } (s is '' for a "Next word" skip under rules 5; it
+  // was a pass under rules 1)
   if (!store.today || store.today.no !== puzzleNo || !Array.isArray(store.today.unlocked) || !Array.isArray(store.today.guesses)) {
-    // lost: points the clock (or a reveal) took from each cleared word; openedAt: when the
-    // word that is open and still scrambled showed its tiles
-    store.today = { no: puzzleNo, rules: RULES, opened: 0, unlocked: [], lost: [], openedAt: null, guesses: [], hint: false, done: false, won: false, started: false };
+    store.today = { no: puzzleNo, rules: RULES, opened: 1, unlocked: [], guesses: [], hint: false, done: false, won: false, started: false };
   }
   const today = store.today;
   // A game saved under older rules, carried over the update. One with no move made yet
   // simply starts under these rules. A finished game keeps the score it got. A half-played
-  // one finishes on rules 3, with no clock:
+  // rules 4 game finishes on rules 4, clock and all. Older half-played ones finish on rules 3:
   //  - from rules 1 (before v5.8.2): its wrong guesses were free when made, so they stay free
   //  - from rules 2 (v5.8.2 to v5.8.4): a win scores whichever of rules 2 and 3 gives it more
   if (today.rules !== RULES) {
     const untouched = !today.done && !today.opened && !today.unlocked.length && !today.guesses.length && !today.hint;
     if (untouched) {
       today.rules = RULES;
-      today.opened = 0;
-      today.lost = [];
-      today.openedAt = null;
-    } else if (today.rules !== 3) {
+      today.opened = 1;
+      delete today.lost;
+      delete today.openedAt;
+    } else if (today.rules !== 3 && today.rules !== 4) {
       const oldWrong = today.guesses.filter(g => g.s && g.s !== puzzle.s).length;
       const oldReveals = today.unlocked.filter(how => how === 'revealed').length;
       if (!today.rules) {
@@ -178,8 +187,22 @@
       today.rules = 3;
     }
   }
-  const legacy = today.rules !== RULES;
-  if (!legacy && !Array.isArray(today.lost)) today.lost = [];
+  // fresh: rules 5. clocked: a rules 4 game still being finished. legacy: rules 3.
+  const fresh = today.rules === RULES, clocked = today.rules === 4, legacy = today.rules === 3;
+  if (clocked && !Array.isArray(today.lost)) today.lost = [];
+
+  // The words in screen order. Rules 5 puts the longest of the first four on top, so the
+  // word everyone sees first is a hard one to unscramble; the giveaway stays last.
+  const order = [0, 1, 2, 3, 4];
+  if (fresh) {
+    const lead = [0, 1, 2, 3].reduce((best, i) => puzzle.w[i][0].length > puzzle.w[best][0].length ? i : best, 0);
+    order.splice(order.indexOf(lead), 1);
+    order.unshift(lead);
+  }
+  const words = order.map(i => puzzle.w[i][0]);
+  const scrambles = order.map(i => puzzle.w[i][1]);
+  // The tiles as they sit now: Shuffle mixes them up, the answer never changes
+  const letters = scrambles.map(s => [...s]);
 
   // ─── Pieces ───
   const el = (tag, cls, text) => {
@@ -190,70 +213,85 @@
   };
   const norm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
   const titleOf = slug => (pool.titles.find(t => t[0] === slug) || [slug, slug])[1];
-  const rung = () => today.hint ? HINT_RUNG : today.unlocked.length;
+  // Rung: how far in a guess is made. Rules 5: the words showing (1-5). Older rules: the
+  // words cleared (0-5), which was the same as the words open, since guessing waited for
+  // the open word. 6 = with the album hint.
+  const rung = () => today.hint ? HINT_RUNG : fresh ? today.opened : today.unlocked.length;
   const reveals = () => today.unlocked.filter(how => how === 'revealed').length;
   const wrongGuesses = () => today.guesses.filter(g => g.s && g.s !== puzzle.s);
   const wrongSlugs = () => wrongGuesses().map(g => g.s);
   const misses = () => wrongGuesses().length;
+  const skips = () => fresh ? today.guesses.filter(g => g.s === '').length : 0;
   const solvedCount = () => today.unlocked.filter(how => how === 'solved').length;
-  // A word is open and still scrambled: unscramble it (or reveal it) before guessing
-  const wordOpen = () => !today.done && today.opened > today.unlocked.length;
-  // The clock: points gone from the open word so far (1 every 10 seconds, 10 at most), and
-  // the points it took from the words already cleared
-  const activeLost = () => !legacy && wordOpen()
+  // The words that are open and still scrambled, by place on the board
+  const openWords = () => today.done ? [] : words.map((w, i) => i).filter(i => i < today.opened && !today.unlocked[i]);
+  const wordOpen = () => openWords().length > 0;
+  // The word the letter tiles and the text box are working on: the one the fan last tapped,
+  // or the first one still scrambled. -1 when none is.
+  let focusIdx = -1;
+  const focusWord = () => { const o = openWords(); return o.includes(focusIdx) ? focusIdx : (o.length ? o[0] : -1); };
+  // Rules 4's clock: points gone from the open word so far (1 every 10 seconds, 10 at most),
+  // and the points it took from the words already cleared
+  const activeLost = () => clocked && wordOpen()
     ? Math.min(POT, Math.max(0, Math.floor((Date.now() - (today.openedAt || Date.now())) / TICK))) : 0;
   const clockLost = () => (today.lost || []).reduce((a, b) => a + b, 0);
-  // What a right answer is worth right now: 100, less the words opened, the clock, the
-  // misses, and the hint. extra = what one more step would add (a miss, then what it opens).
+  // Rules 4: 100, less the words opened, the clock, the misses, and the hint. extra = what
+  // one more step would add (a miss, then what it opens).
   const rawScore = extra => 100 - OPEN_COST * today.opened - clockLost() - activeLost() - MISS * misses() - (today.hint ? HINT_COST : 0) - (extra || 0);
-  // Games half played under the older rules (see RULES): the rung for the words opened, less 5 a slip
+  // Rules 5: 100, less 5 a word unscrambled for you and 10 a miss or skip. extra as above.
+  const freshScore = extra => 100 - REVEAL5 * reveals() - MISS5 * (misses() + skips()) - (extra || 0);
+  // Games half played under rules 3: the rung for the words opened, less 5 a slip
   const opened = () => today.hint ? HINT_RUNG : today.opened;
   const slips = () => reveals() + misses();
   const ruleScore = () => Math.max(MIN_WIN, Math.min(LADDER[opened()], LADDER[opened()] - SLIP * slips() + (today.credit || 0)));
   const rules2Score = () => 100 - OLD_COST * (today.opened + reveals() + misses() + (today.hint ? 1 : 0)) + (today.credit || 0);
   const legacyPoints = () => today.rules2 ? Math.max(ruleScore(), rules2Score()) : ruleScore();
-  const points = () => legacy ? legacyPoints() : Math.max(MIN_WIN, rawScore());
-  // A loss keeps 1 point for each word unscrambled without a reveal (nothing under the older rules)
+  const points = () => legacy ? legacyPoints() : Math.max(MIN_WIN, fresh ? freshScore() : rawScore());
+  // A loss keeps 1 point for each word unscrambled without a reveal (nothing under rules 3)
   const lossPoints = () => legacy ? 0 : solvedCount();
-  const canGuess = () => !today.done && !wordOpen();
+  // Rules 5 takes a guess at any time; the older rules wait for the open word
+  const canGuess = () => !today.done && (fresh || !wordOpen());
   const canOpen = () => canGuess() && !today.hint && today.opened < WORDS;
   const canReveal = () => wordOpen();
   const todayPoints = () => today.final != null ? today.final : today.won ? points() : 0;
   const shownPoints = () => today.done ? todayPoints() : points();
   const pts = n => n + (n === 1 ? ' point' : ' points');
-  // Nothing done yet, and the fan hasn't asked for the blind guess: show the start card
-  let blindMode = false;
-  const atStart = () => !today.done && !today.opened && !today.guesses.length && !today.hint && !blindMode;
-  // Squares in the order things happened: a red one for each wrong guess, then the word it opened
-  const missSquares = r => wrongGuesses().filter(g => g.r === r).map(() => SQ.miss).join('');
-  const squares = () => words.map((w, i) => missSquares(i) + SQ[today.unlocked[i] || 'locked']).join('') +
+  // Squares in the order things happened: a red one for each wrong guess (a skip for each
+  // "Next word"), then the word it opened. A word opened and left scrambled is white.
+  const missSquares = r => today.guesses.filter(g => g.r === r && g.s !== puzzle.s && (g.s || fresh)).map(g => g.s ? SQ.miss : SQ.skip).join('');
+  const wordSquare = i => SQ[today.unlocked[i] || (fresh && i < today.opened ? 'open' : 'locked')];
+  const squares = () => words.map((w, i) => missSquares(i) + wordSquare(i)).join('') +
     missSquares(WORDS) + (today.hint ? ' ' + SQ.hint + missSquares(HINT_RUNG) : '');
   const missText = n => n + (n === 1 ? ' miss' : ' misses');
+  const skipText = n => n + (n === 1 ? ' skip' : ' skips');
   const markStarted = () => { if (!today.started) { today.started = true; track('Unlocked - Started', startInfo()); } };
 
   // ─── The words ───
-  let used = []; // which tiles of the active word are spent, by index
+  let used = []; // which tiles of the focus word are spent, by index
   function renderWords() {
     const list = $('ulWords');
     list.textContent = '';
-    const active = wordOpen() ? today.unlocked.length : -1;
+    const active = focusWord();
     words.forEach((word, i) => {
       const how = today.unlocked[i];
-      const li = el('li', 'ul-word' + (how ? ' open ' + how : i === active ? ' active' : ' locked'));
+      const isOpen = !today.done && !how && i < today.opened;
+      const li = el('li', 'ul-word' + (how ? ' open ' + how : isOpen ? ' scrambled' + (i === active ? ' active' : '') : ' locked'));
       li.appendChild(el('span', 'ul-num', i + 1));
       if (how || today.done) {
         li.appendChild(el('span', 'ul-answer', word.toUpperCase()));
-        // What the word cost on top of opening it: the clock's share, or the whole 10 for a reveal
-        const took = legacy ? (how === 'revealed' ? SLIP : 0) : ((today.lost || [])[i] || 0);
-        li.appendChild(el('span', 'ul-tag', (how === 'revealed' ? 'Revealed' : how ? 'Unlocked' : 'Never needed') + (how && took ? ' -' + took : '')));
-      } else if (i === active) {
+        // What the word cost: rules 5 and 3 charge 5 for a reveal; rules 4 shows the clock's share
+        const took = clocked ? ((today.lost || [])[i] || 0) : (how === 'revealed' ? (fresh ? REVEAL5 : SLIP) : 0);
+        const tag = how === 'revealed' ? 'Revealed' : how ? 'Unlocked' : i < today.opened ? 'Left scrambled' : 'Never needed';
+        li.appendChild(el('span', 'ul-tag', tag + (how && took ? ' -' + took : '')));
+      } else if (isOpen) {
         const tiles = el('span', 'ul-tiles');
-        [...scrambles[i]].forEach((ch, t) => {
-          const b = el('button', 'ul-tile' + (used.includes(t) ? ' used' : ''), ch);
+        letters[i].forEach((ch, t) => {
+          const spent = i === active && used.includes(t);
+          const b = el('button', 'ul-tile' + (spent ? ' used' : ''), ch);
           b.type = 'button';
-          b.disabled = used.includes(t);
-          b.setAttribute('aria-label', 'Letter ' + ch);
-          b.addEventListener('click', () => tapTile(t));
+          b.disabled = spent;
+          b.setAttribute('aria-label', 'Word ' + (i + 1) + ', letter ' + ch);
+          b.addEventListener('click', () => tapTile(i, t));
           tiles.appendChild(b);
         });
         li.appendChild(tiles);
@@ -267,24 +305,25 @@
     const form = $('ulWordForm');
     form.hidden = active < 0;
     if (!form.hidden) {
-      $('ulWordLabel').textContent = 'Unscramble word ' + (active + 1) + ' (' + words[active].length + ' letters)';
+      $('ulWordLabel').textContent = 'Unscramble word ' + (active + 1) + ' (' + words[active].length + ' letters)' +
+        (fresh && openWords().length > 1 ? ' - tap another word\'s letters to switch' : '');
       $('ulWordInput').maxLength = words[active].length;
       $('ulRevealWord').hidden = !canReveal();
     }
   }
 
-  // ─── The clock on the open word ───
+  // ─── Rules 4's clock on the open word ───
   // Only the bar, its line, the Reveal label, and the points move on a tick. The tiles are
   // left alone so the keyboard never loses its place, and none of it sits in a live
   // region, so a screen reader isn't told about every point.
   const stepped = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   let clockTimer = null;
   function renderClock() {
-    const on = !legacy && wordOpen();
+    const on = clocked && wordOpen();
     $('ulClock').hidden = !on;
     if (!on) {
       if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
-      if (legacy) $('ulRevealWord').textContent = 'Reveal it (-' + SLIP + ')';
+      $('ulRevealWord').textContent = fresh ? 'Unscramble it for me (-' + REVEAL5 + ')' : 'Reveal it (-' + SLIP + ')';
       return;
     }
     const left = POT - activeLost();
@@ -300,27 +339,52 @@
 
   // Tiles and the text box stay in step: tapping types the letter, typing spends tiles
   function syncTiles() {
-    const active = today.unlocked.length;
-    if (!wordOpen()) return;
-    const letters = [...scrambles[active]];
+    const active = focusWord();
     used = [];
+    if (active < 0) return;
     for (const ch of $('ulWordInput').value.toUpperCase()) {
-      const t = letters.findIndex((c, k) => c === ch && !used.includes(k));
+      const t = letters[active].findIndex((c, k) => c === ch && !used.includes(k));
       if (t >= 0) used.push(t);
     }
     renderWords();
   }
   const firstFreeTile = () => document.querySelector('#ulWords .ul-word.active .ul-tile:not(:disabled)');
-  function tapTile(t) {
-    const active = today.unlocked.length;
+  function tapTile(i, t) {
     const input = $('ulWordInput');
-    if (input.value.length >= words[active].length) return;
-    input.value += scrambles[active][t];
+    // A tap on another scrambled word moves the text box over to it
+    if (i !== focusWord()) {
+      focusIdx = i;
+      input.value = '';
+      $('ulWordMsg').textContent = '';
+    }
+    if (input.value.length >= words[i].length) return;
+    input.value += letters[i][t];
     syncTiles();
     // syncTiles rebuilds the tiles, which drops keyboard focus: put it on the next free tile,
     // or on Unlock once every letter is placed (audit GAME-13)
     (firstFreeTile() || $('ulUnlock')).focus();
   }
+  // Shuffle (jD, 2026-12-02): a fresh look at the same letters, free and as often as you
+  // like. Letters already typed stay typed; never lands on the answer or the same order.
+  function shuffleWord() {
+    const a = focusWord();
+    if (a < 0) return;
+    const was = letters[a].join('');
+    let next = letters[a].slice();
+    for (let tries = 0; tries < 20; tries++) {
+      next = letters[a].slice();
+      for (let k = next.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [next[k], next[j]] = [next[j], next[k]];
+      }
+      const now = next.join('');
+      if (now !== was && now.toLowerCase() !== words[a]) break;
+    }
+    letters[a] = next;
+    syncTiles();
+    $('ulShuffle').focus();
+  }
+  $('ulShuffle').addEventListener('click', shuffleWord);
   // After a miss the song box hides: move on to the word that opened (or the last guess). A phone would pop
   // its keyboard up for a text box, so touch screens get the first tile instead.
   function focusNext() {
@@ -333,46 +397,43 @@
   $('ulClear').addEventListener('click', () => { $('ulWordInput').value = ''; $('ulWordMsg').textContent = ''; syncTiles(); });
 
   function unlock(how) {
+    const a = focusWord();
+    if (a < 0) return;
     markStarted();
-    // Bank what the clock took (all 10 for a reveal) before the word stops being the open one
-    if (!legacy) {
+    // Rules 4: bank what the clock took (all 10 for a reveal) before the word stops being the open one
+    if (clocked) {
       today.lost.push(how === 'revealed' ? POT : activeLost());
       today.openedAt = null;
     }
-    today.unlocked.push(how);
+    today.unlocked[a] = how;
     $('ulWordInput').value = '';
     used = [];
     save();
     renderAll();
     // Read the word out: focus moves to the song box, so a screen reader would only hear its
     // label, not the word (audit A11Y-09)
-    const n = today.unlocked.length;
-    $('ulMsg').textContent = 'Word ' + n + ': ' + words[n - 1].toUpperCase() + '. Name the song for ' + points() + ' points' +
-      (canOpen() ? ', or open word ' + (n + 1) + '.' : '.');
-    $('ulGuessInput').focus();
+    const still = openWords();
+    $('ulMsg').textContent = 'Word ' + (a + 1) + ': ' + words[a].toUpperCase() + '. ' +
+      (still.length ? 'Word ' + (still[0] + 1) + ' is still scrambled. ' : '') +
+      'Name the song for ' + points() + ' points' + (canOpen() ? ', or open word ' + (today.opened + 1) + '.' : '.');
+    if (still.length) focusNext(); else $('ulGuessInput').focus();
   }
-  // The next word's tiles show: 10 points go, and its clock starts
+  // The next word's tiles show. Rules 5 moves the text box onto it; rules 4 starts its clock.
   function openNext() {
     today.opened++;
-    if (!legacy) today.openedAt = Date.now();
-  }
-  function openWord() {
-    markStarted();
-    openNext();
+    if (clocked) today.openedAt = Date.now();
+    if (fresh) focusIdx = today.opened - 1;
     $('ulWordInput').value = '';
     used = [];
-    $('ulWordMsg').textContent = '';
-    save();
-    renderAll();
   }
   $('ulWordForm').addEventListener('submit', e => {
     e.preventDefault();
-    if (!wordOpen()) return;
-    const active = today.unlocked.length;
+    const a = focusWord();
+    if (a < 0) return;
     const raw = $('ulWordInput').value.trim().toLowerCase();
     const msg = $('ulWordMsg');
-    if (raw.length !== words[active].length) { msg.textContent = 'Use all ' + words[active].length + ' letters.'; return; }
-    if (raw !== words[active]) { msg.textContent = legacy ? 'Not quite. Try again - wrong unscrambles are free.' : 'Not quite. Try again - a wrong try costs nothing but time.'; return; }
+    if (raw.length !== words[a].length) { msg.textContent = 'Use all ' + words[a].length + ' letters.'; return; }
+    if (raw !== words[a]) { msg.textContent = clocked ? 'Not quite. Try again - a wrong try costs nothing but time.' : 'Not quite. Try again - wrong unscrambles are free.'; return; }
     msg.textContent = '';
     unlock('solved');
   });
@@ -462,8 +523,9 @@
   const yearHint = () => !!(puzzle.al && puzzle.ay && (flat(puzzle.al).includes(flat(puzzle.t)) ||
     bigWords(puzzle.t).filter((w, i, all) => all.indexOf(w) === i && bigWords(puzzle.al).includes(w)).length >= 2));
 
-  // A guess on the current rung. A miss costs 5 and opens what comes next: the next
-  // word, or after word 5 the album hint. A miss on the last guess ends it.
+  // A guess on the current rung. A miss costs 10 (5 under the older rules) and opens what
+  // comes next: the next word, or after word 5 the album hint. A miss on the last guess ends it.
+  const hintName = () => yearHint() ? 'year it came out' : 'album';
   function answer(slug, title) {
     const r = rung();
     const msg = $('ulMsg');
@@ -481,46 +543,34 @@
         track('Unlocked - Album hint');
       } else {
         openNext();
-        $('ulWordInput').value = '';
-        used = [];
       }
+      const cost = ' (-' + (fresh ? MISS5 : MISS) + '). ';
       if (today.hint) {
-        msg.textContent = 'Not ' + title + ' (-5). Here is the ' + (yearHint() ? 'year it came out' : 'album') + ' - one last guess, for ' + points() + ' points.';
+        msg.textContent = 'Not ' + title + cost + 'Here is the ' + hintName() + ' - one last guess, for ' + points() + ' points.';
       } else {
-        msg.textContent = 'Not ' + title + ' (-5). Word ' + today.opened + ' is open - unscramble it.';
+        msg.textContent = 'Not ' + title + cost + 'Word ' + today.opened + ' is open' + (fresh ? '.' : ' - unscramble it.');
       }
     }
     save();
     renderAll();
     focusNext();
   }
+  // Next word: rules 5 opens it for the same 10 as a miss, logged as a skip. The older rules
+  // opened it for the word's own cost.
   $('ulNext').addEventListener('click', () => {
     if (!canOpen()) return;
     $('ulGuessInput').value = '';
     $('ulSuggest').hidden = true;
-    openWord();
-    $('ulMsg').textContent = openMsg();
-    focusNext();
-  });
-  const openMsg = () => 'Word ' + today.opened + ' is open. Unscramble it - ' + (legacy ? 'wrong tries are free.' : 'the clock is running.');
-
-  // ─── The start card ───
-  // Before the first move the page offers the two ways in, with the usual one (open word 1)
-  // as the big button. The blind guess used to be the only box on show (jD, 2026-11-12).
-  function renderStart() {
-    $('ulStart').hidden = !atStart();
-  }
-  $('ulStartOpen').addEventListener('click', () => {
-    if (!atStart()) return;
-    openWord();
-    $('ulMsg').textContent = openMsg();
-    focusNext();
-  });
-  $('ulStartBlind').addEventListener('click', () => {
-    if (!atStart()) return;
-    blindMode = true;
+    markStarted();
+    if (fresh) today.guesses.push({ r: rung(), s: '' });
+    openNext();
+    $('ulWordMsg').textContent = '';
+    save();
     renderAll();
-    $('ulGuessInput').focus();
+    $('ulMsg').textContent = fresh
+      ? 'Word ' + today.opened + ' is open (-' + MISS5 + ').'
+      : 'Word ' + today.opened + ' is open. Unscramble it - ' + (legacy ? 'wrong tries are free.' : 'the clock is running.');
+    focusNext();
   });
 
   function renderWrong() {
@@ -531,19 +581,29 @@
 
   // The guess box: what a right answer is worth now, and where a miss or the next word
   // would leave you, so every step down is in plain sight
-  // A new word is worth "up to" its number, because its clock starts as it opens.
+  // Under rules 4 a new word is worth "up to" its number, because its clock starts as it opens.
   const worthAt = (rungNo, extraSlips) => Math.max(MIN_WIN, LADDER[rungNo] - SLIP * (slips() + extraSlips) + (today.credit || 0));
   const afterMiss = r => legacy ? worthAt(r + 1, 1) : Math.max(MIN_WIN, rawScore(MISS + (r === WORDS ? HINT_COST : OPEN_COST)));
   const afterOpen = r => legacy ? worthAt(r + 1, 0) : Math.max(MIN_WIN, rawScore(OPEN_COST));
   function renderGuess() {
     const form = $('ulGuessForm');
-    form.hidden = !canGuess() || atStart();
+    form.hidden = !canGuess();
     if (form.hidden) return;
-    const r = rung(), p = points(), upTo = legacy ? '' : 'up to ';
+    const r = rung(), p = points();
+    if (fresh) {
+      $('ulGuessLabel').textContent = r === HINT_RUNG
+        ? 'Last guess, with the ' + (yearHint() ? 'year' : 'album') + ' hint - worth ' + p + ' points'
+        : 'Name the song for ' + p + ' points. A miss costs ' + MISS5 + ' and opens ' +
+          (r === WORDS ? (puzzle.al ? 'the ' + hintName() + '.' : 'nothing - it ends the game.') : 'word ' + (r + 1) + '.');
+      $('ulNext').hidden = !canOpen();
+      $('ulNext').textContent = 'Next word (-' + MISS5 + ')';
+      return;
+    }
+    const upTo = legacy ? '' : 'up to ';
     $('ulGuessLabel').textContent = r === HINT_RUNG
       ? 'Last guess, with the ' + (yearHint() ? 'year' : 'album') + ' hint - worth ' + p + ' points'
       : (r === 0 ? 'Know it blind? ' : '') + 'Name the song for ' + p + ' points. A miss opens ' +
-        (r === WORDS ? 'the ' + (yearHint() ? 'year it came out' : 'album') + ', worth ' : 'word ' + (r + 1) + ', worth ' + upTo) + afterMiss(r) + '.';
+        (r === WORDS ? 'the ' + hintName() + ', worth ' : 'word ' + (r + 1) + ', worth ' + upTo) + afterMiss(r) + '.';
     $('ulNext').hidden = !canOpen();
     $('ulNext').textContent = (r === 0 ? 'Open word 1 instead' : 'Open word ' + (r + 1)) + ', worth ' + upTo + afterOpen(r);
   }
@@ -551,7 +611,7 @@
   // ─── Album hint and giving up ───
   function renderTools() {
     const tools = $('ulTools');
-    tools.hidden = today.done || atStart();
+    tools.hidden = today.done;
     if (tools.hidden) return;
     const shown = $('ulHintShown');
     shown.hidden = !today.hint;
@@ -623,14 +683,20 @@
 
   // Naming the song before any word opens shows as its own line: five black squares read as a fail
   // (audit GAME-10). The link starts with https:// so every app turns it into a tap.
-  const straightGuess = () => today.won && today.unlocked.length === 0;
+  // Rules 5 always has word 1 showing, so it has no straight guess: its squares tell the story.
+  const straightGuess = () => !fresh && today.won && today.unlocked.length === 0;
+  // ", 1 miss, 2 skips" and the like
+  const slipWords = (sep, last) => {
+    const parts = [misses() ? missText(misses()) : '', skips() ? skipText(skips()) : ''].filter(Boolean);
+    return parts.length ? (last ? ' and ' : sep) + parts.join(', ') : '';
+  };
   // The squares in words too, so green and yellow don't rely on colour (audit GAME-12).
   // "hint", never "album hint" or "year hint": the year would say it's a title track.
   const shareWords = () => {
     if (!today.won) return today.gaveUp ? ' (gave up)' : today.outOfPoints ? ' (out of points)' : ' (missed)';
     if (straightGuess()) return '';
-    const n = today.unlocked.length, rev = reveals(), m = misses();
-    return ' (' + n + (n === 1 ? ' word' : ' words') + (rev ? ', ' + rev + ' revealed' : '') + (m ? ', ' + missText(m) : '') + (today.wonAt === HINT_RUNG ? ', plus the hint' : '') + ')';
+    const n = fresh ? today.opened : today.unlocked.length, rev = reveals();
+    return ' (' + n + (n === 1 ? ' word' : ' words') + (rev ? ', ' + rev + ' revealed' : '') + slipWords(', ') + (today.wonAt === HINT_RUNG ? ', plus the hint' : '') + ')';
   };
   const shareText = () =>
     (today.won ? '\u{1F513} ' : '\u{1F512} ') + SHORT + ' No. ' + puzzleNo + rerunTag + ' - ' + pts(todayPoints()) + shareWords() + '\n' +
@@ -661,13 +727,19 @@
     });
     box.appendChild(row);
 
-    box.appendChild(el('p', 'ul-dist-h', 'Words unlocked when you got it (\u{1F4BF} = album hint)'));
+    // Rows 1 to 5 and the hint. Wins with no word showing (blind guesses, before rules 5)
+    // count in row 1, now that word 1 is always on the board.
+    box.appendChild(el('p', 'ul-dist-h', 'Words showing when you got it (\u{1F4BF} = album hint)'));
     const dist = el('div', 'bia-dist');
-    const max = Math.max(1, ...s.dist);
-    s.dist.forEach((n, i) => {
+    const rows = s.dist.slice(1);
+    rows[0] += s.dist[0];
+    const max = Math.max(1, ...rows);
+    rows.forEach((n, k) => {
+      const i = k + 1;
       const r = el('div', 'bia-dist-row');
       r.appendChild(el('span', '', i === HINT_RUNG ? SQ.hint : i));
-      const bar = el('span', 'bia-dist-bar' + (today.won && today.wonAt === i ? ' today' : ''), n);
+      const mine = today.won && (today.wonAt === i || (i === 1 && today.wonAt === 0));
+      const bar = el('span', 'bia-dist-bar' + (mine ? ' today' : ''), n);
       bar.style.width = Math.max(8, Math.round(100 * n / max)) + '%';
       r.appendChild(bar);
       dist.appendChild(r);
@@ -684,7 +756,7 @@
         (kept ? pts(kept) + ' for the ' + (kept === 1 ? 'word' : 'words') + ' you unscrambled.' : '0 points.');
     }
     if (r === 0) return 'Straight guess. Bang on. 100 points!';
-    const m = misses() ? ' and ' + missText(misses()) : '';
+    const m = slipWords(', ', true);
     if (r === HINT_RUNG) return 'Got it with the album hint' + m + ' - ' + todayPoints() + ' points!';
     return 'Unlocked with ' + r + (r === 1 ? ' word' : ' words') + m + ' - ' + todayPoints() + ' points!';
   };
@@ -750,7 +822,6 @@
   function renderAll() {
     $('ulNo').textContent = 'Puzzle No. ' + puzzleNo + puzzleNote(yesterdays ? "yesterday's" : '');
     $('ulPoints').textContent = shownPoints();
-    renderStart();
     renderWords();
     renderClock();
     renderGuess();
@@ -793,7 +864,7 @@
     instagram: { w: 1080, h: 1350, file: 'instagram' },
     story: { w: 1080, h: 1920, file: 'instagram-story' },
   };
-  const TILE = { solved: '#4CAF50', revealed: '#F2C94C' };
+  const TILE = { solved: '#4CAF50', revealed: '#F2C94C', open: '#929292' };
   let cardFormat = 'facebook';
   let currentCard = null; // { blob, url, format }
   const cardFile = () => 'unlocked-' + puzzleNo + '-' + FORMATS[cardFormat].file + '.png';
@@ -843,10 +914,10 @@
       lines.push(line);
       lines.forEach((l, i) => put(l, left, y + i * lineH, weight, size, color, '0px', maxW, 'left'));
     };
-    // One tile per word: green unscrambled, yellow revealed, an outline if never needed
+    // One tile per word: green unscrambled, yellow revealed, grey left scrambled, an outline if never needed
     const tiles = (left, top, size, gap) => {
       for (let i = 0; i < WORDS; i++) {
-        const tx = left + i * (size + gap), how = today.unlocked[i];
+        const tx = left + i * (size + gap), how = today.unlocked[i] || (fresh && i < today.opened ? 'open' : '');
         x.beginPath();
         if (x.roundRect) x.roundRect(tx, top, size, size, size * 0.14); else x.rect(tx, top, size, size);
         if (how) { x.fillStyle = TILE[how]; x.fill(); }
@@ -857,7 +928,7 @@
     const n = today.wonAt;
     const score = String(todayPoints());
     const pointsLabel = todayPoints() === 1 ? 'POINT' : 'POINTS';
-    const m = misses() ? ', ' + missText(misses()) : '';
+    const m = slipWords(', ');
     const result = !today.won
       ? (today.gaveUp ? (name ? name + ' gave up today' : 'Gave up today') : (name ? name + ' stayed locked out today' : 'Locked out today'))
       : n === 0
@@ -978,7 +1049,7 @@
     if (!document.hidden && behind() && (today.done || !today.started)) location.reload();
   });
 
-  // First game on this device: the rules sit open under the start card
+  // First game on this device: the rules sit open under the game
   if (!store.stats.played && !today.started) $('ulHow').open = true;
   renderAll();
   if (yesterdays) $('ulMsg').textContent = "Yesterday's puzzle is still open - finish it, then today's is waiting.";

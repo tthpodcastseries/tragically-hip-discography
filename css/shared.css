@@ -311,6 +311,18 @@ body > header:not(.home-header):not(.map-header)::before { content: ''; display:
   .site-nav-links { grid-template-columns: 1fr; }
 }
 
+/* ─── Text size (v6.0.1) ───
+   The "Aa" button (js/shared-footer.js) sets html.text-large. Nearly every size on the
+   site is in rem, so this one line makes the words about 15% bigger everywhere. The menu
+   bar's heights are in px, so --site-nav-h doesn't change. */
+html.text-large { font-size: 115%; }
+.text-size-btn { flex-shrink: 0; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid rgba(204, 162, 60, 0.45); background: transparent; color: var(--text); font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.text-size-btn small { font-size: 11px; font-weight: 700; }
+.text-size-btn:hover { border-color: var(--gold); background: rgba(204, 162, 60, 0.08); }
+.text-size-btn[aria-pressed="true"] { border-color: var(--gold); background: rgba(204, 162, 60, 0.18); }
+.text-size-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.text-size-corner { position: absolute; top: 12px; right: 12px; z-index: 2; }
+
 /* Search results drop-down (js/site-search.js), on the home page and in the site menu */
 .ss-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; max-height: 260px; overflow-y: auto; z-index: 50; display: none; margin-top: 4px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
 .ss-dropdown.open { display: block; }

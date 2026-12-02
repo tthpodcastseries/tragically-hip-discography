@@ -1,7 +1,7 @@
 // shared-footer.js - The Hip Handbook
 // Injects site footer and registers service worker
 (function() {
-  var version = 'v6.0 (Trouble at the Henhouse)';
+  var version = 'v6.0.1 (Trouble at the Henhouse - Patch)';
 
   // Search folding (audit FUNC-05): searches compare folded text on both sides, so a curly
   // apostrophe matches a straight one and "Montreal" finds "Montréal". Used by the setlist,
@@ -214,6 +214,42 @@
       } else closeNav();
     });
   }
+
+  // ─── Text size: Regular or Large (v6.0.1, jD 2026-12-02) ───
+  // One "Aa" button in the site menu bar, and at the top corner of the home page. Large
+  // sets html.text-large (css/shared.css: about 15% bigger). The choice stays on this
+  // device; js/clean-address.js applies it in the <head> so the page never jumps. The
+  // games page's embedded games hear about a change through the storage event.
+  var SIZE_KEY = 'tth_text_size';
+  var sizeIsLarge = function() { return document.documentElement.classList.contains('text-large'); };
+  var setSize = function(large) {
+    document.documentElement.classList.toggle('text-large', large);
+    Array.prototype.forEach.call(document.querySelectorAll('.text-size-btn'), function(b) {
+      b.setAttribute('aria-pressed', String(large));
+      b.title = large ? 'Text size: Large (tap for Regular)' : 'Text size: Regular (tap for Large)';
+    });
+  };
+  try { if (localStorage.getItem(SIZE_KEY) === 'large') document.documentElement.classList.add('text-large'); } catch (e) { /* regular */ }
+  var makeSizeButton = function(extra) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'text-size-btn' + (extra ? ' ' + extra : '');
+    b.setAttribute('aria-label', 'Large text');
+    b.innerHTML = '<span aria-hidden="true">A<small>a</small></span>';
+    b.addEventListener('click', function() {
+      var large = !sizeIsLarge();
+      try { if (large) localStorage.setItem(SIZE_KEY, 'large'); else localStorage.removeItem(SIZE_KEY); } catch (e) { /* this page only */ }
+      setSize(large);
+      trackEvent('Text size - ' + (large ? 'Large' : 'Regular'));
+    });
+    return b;
+  };
+  var navTop = document.querySelector('.site-nav-top');
+  if (navTop) navTop.appendChild(makeSizeButton());
+  var homeHeader = document.querySelector('body > header.home-header');
+  if (homeHeader) homeHeader.appendChild(makeSizeButton('text-size-corner'));
+  setSize(sizeIsLarge());
+  window.addEventListener('storage', function(e) { if (e.key === SIZE_KEY) setSize(e.newValue === 'large'); });
 
   // The search itself (js/site-search.js), for the box above or the home page's own
   if (document.querySelector('input[data-site-search]')) {

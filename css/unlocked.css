@@ -15,10 +15,12 @@
 /* Locked words show no letters until they open (v5.6.4), just a faint line and the lock */
 /* Light Grey, not Mid Grey: the locked row is at 75%, which took Mid Grey down to 3.97 to 1 */
 .ul-wait { flex: 1; min-width: 0; font-size: 0.78rem; color: var(--muted); }
+/* Scrambled words: every open one takes taps (rules 5 can have more than one); the one
+   the text box is working on gets the gold frame */
 .ul-word.active { border-color: rgba(204, 162, 60, 0.6); background: rgba(204, 162, 60, 0.06); }
-.ul-word.active .ul-tile { background: #1d1a26; border-color: rgba(204, 162, 60, 0.5); color: #fff; cursor: pointer; }
-.ul-word.active .ul-tile:hover:not(:disabled) { border-color: var(--gold); }
-.ul-word.active .ul-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.ul-word.scrambled .ul-tile { background: #1d1a26; border-color: rgba(204, 162, 60, 0.5); color: #fff; cursor: pointer; }
+.ul-word.scrambled .ul-tile:hover:not(:disabled) { border-color: var(--gold); }
+.ul-word.scrambled .ul-tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .ul-word.active .ul-tile.used { opacity: 0.25; cursor: default; }
 .ul-answer { flex: 1; min-width: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.12em; color: #fff; overflow-wrap: anywhere; }
 .ul-tag { flex: 0 0 auto; font-size: 0.68rem; font-weight: 700; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -30,22 +32,17 @@
 .ul-wordform { margin-top: 14px; }
 .ul-wordform label { display: block; font-size: 0.82rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
 .ul-wordform input { text-transform: uppercase; letter-spacing: 0.12em; }
-.ul-wordtools { display: flex; justify-content: space-between; margin-top: 8px; }
+.ul-wordtools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 8px; }
 .ul-link { background: none; border: 0; padding: 4px 0; color: var(--text); font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ul-link:hover { text-decoration: underline; }
 
-/* The clock on the open word (v5.8.6): a gold bar that drains over 100 seconds */
+/* Rules 4's clock on the open word (v5.8.6): a gold bar that drains over 100 seconds.
+   Only games half played when rules 5 landed (v6.0.1) still show it. */
 .ul-clock { margin-top: 10px; }
 .ul-clock-track { height: 6px; border-radius: 999px; background: #2a2a2a; overflow: hidden; }
 .ul-clock-bar { display: block; height: 100%; width: 100%; background: var(--gold); border-radius: 999px; transition: width 0.5s linear; }
 .ul-clock-text { margin: 6px 0 0; font-size: 0.74rem; color: var(--muted2); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ul-clock-bar { transition: none; } }
-
-/* The start card (v5.8.6): the two ways in, before the first move */
-.ul-start-lead { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text); }
-.ul-start-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.ul-start-row .bia-btn { flex: 1 1 200px; }
-.ul-start-note { margin: 12px 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted2); }
 
 /* Song guess */
 .ul .bia-row input[type="text"] { font-size: 1rem; }
@@ -82,5 +79,16 @@
 .ul-dist-h { margin-top: 14px; font-size: 0.72rem; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.06em; }
 
 @media (max-width: 380px) {
-  .ul-word.active .ul-tile { width: 27px; height: 34px; font-size: 0.88rem; }
+  .ul-word.scrambled .ul-tile { width: 27px; height: 34px; font-size: 0.88rem; }
+}
+
+/* Large text (v6.0.1): the tiles are sized in px, so they grow with the letters here */
+html.text-large .ul-tile { width: 34px; height: 39px; }
+html.text-large .ul-num { flex-basis: 22px; }
+/* Phones: as many letters a line as Regular (seven on a 375 px screen) */
+@media (max-width: 480px) {
+  html.text-large .ul-word.scrambled .ul-tile { width: 32px; height: 38px; }
+}
+@media (max-width: 380px) {
+  html.text-large .ul-word.scrambled .ul-tile { width: 30px; height: 38px; }
 }

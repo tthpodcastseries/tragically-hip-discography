@@ -54,16 +54,6 @@
       <span class="ul-points"><b id="ulPoints">100</b> points</span>
     </div>
 
-    <section id="ulStart" class="bia-card ul-start" aria-labelledby="ulStartTitle" hidden>
-      <h2 class="bia-h2" id="ulStartTitle">How to start</h2>
-      <p class="ul-start-lead">Five words from today's song are locked in the trunk. Open one, unscramble it, and name the song. The fewer words you need, the more you score.</p>
-      <div class="ul-start-row">
-        <button id="ulStartOpen" class="bia-btn" type="button">Open word 1</button>
-        <button id="ulStartBlind" class="bia-btn bia-btn-alt" type="button">Guess blind for 100</button>
-      </div>
-      <p class="ul-start-note">Opening a word costs 10, and its clock starts as it opens: 1 more point every 10 seconds it stays scrambled. A blind guess is the only way to 100, and a miss costs 5.</p>
-    </section>
-
     <section class="bia-card" aria-labelledby="ulWordsTitle">
       <h2 class="bia-h2" id="ulWordsTitle">Today's words</h2>
       <ol id="ulWords" class="ul-words"></ol>
@@ -79,7 +69,8 @@
         </div>
         <div class="ul-wordtools">
           <button id="ulClear" class="ul-link" type="button">Clear</button>
-          <button id="ulRevealWord" class="ul-link" type="button">Reveal it</button>
+          <button id="ulShuffle" class="ul-link" type="button">Shuffle</button>
+          <button id="ulRevealWord" class="ul-link" type="button">Unscramble it for me (-5)</button>
         </div>
       </form>
       <div id="ulWordMsg" class="bia-msg" role="status" aria-live="polite"></div>
@@ -91,7 +82,7 @@
         <input id="ulGuessInput" type="text" placeholder="Start typing a title..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ulSuggest">
         <button id="ulGuess" class="bia-btn" type="submit">Guess</button>
       </div>
-      <button id="ulNext" class="ul-link ul-pass" type="button" hidden>Open word 1 instead, worth up to 90</button>
+      <button id="ulNext" class="ul-link ul-pass" type="button" hidden>Next word (-10)</button>
       <ul id="ulSuggest" class="ul-suggest" role="listbox" aria-label="Matching songs" hidden></ul>
     </form>
     <div id="ulMsg" class="bia-msg" role="status" aria-live="polite"></div>
@@ -138,13 +129,13 @@
       <summary>How it works</summary>
       <ul>
         <li>A new puzzle drops every day at midnight Toronto time (Eastern), at the same moment for everyone, wherever you are.</li>
-        <li>Everyone gets the same song by The Hip each day, locked behind five scrambled words from its lyrics. The words run from the vaguest at the top to the biggest giveaway at the bottom.</li>
-        <li>You start on 100. Name the song blind, with no words showing, and you keep all of it. That is the only way to 100.</li>
-        <li>Opening a word costs 10. While it stays scrambled the clock takes 1 more point every 10 seconds, up to 10. Reveal it instead and you lose whatever is left of that 10. Wrong unscrambles cost nothing but time.</li>
-        <li>A wrong guess costs 5 and opens the next word. You can also open it yourself. Unscramble each word before you guess again.</li>
-        <li>Miss after word 5 and you get the album (or the year it came out, when the song is the title track) for 10 more points, then one last guess.</li>
-        <li>Get the song and you score at least 10. Miss the last guess (or give up) and the trunk stays locked for the day: you keep 1 point for each word you unscrambled yourself. Yer points add up over every game you play.</li>
-        <li>Squares: &#129001; unscrambled, &#129000; revealed, &#11035; never needed, &#128997; wrong guess, &#128191; album hint.</li>
+        <li>Everyone gets the same song by The Hip each day, locked behind five scrambled words from its lyrics. The longest word comes first and the biggest giveaway comes last.</li>
+        <li>You start on 100 with word 1 on the board. Guess the song whenever you like.</li>
+        <li>Unscramble a word yourself and it costs nothing. Tap Shuffle to mix the letters for a fresh look. Need a hand? Have it unscrambled for you for 5.</li>
+        <li>A wrong guess costs 10 and opens the next word. Stuck with no guess? Next word opens it for the same 10.</li>
+        <li>Miss after word 5 and you get the album (or the year it came out, when the song is the title track), then one last guess.</li>
+        <li>Get the song and you keep what's left. Miss the last guess (or give up) and the trunk stays locked for the day: you keep 1 point for each word you unscrambled yourself. Yer points add up over every game you play.</li>
+        <li>Squares: &#129001; unscrambled, &#129000; unscrambled for you, &#11036; left scrambled, &#11035; never opened, &#128997; wrong guess, &#9193; next word, &#128191; album hint.</li>
         <li>Yer stats are saved on this device only.</li>
       </ul>
     </details>
