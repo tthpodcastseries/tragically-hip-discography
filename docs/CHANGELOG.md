@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.0.2
+**Trouble at the Henhouse - Patch** - December 3, 2026
+Two fixes after players found the games confusing (jD, December 3, 2026).
+- **'Mystery' colours:** the boxes and keys now use Wordle's dark-mode colours, so anyone who plays Wordle reads them at a glance: green is the right letter in the right spot, yellow is in the word in another spot, grey is not in the word, all with white letters. The bar (green) and dot (yellow) stay, so colour is still never the only clue. Keys not in the word stay dark and faded. The copied score uses Wordle's squares (green, yellow, black) and the score card the same colours. Scores shared December 1 to 3 keep the old squares. Gold and red leave the game's boxes (jD, December 3, 2026: off-brand colours are fine here).
+- **'(Un)Locked' Shuffle:** now a real button with an icon, "Shuffle letters", first in the row under the scrambled word, instead of a small text link between Clear and "Unscramble it for me".
+- **How:** `css/mystery.css`, `js/mystery.js`, `mystery.html` (How it works); `unlocked.html`, `css/unlocked.css`.
+- Cache bumped to `hh-v6.0.2`; footer label bumped to v6.0.2 (Trouble at the Henhouse - Patch)
+
 ## v6.0.1
 **Trouble at the Henhouse - Patch** - December 2, 2026
 New rules for '(Un)Locked' and a text size button on every page (jD, December 2, 2026).

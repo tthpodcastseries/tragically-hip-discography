@@ -1,8 +1,10 @@
 /* mystery.html - 'Mystery', the daily word game (v6.0).
    Builds on bring-it-all-back.css (loaded first); only what's new lives here.
-   Gold and red are fills only, never the colour of words (jD, 2026-10-31): gold boxes take
-   Deep Black letters, red boxes white ones. Each colour also has its own mark (a bar for
-   gold, a dot for red), so the boxes read without colour. */
+   The boxes and keys use Wordle's dark-mode colours, so anyone who plays Wordle reads them
+   at a glance (jD, 2026-12-03; players found gold and red confusing): green right spot,
+   yellow wrong spot, grey not in the word, all with white letters. Each colour also keeps its
+   own mark (a bar for green, a dot for yellow), so the boxes read without colour. */
+.my { --my-hit: #538d4e; --my-near: #b59f3b; --my-miss: #3a3a3c; }
 
 /* The board: six rows, one box a letter. Boxes shrink to fit eight letters on a phone. */
 .my-board { --len: 5; --gap: 6px; display: grid; gap: var(--gap); margin: 14px auto 0; width: 100%; max-width: calc(var(--len) * 62px + (var(--len) - 1) * var(--gap)); }
@@ -11,10 +13,10 @@
 .len-7 .my-tile, .len-8 .my-tile { font-size: clamp(1rem, 5vw, 1.6rem); }
 .my-row.current .my-tile { border-color: #3a3546; }
 .my-tile.filled { border-color: #929292; }
-.my-tile.hit { background: var(--gold); border-color: var(--gold); color: #0e0b16; }
-.my-tile.near { background: var(--red); border-color: var(--red); color: #fff; }
-.my-tile.miss { background: #2a2635; border-color: #2a2635; color: #d9d9d9; }
-.my-tile.hit::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 3px; border-radius: 2px; background: #0e0b16; }
+.my-tile.hit { background: var(--my-hit); border-color: var(--my-hit); color: #fff; }
+.my-tile.near { background: var(--my-near); border-color: var(--my-near); color: #fff; }
+.my-tile.miss { background: var(--my-miss); border-color: var(--my-miss); color: #fff; }
+.my-tile.hit::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 3px; border-radius: 2px; background: #fff; }
 .my-tile.near::after { content: ''; position: absolute; top: 9%; right: 9%; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
 
 .my-row.flip .my-tile { animation: my-flip 0.4s ease; }
@@ -33,8 +35,9 @@
 .my-key:hover:not(:disabled) { border-color: var(--gold); }
 .my-key:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .my-key:disabled { cursor: default; }
-.my-key.hit { background: var(--gold); border-color: var(--gold); color: #0e0b16; }
-.my-key.near { background: var(--red); border-color: var(--red); }
+.my-key.hit { background: var(--my-hit); border-color: var(--my-hit); color: #fff; }
+.my-key.near { background: var(--my-near); border-color: var(--my-near); color: #fff; }
+/* Unused keys are already dark here, so keys not in the word go darker still and fade, as Wordle's do */
 .my-key.miss { background: #141414; border-color: #141414; color: #929292; }
 
 /* The end */

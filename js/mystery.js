@@ -1,7 +1,7 @@
 // mystery.js - 'Mystery', the daily word game (v6.0 'Trouble at the Henhouse')
 // One hidden word a day, the same for everyone, from the world of The Hip: a song title,
 // an album, the band, or the lyrics. Five to eight letters, six tries. After each try a
-// box is gold (right letter, right spot), red (in the word, another spot), or dark.
+// box is green (right letter, right spot), yellow (in the word, another spot), or grey.
 // Everything runs in the browser from data/mystery-pool.json and the day's guess list,
 // data/mystery-words-N.json (both from scripts/build-mystery-pool.js); there is no server
 // and nothing is sent anywhere except anonymous Umami event names.
@@ -19,8 +19,8 @@
   const NAME = 'Mystery';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  // Gold = right spot, red = wrong spot, black = not in the word
-  const SQ = { hit: '\u{1F7E8}', near: '\u{1F7E5}', miss: '\u{2B1B}' };
+  // Wordle's squares (jD, 2026-12-03): green = right spot, yellow = wrong spot, black = not in the word
+  const SQ = { hit: '\u{1F7E9}', near: '\u{1F7E8}', miss: '\u{2B1B}' };
   const SAY = { hit: 'right spot', near: 'in the word, another spot', miss: 'not in the word' };
   const RANK = { miss: 1, near: 2, hit: 3 };
 
@@ -410,7 +410,7 @@
     instagram: { w: 1080, h: 1350, file: 'instagram' },
     story: { w: 1080, h: 1920, file: 'instagram-story' },
   };
-  const FILL = { hit: '#CCA23C', near: '#C8102E', miss: '#2a2635' };
+  const FILL = { hit: '#538d4e', near: '#b59f3b', miss: '#3a3a3c' };
   let cardFormat = 'facebook';
   let currentCard = null;
   const cardFile = () => 'mystery-' + puzzleNo + '-' + FORMATS[cardFormat].file + '.png';
