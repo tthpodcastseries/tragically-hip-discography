@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.0.3
+**Trouble at the Henhouse - Patch** - December 3, 2026
+The text size button gets a third size and says what it does (jD, December 3, 2026).
+- **Text size: Big, Bigger, Biggest:** the button now reads "Text size" with the size it is on underneath, in place of the "Aa" circle. Each tap moves one step: Big (the normal size), Bigger (about 15% bigger, the old Large), Biggest (about 30% bigger, new), then back to Big. The button fills gold when the text is above Big, and its own words stay the same size so the menu bar never moves. Anyone who picked Large in v6.0.1 lands on Bigger. The choice stays on the device (`tth_text_size`: nothing, `large`, or `xlarge`) and applies before the page draws. The '(Un)Locked' tiles grow with Biggest too. Umami keeps the event names Regular, Large, and Extra Large, so the counts carry on. The privacy page says "Bigger or Biggest".
+- **How:** `js/shared-footer.js` (the button), `js/clean-address.js` (applies Biggest in the `<head>`), `css/shared.css` (`html.text-xlarge` and the button), `css/unlocked.css`; `privacy.html`.
+- Cache bumped to `hh-v6.0.3`; footer label bumped to v6.0.3 (Trouble at the Henhouse - Patch)
+
 ## v6.0.2
 **Trouble at the Henhouse - Patch** - December 3, 2026
 Two fixes after players found the games confusing (jD, December 3, 2026).

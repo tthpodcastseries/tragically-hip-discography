@@ -15,13 +15,16 @@
 // If anything here goes wrong it cuts the whole "?" part, tags and all: losing a tag is
 // fine, leaking a search word is not. scripts/audit-site.js fails if a page has the
 // Umami tag without this script ahead of it.
-// Text size (v6.0.1, jD 2026-12-02). Not about the address, but this is the one script in
-// the <head> of every page, so the fan's Large choice lands before the page draws and
-// nothing jumps. The button itself lives in js/shared-footer.js.
+// Text size (v6.0.1, three steps in v6.0.3, jD 2026-12-03). Not about the address, but
+// this is the one script in the <head> of every page, so the fan's Bigger or Biggest
+// choice lands before the page draws and nothing jumps. The button itself lives in
+// js/shared-footer.js.
 (function () {
   try {
-    if (localStorage.getItem('tth_text_size') === 'large') document.documentElement.classList.add('text-large');
-  } catch (e) { /* no storage: regular size */ }
+    var size = localStorage.getItem('tth_text_size');
+    if (size === 'large') document.documentElement.classList.add('text-large');
+    else if (size === 'xlarge') document.documentElement.classList.add('text-xlarge');
+  } catch (e) { /* no storage: normal size */ }
 })();
 
 (function () {

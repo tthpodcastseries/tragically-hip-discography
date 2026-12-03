@@ -98,3 +98,12 @@ html.text-large .ul-num { flex-basis: 22px; }
 @media (max-width: 380px) {
   html.text-large .ul-word.scrambled .ul-tile { width: 30px; height: 38px; }
 }
+/* Biggest text (v6.0.3): the same again, a size up */
+html.text-xlarge .ul-tile { width: 38px; height: 44px; }
+html.text-xlarge .ul-num { flex-basis: 26px; }
+@media (max-width: 480px) {
+  html.text-xlarge .ul-word.scrambled .ul-tile { width: 34px; height: 42px; }
+}
+@media (max-width: 380px) {
+  html.text-xlarge .ul-word.scrambled .ul-tile { width: 31px; height: 40px; font-size: 1rem; }
+}

@@ -311,15 +311,18 @@ body > header:not(.home-header):not(.map-header)::before { content: ''; display:
   .site-nav-links { grid-template-columns: 1fr; }
 }
 
-/* ─── Text size (v6.0.1) ───
-   The "Aa" button (js/shared-footer.js) sets html.text-large. Nearly every size on the
-   site is in rem, so this one line makes the words about 15% bigger everywhere. The menu
-   bar's heights are in px, so --site-nav-h doesn't change. */
+/* ─── Text size (v6.0.1, three steps in v6.0.3) ───
+   The "Text size" button (js/shared-footer.js) sets html.text-large (Bigger) or
+   html.text-xlarge (Biggest). Nearly every size on the site is in rem, so one line each
+   makes the words about 15% or 30% bigger everywhere. The menu bar's heights and the
+   button's own words are in px, so --site-nav-h doesn't change and the button never grows. */
 html.text-large { font-size: 115%; }
-.text-size-btn { flex-shrink: 0; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid rgba(204, 162, 60, 0.45); background: transparent; color: var(--text); font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-.text-size-btn small { font-size: 11px; font-weight: 700; }
+html.text-xlarge { font-size: 130%; }
+.text-size-btn { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 80px; height: 44px; padding: 0 6px; border-radius: 12px; border: 1px solid rgba(204, 162, 60, 0.7); background: transparent; color: var(--text); font-family: 'Poppins', sans-serif; line-height: 1; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.text-size-label { font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+.text-size-now { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
 .text-size-btn:hover { border-color: var(--gold); background: rgba(204, 162, 60, 0.08); }
-.text-size-btn[aria-pressed="true"] { border-color: var(--gold); background: rgba(204, 162, 60, 0.18); }
+html.text-large .text-size-btn, html.text-xlarge .text-size-btn { border-color: var(--gold); background: rgba(204, 162, 60, 0.18); }
 .text-size-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .text-size-corner { position: absolute; top: 12px; right: 12px; z-index: 2; }
 

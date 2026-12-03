@@ -1,7 +1,7 @@
 // shared-footer.js - The Hip Handbook
 // Injects site footer and registers service worker
 (function() {
-  var version = 'v6.0.2 (Trouble at the Henhouse - Patch)';
+  var version = 'v6.0.3 (Trouble at the Henhouse - Patch)';
 
   // Search folding (audit FUNC-05): searches compare folded text on both sides, so a curly
   // apostrophe matches a straight one and "Montreal" finds "Montréal". Used by the setlist,
@@ -215,32 +215,47 @@
     });
   }
 
-  // ─── Text size: Regular or Large (v6.0.1, jD 2026-12-02) ───
-  // One "Aa" button in the site menu bar, and at the top corner of the home page. Large
-  // sets html.text-large (css/shared.css: about 15% bigger). The choice stays on this
-  // device; js/clean-address.js applies it in the <head> so the page never jumps. The
-  // games page's embedded games hear about a change through the storage event.
+  // ─── Text size: Big, Bigger, Biggest (v6.0.1, three steps in v6.0.3, jD 2026-12-03) ───
+  // One "Text size" button in the site menu bar, and at the top corner of the home page.
+  // Each tap moves one step: Big (the normal size), Bigger (html.text-large, about 15%
+  // bigger), Biggest (html.text-xlarge, about 30% bigger), then back to Big. The button
+  // says the size it is on. The choice stays on this device (tth_text_size: nothing,
+  // 'large', or 'xlarge'); js/clean-address.js applies it in the <head> so the page never
+  // jumps. The games page's embedded games hear about a change through the storage event.
+  // Umami keeps the old names (Regular, Large, Extra Large) so the counts carry on.
   var SIZE_KEY = 'tth_text_size';
-  var sizeIsLarge = function() { return document.documentElement.classList.contains('text-large'); };
-  var setSize = function(large) {
-    document.documentElement.classList.toggle('text-large', large);
+  var SIZES = [
+    { key: '', cls: '', word: 'Big', track: 'Regular' },
+    { key: 'large', cls: 'text-large', word: 'Bigger', track: 'Large' },
+    { key: 'xlarge', cls: 'text-xlarge', word: 'Biggest', track: 'Extra Large' }
+  ];
+  var sizeIndex = function(key) {
+    for (var i = 1; i < SIZES.length; i++) if (SIZES[i].key === key) return i;
+    return 0;
+  };
+  var sizeNow = 0;
+  var setSize = function(i) {
+    sizeNow = i;
+    var root = document.documentElement;
+    SIZES.forEach(function(s) { if (s.cls) root.classList.toggle(s.cls, s === SIZES[i]); });
+    var next = SIZES[(i + 1) % SIZES.length];
     Array.prototype.forEach.call(document.querySelectorAll('.text-size-btn'), function(b) {
-      b.setAttribute('aria-pressed', String(large));
-      b.title = large ? 'Text size: Large (tap for Regular)' : 'Text size: Regular (tap for Large)';
+      b.querySelector('.text-size-now').textContent = SIZES[i].word;
+      b.setAttribute('aria-label', 'Text size: ' + SIZES[i].word + '. Tap for ' + next.word + '.');
+      b.title = 'Text size: ' + SIZES[i].word + ' (tap for ' + next.word + ')';
     });
   };
-  try { if (localStorage.getItem(SIZE_KEY) === 'large') document.documentElement.classList.add('text-large'); } catch (e) { /* regular */ }
+  try { sizeNow = sizeIndex(localStorage.getItem(SIZE_KEY)); } catch (e) { /* normal size */ }
   var makeSizeButton = function(extra) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'text-size-btn' + (extra ? ' ' + extra : '');
-    b.setAttribute('aria-label', 'Large text');
-    b.innerHTML = '<span aria-hidden="true">A<small>a</small></span>';
+    b.innerHTML = '<span class="text-size-label" aria-hidden="true">Text size</span><span class="text-size-now" aria-hidden="true"></span>';
     b.addEventListener('click', function() {
-      var large = !sizeIsLarge();
-      try { if (large) localStorage.setItem(SIZE_KEY, 'large'); else localStorage.removeItem(SIZE_KEY); } catch (e) { /* this page only */ }
-      setSize(large);
-      trackEvent('Text size - ' + (large ? 'Large' : 'Regular'));
+      var i = (sizeNow + 1) % SIZES.length;
+      try { if (SIZES[i].key) localStorage.setItem(SIZE_KEY, SIZES[i].key); else localStorage.removeItem(SIZE_KEY); } catch (e) { /* this page only */ }
+      setSize(i);
+      trackEvent('Text size - ' + SIZES[i].track);
     });
     return b;
   };
@@ -248,8 +263,8 @@
   if (navTop) navTop.appendChild(makeSizeButton());
   var homeHeader = document.querySelector('body > header.home-header');
   if (homeHeader) homeHeader.appendChild(makeSizeButton('text-size-corner'));
-  setSize(sizeIsLarge());
-  window.addEventListener('storage', function(e) { if (e.key === SIZE_KEY) setSize(e.newValue === 'large'); });
+  setSize(sizeNow);
+  window.addEventListener('storage', function(e) { if (e.key === SIZE_KEY) setSize(sizeIndex(e.newValue)); });
 
   // The search itself (js/site-search.js), for the box above or the home page's own
   if (document.querySelector('input[data-site-search]')) {
