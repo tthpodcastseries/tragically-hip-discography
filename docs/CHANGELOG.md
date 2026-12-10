@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.0.7
+**Trouble at the Henhouse - Patch** - December 10, 2026
+Tomorrow's 'Little Bones' clip, with jD's approval (jD, December 10, 2026).
+- **No. 26 'One Night in Copenhagen'** (December 11) starts where jD set it on the setup page, not 30% in. It may already be in play east of Toronto, so it went through `APPROVED` (empty it after this push).
+- **Schedule check:** `APPROVED` now also covers a changed detail (a clip's start point) on a day that may already be in play. Before, it only covered a swapped puzzle, and such a change always failed.
+- **How:** `data/clip-starts.json`, `data/clip-pool.json`, `scripts/check-game-schedule.js`.
+- Cache bumped to `hh-v6.0.7`; footer label bumped to v6.0.7 (Trouble at the Henhouse - Patch)
+
 ## v6.0.6
 **Trouble at the Henhouse - Patch** - December 10, 2026
 Start points for the two swapped 'Little Bones' tapes (jD, December 10, 2026).

@@ -62,7 +62,8 @@ const USE_LOCK = !flag('--no-lock') || UPDATE_LOCK;
 // Puzzle changes jD approved by puzzle number, per file, e.g. 'trunk-pool.json': [116].
 // They are listed but don't fail either check, and --update-lock records their new
 // fingerprint. Only add a puzzle here when jD says so; take it out once pushed.
-const APPROVED = {};
+// jD, December 10, 2026: new start point for No. 26, the day before it opens
+const APPROVED = { 'clip-pool.json': [26] };
 
 // A start-date move jD approved, per file, e.g. 'trunk-pool.json': ['2026-11-04', '2026-11-02'].
 // Only for a game nobody has played yet: it lets that exact move through both checks once
@@ -276,7 +277,8 @@ function checkAgainst(g) {
     if (i >= b.length) { (notOpen ? refreshed : moved).push(`${day(i)} ${g.label(a[i])} is gone`); continue; }
     if (g.keyOf(a[i]) !== g.keyOf(b[i])) (ok.includes(i + 1) || notOpen ? approved : moved).push(`${day(i)} was ${g.label(a[i])}, now ${g.label(b[i])}`);
     else if (JSON.stringify(a[i]) !== JSON.stringify(b[i])) {
-      if (i + 1 <= lockedThrough) lockedChanged.push(`${day(i)} ${g.label(b[i])}`);
+      // A detail (a clip's start point) on a day that may be in play: only with jD's approval
+      if (i + 1 <= lockedThrough) (ok.includes(i + 1) ? approved : lockedChanged).push(`${day(i)} ${g.label(b[i])}${ok.includes(i + 1) ? ' (details only)' : ''}`);
       else { const note = g.detailNote(a[i], b[i]); (note ? dateChanged : refreshed).push(`${day(i)} ${g.label(b[i])}${note ? ': ' + note : ''}`); }
     }
   }
