@@ -62,3 +62,28 @@
 .gs-link.is-done { text-decoration-color: var(--gold); }
 .gs-link.is-wrong { text-decoration-color: var(--red); }
 .gs-foot { margin-top: 18px; }
+
+/* Tabs and 'Are We Family' (v6.0.8) */
+.gs-tabs { display: flex; gap: 8px; margin: 6px 0 4px; }
+.gs-tab { flex: 1; min-height: 44px; border-radius: 8px; border: 1px solid #3a3a3a; background: var(--bg); color: var(--muted); font: 600 0.95rem 'Poppins', sans-serif; cursor: pointer; }
+.gs-tab[aria-pressed="true"] { color: var(--text); border-color: var(--gold); box-shadow: inset 0 -3px 0 var(--gold); }
+.gs-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.aw-group { border: 1px solid #2a2a2a; border-left: 3px solid var(--gold); border-radius: 8px; padding: 12px; margin-top: 12px; display: grid; gap: 6px; }
+.aw-head { display: flex; align-items: center; gap: 6px; }
+.aw-rank { flex: 1; color: var(--muted2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.aw-group input { font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid #3a3a3a; border-radius: 8px; padding: 8px 10px; width: 100%; font-family: 'Poppins', sans-serif; }
+.aw-group input:disabled { opacity: 0.7; }
+.aw-group input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.aw-labelin { font-weight: 700; }
+.aw-song { display: flex; gap: 6px; margin-top: 4px; }
+.aw-song input:first-child { flex: 1; }
+.aw-song .aw-hl { width: 7.5em; flex: none; font-size: 14px; }
+.aw-why { color: var(--muted2); font-size: 0.8rem; margin: 0 0 2px 4px; min-height: 0; }
+.aw-why:empty { display: none; }
+.aw-notein { font-size: 14px !important; margin-top: 6px; }
+.gs-herrings ul { margin: 6px 0 0 1.2em; color: var(--muted); font-size: 0.85rem; display: grid; gap: 2px; }
+#awNextOpen { margin-left: auto; }
+@media (max-width: 520px) {
+  .aw-song { flex-direction: column; gap: 4px; }
+  .aw-song .aw-hl { width: 9em; min-height: 0; padding: 4px 8px; font-size: 14px; }
+}

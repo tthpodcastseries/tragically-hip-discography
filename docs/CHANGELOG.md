@@ -1,5 +1,17 @@
 # Changelog
 
+## v6.0.8
+**Trouble at the Henhouse - Patch** - December 10, 2026
+'Are We Family' joins the setup page: Claude Code writes the puzzles, jD fixes the details and approves them (jD, December 10, 2026: "you write. i review.").
+- **New tab** on `/game-setup`: 'Little Bones' and 'Are We Family'. Each draft shows its four groups (easiest first), the evidence for every song (the album, the Countdown place, the live count, or the lyric line), and its red herrings. jD can rename a group, swap a song (picked from the official song list), move a group up or down, add a hidden word or a line under a group, then Approve, or send it back with "Needs a change" and a note.
+- **Eight drafts waiting**, Nos. 16 to 23 (Saturdays, March 6 to April 24, 2027), written from the Handbook's own data only. Nothing reaches the game until jD approves, Claude Code pulls, and jD pushes.
+- **Scripts:** `check-family-drafts.js` works out each group from the data and proves there's only one way to sort the 16 songs; `send-family-drafts.js` sends drafts to the page (never over one jD has touched, unless he sent it back); `pull-game-setup.js` now also adds approved puzzles to the end of `data/family-puzzles.json`, in number order, rechecked first. A swapped song that no longer fits its group holds the puzzle back for a look.
+- **Database:** the setup table keeps a puzzle's groups, and a new `setup_save_puzzle` function saves them, behind the same passphrase (`docs/The Hip Handbook - Game Setup - Are We Family.sql`, applied December 10, 2026; the Rebuild file has it too).
+- **Approval list emptied:** `APPROVED` in `scripts/check-game-schedule.js` is back to empty now that v6.0.7 is pushed.
+- **Privacy:** "My setup page" now says "the games", not "the daily games" ('Are We Family' is weekly). Nothing new is kept about anyone.
+- **How:** `game-setup.html`, `js/game-setup.js`, `css/game-setup.css`, `scripts/check-family-drafts.js`, `scripts/send-family-drafts.js`, `scripts/pull-game-setup.js`, `data/source/family-drafts.json` (not published), `privacy.html`.
+- Cache bumped to `hh-v6.0.8`; footer label bumped to v6.0.8 (Trouble at the Henhouse - Patch)
+
 ## v6.0.7
 **Trouble at the Henhouse - Patch** - December 10, 2026
 Tomorrow's 'Little Bones' clip, with jD's approval (jD, December 10, 2026).

@@ -1,0 +1,509 @@
+{
+  "about": "Claude Code's draft 'Are We Family' puzzles, waiting for jD on the setup page (/game-setup). Checked with node scripts/check-family-drafts.js and sent with node --env-file=.env scripts/send-family-drafts.js. jD fixes the details and approves them there; node --env-file=.env scripts/pull-game-setup.js adds the approved ones to data/family-puzzles.json. Each group's rule says where its songs come from (see check-family-drafts.js). Not published (data/source is left out).",
+  "puzzles": [
+    {
+      "no": 16,
+      "groups": [
+        {
+          "label": "Songs from \"Trouble at the Henhouse\"",
+          "rule": {
+            "type": "album",
+            "album": "Trouble at the Henhouse"
+          },
+          "songs": [
+            "Apartment Song",
+            "Butts Wigglin'",
+            "Put It Off",
+            "Let's Stay Engaged"
+          ]
+        },
+        {
+          "label": "Night or dark in the title",
+          "rule": {
+            "type": "title",
+            "words": [
+              "night",
+              "dark",
+              "darkest"
+            ]
+          },
+          "songs": [
+            "Here, in the Dark",
+            "The Dark Canuck",
+            "The Darkest One",
+            "One Night in Copenhagen"
+          ]
+        },
+        {
+          "label": "Numbers Thirteen to Sixteen on the Top Forty Countdown",
+          "rule": {
+            "type": "rank",
+            "from": 13,
+            "to": 16
+          },
+          "songs": [
+            "At the Hundredth Meridian",
+            "Escape Is at Hand for the Travellin' Man",
+            "Fireworks",
+            "Fully Completely"
+          ]
+        },
+        {
+          "label": "The moon in the lyrics",
+          "rule": {
+            "type": "lyrics",
+            "words": [
+              "moon"
+            ]
+          },
+          "songs": [
+            "Skeleton Park",
+            "Morning Moon",
+            "I'm a Werewolf, Baby",
+            "Sharks"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 17,
+      "groups": [
+        {
+          "label": "Songs from \"In Violet Light\"",
+          "rule": {
+            "type": "album",
+            "album": "In Violet Light"
+          },
+          "songs": [
+            "All Tore Up",
+            "Throwing Off Glass",
+            "Problem Bears",
+            "Ultra Mundane"
+          ]
+        },
+        {
+          "label": "Weather or a season in the title",
+          "rule": {
+            "type": "title",
+            "words": [
+              "turbulence",
+              "rain",
+              "hailstone",
+              "springtime"
+            ]
+          },
+          "songs": [
+            "Freak Turbulence",
+            "Rain, Hearts and Fire",
+            "Hailstone Hands of God",
+            "Springtime in Vienna"
+          ]
+        },
+        {
+          "label": "Played live only twice",
+          "rule": {
+            "type": "played",
+            "min": 2,
+            "max": 2
+          },
+          "songs": [
+            "About This Map",
+            "Cemetery Sideroad",
+            "The New Maybe",
+            "Radio Show"
+          ],
+          "note": "In the Handbook's setlists."
+        },
+        {
+          "label": "A phone in the lyrics",
+          "rule": {
+            "type": "lyrics",
+            "words": [
+              "phone"
+            ]
+          },
+          "songs": [
+            "A Beautiful Thing",
+            "Insomniacs",
+            "Goodnight Josephine",
+            "In Sarnia"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 18,
+      "groups": [
+        {
+          "label": "Songs from \"Man Machine Poem\"",
+          "rule": {
+            "type": "album",
+            "album": "Man Machine Poem"
+          },
+          "songs": [
+            "Machine",
+            "Hot Mic",
+            "Great Soul",
+            "What Blue"
+          ]
+        },
+        {
+          "label": "Born, killing, or death in the title",
+          "rule": {
+            "type": "title",
+            "words": [
+              "born",
+              "killing",
+              "death"
+            ]
+          },
+          "songs": [
+            "Born in the Water",
+            "Inevitability of Death",
+            "Killing Time",
+            "Summer's Killing Us"
+          ]
+        },
+        {
+          "label": "Numbers Twenty-Five to Twenty-Eight on the Top Forty Countdown",
+          "rule": {
+            "type": "rank",
+            "from": 25,
+            "to": 28
+          },
+          "songs": [
+            "Boots or Hearts",
+            "Flamenco",
+            "My Music at Work",
+            "Scared"
+          ]
+        },
+        {
+          "label": "Track Twelve on their album",
+          "rule": {
+            "type": "track",
+            "n": 12
+          },
+          "songs": [
+            "Country Day",
+            "Eldorado",
+            "Emergency",
+            "Train Overnight"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 19,
+      "groups": [
+        {
+          "label": "Songs from \"Day for Night\"",
+          "rule": {
+            "type": "album",
+            "album": "Day for Night"
+          },
+          "songs": [
+            "Fire in the Hole",
+            "Impossibilium",
+            "Daredevil",
+            "Yawning or Snarling"
+          ]
+        },
+        {
+          "label": "Family in the title",
+          "rule": {
+            "type": "title",
+            "words": [
+              "family",
+              "kids",
+              "daddy"
+            ]
+          },
+          "songs": [
+            "Are We Family",
+            "Family Band",
+            "The Kids Don't Get It",
+            "Don't Wake Daddy"
+          ],
+          "note": "Kids and Daddy count."
+        },
+        {
+          "label": "Never played live",
+          "rule": {
+            "type": "played",
+            "min": 0,
+            "max": 0
+          },
+          "songs": [
+            "Hush",
+            "If You Lived Here",
+            "Not Necessary",
+            "As I Wind Down the Pines"
+          ],
+          "note": "In the Handbook's setlists."
+        },
+        {
+          "label": "Track Three on their album",
+          "rule": {
+            "type": "track",
+            "n": 3
+          },
+          "songs": [
+            "In View",
+            "The Last Recluse",
+            "The Lookahead",
+            "Save the Planet"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 20,
+      "groups": [
+        {
+          "label": "Songs from \"We Are the Same\"",
+          "rule": {
+            "type": "album",
+            "album": "We Are the Same"
+          },
+          "songs": [
+            "Frozen in My Tracks",
+            "Now the Struggle Has a Name",
+            "Queen of the Furrows",
+            "The Exact Feeling"
+          ]
+        },
+        {
+          "label": "Numbers Seventeen to Twenty on the Top Forty Countdown",
+          "rule": {
+            "type": "rank",
+            "from": 17,
+            "to": 20
+          },
+          "songs": [
+            "Cordelia",
+            "Fifty Mission Cap",
+            "It's a Good Life If You Don't Weaken",
+            "Wheat Kings"
+          ]
+        },
+        {
+          "label": "God in the lyrics",
+          "rule": {
+            "type": "lyrics",
+            "words": [
+              "god"
+            ]
+          },
+          "songs": [
+            "Looking for a Place to Happen",
+            "Reformed Baptist Blues",
+            "In a World Possessed by the Human Mind",
+            "Country Day"
+          ]
+        },
+        {
+          "label": "Track Eleven on their album",
+          "rule": {
+            "type": "track",
+            "n": 11
+          },
+          "songs": [
+            "Sherpa",
+            "Wild Mountain Honey",
+            "The Wherewithal",
+            "Opiated"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 21,
+      "groups": [
+        {
+          "label": "Songs from \"Phantom Power\"",
+          "rule": {
+            "type": "album",
+            "album": "Phantom Power"
+          },
+          "songs": [
+            "Chagrin Falls",
+            "Membership",
+            "Something On",
+            "Vapour Trails"
+          ]
+        },
+        {
+          "label": "IS in the title",
+          "rule": {
+            "type": "title",
+            "words": [
+              "is"
+            ]
+          },
+          "songs": [
+            "Heaven Is a Better Place Today",
+            "If New Orleans Is Beat",
+            "Love Is a First",
+            "Escape Is at Hand for the Travellin' Man"
+          ]
+        },
+        {
+          "label": "Opened the most shows, Numbers Five to Eight",
+          "rule": {
+            "type": "top",
+            "stat": "o",
+            "from": 5,
+            "to": 8
+          },
+          "songs": [
+            "Use It Up",
+            "Yer Not the Ocean",
+            "New Orleans Is Sinking",
+            "Vaccination Scar"
+          ],
+          "note": "In the Handbook's setlists."
+        },
+        {
+          "label": "A dog in the lyrics",
+          "rule": {
+            "type": "lyrics",
+            "words": [
+              "dog"
+            ]
+          },
+          "songs": [
+            "An Inch an Hour",
+            "Leave",
+            "The Rules",
+            "Thugs"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 22,
+      "groups": [
+        {
+          "label": "Songs from \"Fully Completely\"",
+          "rule": {
+            "type": "album",
+            "album": "Fully Completely"
+          },
+          "songs": [
+            "Lionized",
+            "Pigeon Camera",
+            "We'll Go Too",
+            "Locked in the Trunk of a Car"
+          ]
+        },
+        {
+          "label": "OF in the title",
+          "rule": {
+            "type": "title",
+            "words": [
+              "of"
+            ]
+          },
+          "songs": [
+            "The Heart of the Melt",
+            "The Last of the Unplucked Gems",
+            "The Lonely End of the Rink",
+            "Inevitability of Death"
+          ]
+        },
+        {
+          "label": "Numbers Twenty-One to Twenty-Four on the Top Forty Countdown",
+          "rule": {
+            "type": "rank",
+            "from": 21,
+            "to": 24
+          },
+          "songs": [
+            "Lake Fever",
+            "Long Time Running",
+            "Poets",
+            "Three Pistols"
+          ]
+        },
+        {
+          "label": "A gun in the lyrics",
+          "rule": {
+            "type": "lyrics",
+            "words": [
+              "gun"
+            ]
+          },
+          "songs": [
+            "Coffee Girl",
+            "Highway Girl",
+            "I'll Believe In You (Or I'll Be Leaving You Tonight)",
+            "The Drop-Off"
+          ]
+        }
+      ]
+    },
+    {
+      "no": 23,
+      "groups": [
+        {
+          "label": "Songs from \"Up to Here\"",
+          "rule": {
+            "type": "album",
+            "album": "Up to Here"
+          },
+          "songs": [
+            "When the Weight Comes Down",
+            "Everytime You Go",
+            "She Didn't Know",
+            "38 Years Old"
+          ]
+        },
+        {
+          "label": "Played most in encores, Numbers Five to Eight",
+          "rule": {
+            "type": "top",
+            "stat": "e",
+            "from": 5,
+            "to": 8
+          },
+          "songs": [
+            "Wheat Kings",
+            "At the Hundredth Meridian",
+            "Fire in the Hole",
+            "My Music at Work"
+          ],
+          "note": "In the Handbook's setlists."
+        },
+        {
+          "label": "Rain in the lyrics",
+          "rule": {
+            "type": "lyrics",
+            "words": [
+              "rain"
+            ]
+          },
+          "songs": [
+            "Ahead by a Century",
+            "You're Everywhere",
+            "Fiddler's Green",
+            "Machine"
+          ]
+        },
+        {
+          "label": "Track Seven on their album",
+          "rule": {
+            "type": "track",
+            "n": 7
+          },
+          "songs": [
+            "Bring It All Back",
+            "Nautical Disaster",
+            "Pretend",
+            "The Completists"
+          ]
+        }
+      ]
+    }
+  ]
+}

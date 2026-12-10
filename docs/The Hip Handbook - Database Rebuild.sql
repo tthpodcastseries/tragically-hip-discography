@@ -23,7 +23,8 @@
 --     the optional step 11), so if anything fails nothing is half-built.
 --     Expect the check table at the end:
 --       public key can call | claim_member, setup_list_picks, setup_save_pick,
---                               setup_sign_in, unlock_member, update_attended_shows
+--                               setup_save_puzzle, setup_sign_in, unlock_member,
+--                               update_attended_shows
 --       tables closed       | true
 --       secret set          | true
 --  3. Put the members back from the latest private CSV backup:
@@ -533,7 +534,7 @@ $function$;
 
 
 -- ---------------------------------------------------------------------------
--- 9b. The setup page (/game-setup, v6.0.4): jD's puzzle picks, behind a
+-- 9b. The setup page (/game-setup, v6.0.4; 'Are We Family' puzzles v6.0.8): jD's puzzle picks, behind a
 --     passphrase checked here. After a rebuild, set it again in the SQL Editor:
 --       select public.setup_set_passphrase('yer own words');
 -- ---------------------------------------------------------------------------
@@ -542,8 +543,9 @@ create table if not exists public.setup_picks (
   puzzle_key text        not null,             -- little-bones: "song-slug@showId"
   puzzle_no  integer     not null,
   start_at   numeric(7,1),                     -- seconds into the track; null = no change
-  status     text        not null default 'done' check (status in ('done', 'wrong', 'later')),
+  status     text        not null default 'done' check (status in ('done', 'wrong', 'later', 'draft', 'approved', 'change')),
   note       text        check (note is null or length(note) <= 500),
+  data       jsonb       check (data is null or (jsonb_typeof(data) = 'object' and length(data::text) <= 20000)),  -- are-we-family: a whole puzzle
   updated_at timestamptz not null default now(),
   primary key (game, puzzle_key)
 );
@@ -613,7 +615,7 @@ begin
   return coalesce((
     select jsonb_agg(jsonb_build_object(
              'key', puzzle_key, 'no', puzzle_no, 'at', start_at, 'status', status,
-             'note', note, 'updated', updated_at) order by puzzle_no)
+             'note', note, 'data', data, 'updated', updated_at) order by puzzle_no)
     from setup_picks where game = p_game), '[]'::jsonb);
 end;
 $function$;
@@ -647,9 +649,37 @@ end;
 $function$;
 
 
+-- Saves one 'Are We Family' puzzle (a later save of the same number replaces it), or
+-- null when the passphrase is wrong
+create or replace function public.setup_save_puzzle(p_pass text, p_game text, p_no integer,
+                                                    p_status text, p_note text, p_data jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+declare
+  r setup_picks;
+begin
+  if not public.setup_pass_ok(p_pass) then return null; end if;
+  if p_game not in ('are-we-family') then raise exception 'unknown_game'; end if;
+  if p_no is null or p_no < 1 or p_no > 1000 then raise exception 'bad_puzzle'; end if;
+  if p_status not in ('draft', 'approved', 'change') then raise exception 'bad_status'; end if;
+  if (select count(*) from setup_picks) >= 5000 then raise exception 'too_many_picks'; end if;
+  insert into setup_picks (game, puzzle_key, puzzle_no, status, note, data, updated_at)
+  values (p_game, 'no-' || p_no, p_no, p_status, nullif(btrim(p_note), ''), p_data, now())
+  on conflict (game, puzzle_key) do update
+    set status = excluded.status, note = excluded.note,
+        data = coalesce(excluded.data, setup_picks.data), updated_at = now()
+  returning * into r;
+  return jsonb_build_object('key', r.puzzle_key, 'no', r.puzzle_no, 'status', r.status,
+                            'note', r.note, 'data', r.data, 'updated', r.updated_at);
+end;
+$function$;
+
 -- ---------------------------------------------------------------------------
 -- 10. Who can call what: the public key gets exactly the three site functions
---     and the three setup-page functions
+--     and the four setup-page functions
 -- ---------------------------------------------------------------------------
 revoke all on function public.member_limit(text, integer) from public, anon, authenticated;
 revoke all on function public.member_visitor_ip() from public, anon, authenticated;
@@ -673,6 +703,8 @@ revoke all on function public.setup_save_pick(text, text, text, integer, numeric
 grant execute on function public.setup_sign_in(text) to anon, authenticated;
 grant execute on function public.setup_list_picks(text, text) to anon, authenticated;
 grant execute on function public.setup_save_pick(text, text, text, integer, numeric, text, text) to anon, authenticated;
+revoke all on function public.setup_save_puzzle(text, text, integer, text, text, jsonb) from public;
+grant execute on function public.setup_save_puzzle(text, text, integer, text, text, jsonb) to anon, authenticated;
 
 commit;
 

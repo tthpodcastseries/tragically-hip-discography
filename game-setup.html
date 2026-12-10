@@ -50,6 +50,11 @@
       <p id="gsSignInMsg" class="gs-msg" role="status" aria-live="polite"></p>
     </form>
 
+    <nav id="gsTabs" class="gs-tabs" aria-label="Games" hidden>
+      <button type="button" class="gs-tab" data-tab="lb" aria-pressed="true">'Little Bones'</button>
+      <button type="button" class="gs-tab" data-tab="awf" aria-pressed="false">'Are We Family'</button>
+    </nav>
+
     <section id="gsApp" hidden>
       <h2 class="gs-game">'Little Bones'</h2>
       <p id="gsProgress" class="gs-faint"></p>
@@ -113,6 +118,41 @@
       </details>
 
       <p class="gs-faint gs-foot">Saved picks wait in the database. They reach the game when Claude Code pulls them into the Handbook and you push.</p>
+    </section>
+    <section id="gsFamily" hidden>
+      <h2 class="gs-game">'Are We Family'</h2>
+      <p id="awProgress" class="gs-faint"></p>
+
+      <div class="gs-nav">
+        <button type="button" id="awPrev" class="gs-btn" aria-label="Previous puzzle">&#8592;</button>
+        <span id="awNo" class="gs-jump"></span>
+        <button type="button" id="awNext" class="gs-btn" aria-label="Next puzzle">&#8594;</button>
+        <button type="button" id="awNextOpen" class="gs-btn">Next to review</button>
+      </div>
+
+      <p id="awEmpty" class="gs-panel" hidden>No drafts waiting. Ask Claude Code for the next batch.</p>
+
+      <article id="awCard" class="gs-panel gs-card" hidden>
+        <p class="gs-day" id="awDay"></p>
+        <p id="awState" class="gs-state"></p>
+        <p class="gs-faint">Groups run easiest (top) to hardest (bottom). Edit anything, then approve.</p>
+        <div id="awGroups"></div>
+        <div id="awHerrings" class="gs-herrings"></div>
+        <p id="awCheck" class="gs-msg" role="status" aria-live="polite"></p>
+
+        <label for="awNote" class="gs-label">Note for Claude Code (what needs changing)</label>
+        <textarea id="awNote" rows="2" maxlength="500"></textarea>
+
+        <div class="gs-row gs-save">
+          <button type="button" id="awApprove" class="gs-btn gs-primary">Approve</button>
+          <button type="button" id="awChange" class="gs-btn gs-danger">Needs a change</button>
+          <button type="button" id="awSaveEdits" class="gs-btn">Save edits</button>
+        </div>
+        <p id="awMsg" class="gs-msg" role="status" aria-live="polite"></p>
+      </article>
+
+      <datalist id="awTitles"></datalist>
+      <p class="gs-faint gs-foot">Approved puzzles reach the game when Claude Code pulls them into the Handbook and you push. They go on the end of the schedule, in number order.</p>
     </section>
     <audio id="gsAudio" preload="metadata"></audio>
   </main>
