@@ -1,5 +1,15 @@
 # Changelog
 
+## v6.0.4
+**Trouble at the Henhouse - Patch** - December 10, 2026
+A setup page for jD, so he can set up 'Little Bones' clips from his phone (jD, December 10, 2026). Puzzles No. 22 (December 7) and No. 23 (December 8) played the wrong song: Nos. 21 onward started 30% into the track because nobody had picked their start points, and the Hip Archive's track list can be a track off (the January 10, 2015 Toronto tape plays 'Courage (for Hugh MacLennan)' where it says 'Looking for a Place to Happen').
+- **Game Setup** (new, `/game-setup`, not linked anywhere, kept out of search): signed in with jD's passphrase. For each 'Little Bones' puzzle still to come it plays the whole tape with a bar to jump anywhere, sets where the clip starts ("Start here", nudges of 1 and 5 seconds), and plays exactly what players hear on each try (2, 4, 8, 15, and 30 seconds). Each puzzle can be saved, marked "Wrong song", or marked "Come back later", with a note. Played puzzles can be heard but not changed.
+- **Where picks go:** a new closed table, `setup_picks`, that only three new database functions can reach, each checking the passphrase (`setup_sign_in`, `setup_list_picks`, `setup_save_pick`). Wrong passphrases count against the same per-address limit as membersHIP sign-ins. Supabase logins stay off. The change is `docs/The Hip Handbook - Game Setup.sql`, and the Database Rebuild file has it as step 9b.
+- **Into the game:** `node --env-file=.env scripts/pull-game-setup.js` (new) copies saved start points for puzzles not yet played into `data/clip-starts.json`, then `build-clip-pool.js` as before. Start points aren't part of the game lock. "Wrong song" marks are only listed: swapping a scheduled recording still needs jD's say-so by puzzle number.
+- **Privacy:** a short "My setup page" section on the privacy page.
+- **How:** `game-setup.html`, `js/game-setup.js`, `css/game-setup.css` (not precached: it's for jD only), `scripts/pull-game-setup.js`, `_headers` (noindex), `privacy.html`, `docs/The Hip Handbook - Game Setup.sql`, `docs/The Hip Handbook - Database Rebuild.sql`.
+- Cache bumped to `hh-v6.0.4`; footer label bumped to v6.0.4 (Trouble at the Henhouse - Patch)
+
 ## v6.0.3
 **Trouble at the Henhouse - Patch** - December 3, 2026
 The text size button gets a third size and says what it does (jD, December 3, 2026).

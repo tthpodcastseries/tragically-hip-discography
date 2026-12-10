@@ -21,6 +21,13 @@
 /scripts/*
   X-Robots-Tag: noindex, nofollow
 
+# jD's setup page (v6.0.4): kept out of search results
+/game-setup
+  X-Robots-Tag: noindex, nofollow
+
+/game-setup.html
+  X-Robots-Tag: noindex, nofollow
+
 /service-worker.js
   Cache-Control: no-cache, no-store, must-revalidate
 

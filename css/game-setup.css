@@ -1,0 +1,64 @@
+/* css/game-setup.css - jD's setup page (/game-setup, v6.0.4). Phone first.
+   Gold and red are for fills, borders and bars only, never for words. */
+.gs [hidden] { display: none !important; }
+.gs { max-width: 640px; margin: 0 auto; padding: 24px 16px 56px; font-family: 'Poppins', sans-serif; color: var(--muted); }
+.gs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.gs h1 { font-size: 1.6rem; font-weight: 700; color: var(--text); line-height: 1.1; }
+.gs-sub, .gs-faint { color: var(--muted2); font-size: 0.9rem; }
+.gs-game { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+.gs-panel { background: var(--bg3); border: 1px solid #2a2a2a; border-radius: 12px; padding: 16px; margin: 14px 0; }
+
+#gsSignIn { display: grid; gap: 10px; }
+#gsSignIn label { color: var(--text); font-weight: 600; }
+.gs-check { display: flex; align-items: center; gap: 8px; font-weight: 400 !important; color: var(--muted) !important; }
+.gs input[type="password"], .gs input[type="number"], .gs textarea {
+  font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid #3a3a3a; border-radius: 8px; padding: 10px 12px; width: 100%;
+}
+.gs textarea { resize: vertical; }
+.gs input:focus-visible, .gs textarea:focus-visible, .gs-btn:focus-visible, .gs summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.gs-btn {
+  min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid #3a3a3a; background: var(--bg);
+  color: var(--text); font-size: 0.95rem; font-weight: 600; cursor: pointer;
+}
+.gs-btn:hover:not(:disabled) { border-color: var(--gold); }
+.gs-btn:disabled { opacity: 0.4; cursor: default; }
+.gs-btn.is-on { background: rgba(204, 162, 60, 0.25); border-color: var(--gold); }
+.gs-primary { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.gs-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.gs-danger { border-color: var(--red); }
+.gs-danger:hover:not(:disabled) { background: var(--red-dim); border-color: var(--red); }
+.gs-quiet { min-height: 36px; font-size: 0.85rem; font-weight: 400; }
+
+.gs-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.gs-jump { display: flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
+.gs-jump input { width: 5.5em !important; }
+#gsNextOpen { margin-left: auto; }
+
+.gs-day { color: var(--muted2); font-size: 0.85rem; }
+.gs-card h3 { font-size: 1.35rem; font-weight: 700; color: var(--text); margin: 4px 0 2px; line-height: 1.2; }
+.gs-state { display: inline-block; margin: 10px 0 14px; padding: 4px 10px; border-radius: 999px; border: 1px solid #3a3a3a; font-size: 0.85rem; }
+.gs-state.is-done { border-color: var(--gold); }
+.gs-state.is-wrong { border-color: var(--red); background: var(--red-dim); }
+
+.gs-track { position: relative; height: 44px; margin-top: 6px; }
+.gs-track input[type="range"] { position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; background: transparent; accent-color: var(--gold); cursor: pointer; }
+.gs-window { position: absolute; top: 14px; height: 16px; background: rgba(204, 162, 60, 0.22); border-radius: 3px; pointer-events: none; }
+.gs-marker { position: absolute; top: 6px; width: 3px; height: 32px; margin-left: -1px; background: var(--red); border-radius: 2px; pointer-events: none; }
+.gs-times { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted2); font-variant-numeric: tabular-nums; }
+
+.gs-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.gs-row .gs-btn { flex: 1 1 auto; }
+.gs-startline { margin-top: 16px; color: var(--muted); }
+.gs-startline b { color: var(--text); font-variant-numeric: tabular-nums; }
+.gs-label { display: block; margin-top: 16px; color: var(--text); font-weight: 600; font-size: 0.9rem; }
+.gs-save { margin-top: 14px; }
+.gs-msg { min-height: 1.4em; margin-top: 10px; font-size: 0.9rem; color: var(--text); }
+
+.gs-list summary { cursor: pointer; color: var(--text); font-weight: 600; min-height: 32px; }
+.gs-list ol { margin: 10px 0 0 2.6em; display: grid; gap: 2px; }
+.gs-list li::marker { color: var(--muted2); font-size: 0.85rem; }
+.gs-link { background: none; border: 0; color: var(--muted); font-size: 0.9rem; text-align: left; padding: 6px 0; cursor: pointer; text-decoration: underline; text-decoration-color: #3a3a3a; text-underline-offset: 3px; }
+.gs-link.is-done { text-decoration-color: var(--gold); }
+.gs-link.is-wrong { text-decoration-color: var(--red); }
+.gs-foot { margin-top: 18px; }

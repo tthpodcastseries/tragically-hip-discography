@@ -22,7 +22,8 @@
 --  2. SQL Editor > paste this whole file > Run. It runs as one block (except
 --     the optional step 11), so if anything fails nothing is half-built.
 --     Expect the check table at the end:
---       public key can call | claim_member, unlock_member, update_attended_shows
+--       public key can call | claim_member, setup_list_picks, setup_save_pick,
+--                               setup_sign_in, unlock_member, update_attended_shows
 --       tables closed       | true
 --       secret set          | true
 --  3. Put the members back from the latest private CSV backup:
@@ -32,9 +33,13 @@
 --     Authentication > Sign In / Providers: "Allow new users to sign up" OFF,
 --     Email provider OFF, Apple OFF. The site never uses Supabase logins.
 --  5. New project = new address and key. Update SUPABASE_URL and the public
---     key in js/tth-member-gate.js, js/forum-invite.js, the keepalive workflow
+--     key in js/tth-member-gate.js, js/forum-invite.js, js/game-setup.js, the keepalive workflow
 --     (.github/workflows/supabase-keepalive.yml), and connect-src in _headers.
 --  6. Sign in on the site with your own name and number, mark a show, refresh.
+--  7. Set the setup page's passphrase (step 9b) in the SQL Editor:
+--       select public.setup_set_passphrase('yer own words');
+--     Saved picks aren't in the CSV backup; anything not yet pulled into the
+--     repo (node scripts/pull-game-setup.js) is lost with the old project.
 --
 -- ===========================================================================
 -- KEEPING THIS FILE HONEST (read-only, any time, on the LIVE project)
@@ -528,7 +533,123 @@ $function$;
 
 
 -- ---------------------------------------------------------------------------
+-- 9b. The setup page (/game-setup, v6.0.4): jD's puzzle picks, behind a
+--     passphrase checked here. After a rebuild, set it again in the SQL Editor:
+--       select public.setup_set_passphrase('yer own words');
+-- ---------------------------------------------------------------------------
+create table if not exists public.setup_picks (
+  game       text        not null,             -- 'little-bones' for now
+  puzzle_key text        not null,             -- little-bones: "song-slug@showId"
+  puzzle_no  integer     not null,
+  start_at   numeric(7,1),                     -- seconds into the track; null = no change
+  status     text        not null default 'done' check (status in ('done', 'wrong', 'later')),
+  note       text        check (note is null or length(note) <= 500),
+  updated_at timestamptz not null default now(),
+  primary key (game, puzzle_key)
+);
+alter table public.setup_picks enable row level security;
+revoke all on table public.setup_picks from anon, authenticated;
+
+-- Sets the passphrase (SQL Editor only)
+create or replace function public.setup_set_passphrase(p_pass text)
+returns text
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+declare
+  v_salt text := replace(gen_random_uuid()::text, '-', '');
+begin
+  if p_pass is null or length(btrim(p_pass)) < 16 then
+    raise exception 'Use at least 16 characters (four or more random words).';
+  end if;
+  insert into member_secrets (name, value)
+  values ('setup_pass', v_salt || ':' || encode(sha256(convert_to(v_salt || '|' || btrim(p_pass), 'UTF8')), 'hex'))
+  on conflict (name) do update set value = excluded.value, created_at = now();
+  return 'Passphrase set.';
+end;
+$function$;
+
+-- True when the passphrase is right. A wrong one is counted against this address.
+create or replace function public.setup_pass_ok(p_pass text)
+returns boolean
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+declare
+  v_stored text := (select value from member_secrets where name = 'setup_pass');
+  v_salt   text := split_part(coalesce(v_stored, ''), ':', 1);
+begin
+  perform public.member_auth_check();
+  if v_stored is not null and p_pass is not null
+     and split_part(v_stored, ':', 2) = encode(sha256(convert_to(v_salt || '|' || btrim(p_pass), 'UTF8')), 'hex') then
+    return true;
+  end if;
+  perform public.member_auth_fail();
+  return false;
+end;
+$function$;
+
+-- The setup page's sign-in: true or false
+create or replace function public.setup_sign_in(p_pass text)
+returns boolean
+language sql
+security definer
+set search_path to 'public'
+as $function$
+  select public.setup_pass_ok(p_pass);
+$function$;
+
+-- Every pick for one game, or null when the passphrase is wrong
+create or replace function public.setup_list_picks(p_pass text, p_game text)
+returns jsonb
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+begin
+  if not public.setup_pass_ok(p_pass) then return null; end if;
+  return coalesce((
+    select jsonb_agg(jsonb_build_object(
+             'key', puzzle_key, 'no', puzzle_no, 'at', start_at, 'status', status,
+             'note', note, 'updated', updated_at) order by puzzle_no)
+    from setup_picks where game = p_game), '[]'::jsonb);
+end;
+$function$;
+
+-- Saves one pick (a later save of the same puzzle replaces it), or null when
+-- the passphrase is wrong
+create or replace function public.setup_save_pick(p_pass text, p_game text, p_key text, p_no integer,
+                                                  p_at numeric, p_status text, p_note text)
+returns jsonb
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+declare
+  r setup_picks;
+begin
+  if not public.setup_pass_ok(p_pass) then return null; end if;
+  if p_game not in ('little-bones') then raise exception 'unknown_game'; end if;
+  if p_key is null or length(p_key) > 200 or p_no is null or p_no < 1 then raise exception 'bad_puzzle'; end if;
+  if p_at is not null and (p_at < 0 or p_at > 7200) then raise exception 'bad_start'; end if;
+  if (select count(*) from setup_picks) >= 5000 then raise exception 'too_many_picks'; end if;
+  insert into setup_picks (game, puzzle_key, puzzle_no, start_at, status, note, updated_at)
+  values (p_game, p_key, p_no, round(p_at, 1), coalesce(p_status, 'done'), nullif(btrim(p_note), ''), now())
+  on conflict (game, puzzle_key) do update
+    set puzzle_no = excluded.puzzle_no, start_at = excluded.start_at, status = excluded.status,
+        note = excluded.note, updated_at = now()
+  returning * into r;
+  return jsonb_build_object('key', r.puzzle_key, 'no', r.puzzle_no, 'at', r.start_at,
+                            'status', r.status, 'note', r.note, 'updated', r.updated_at);
+end;
+$function$;
+
+
+-- ---------------------------------------------------------------------------
 -- 10. Who can call what: the public key gets exactly the three site functions
+--     and the three setup-page functions
 -- ---------------------------------------------------------------------------
 revoke all on function public.member_limit(text, integer) from public, anon, authenticated;
 revoke all on function public.member_visitor_ip() from public, anon, authenticated;
@@ -543,6 +664,15 @@ revoke all on function public.update_attended_shows(text, integer, jsonb) from p
 grant execute on function public.claim_member(text, text, text) to anon, authenticated;
 grant execute on function public.unlock_member(text, integer) to anon, authenticated;
 grant execute on function public.update_attended_shows(text, integer, jsonb) to anon, authenticated;
+
+revoke all on function public.setup_set_passphrase(text) from public, anon, authenticated;
+revoke all on function public.setup_pass_ok(text) from public, anon, authenticated;
+revoke all on function public.setup_sign_in(text) from public;
+revoke all on function public.setup_list_picks(text, text) from public;
+revoke all on function public.setup_save_pick(text, text, text, integer, numeric, text, text) from public;
+grant execute on function public.setup_sign_in(text) to anon, authenticated;
+grant execute on function public.setup_list_picks(text, text) to anon, authenticated;
+grant execute on function public.setup_save_pick(text, text, text, integer, numeric, text, text) to anon, authenticated;
 
 commit;
 
@@ -625,7 +755,8 @@ select 'tables closed',
 from pg_class c join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public'
   and c.relname in ('forum_members', 'member_auth_failures', 'member_limits',
-                    'member_secrets', 'member_save_log', 'member_claim_log')
+                    'member_secrets', 'member_save_log', 'member_claim_log',
+                    'setup_picks')
 union all
 select 'secret set',
        coalesce((select (length(value) >= 32)::text from public.member_secrets where name = 'ip_salt'), 'false')
