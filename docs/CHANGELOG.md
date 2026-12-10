@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.0.6
+**Trouble at the Henhouse - Patch** - December 10, 2026
+Start points for the two swapped 'Little Bones' tapes (jD, December 10, 2026).
+- **Start points** set by jD on the setup page for No. 27 'We Want to Be It' (Halifax, 2013) and No. 33 'Nautical Disaster' (Boston, 1994), the tapes swapped in v6.0.5. No. 26 still keeps the 30% start: it may already be in play.
+- **Approval list emptied:** `APPROVED` in `scripts/check-game-schedule.js` is back to empty now that the v6.0.5 swaps are pushed.
+- **How:** `data/clip-starts.json`, `data/clip-pool.json`, `scripts/check-game-schedule.js`.
+- Cache bumped to `hh-v6.0.6`; footer label bumped to v6.0.6 (Trouble at the Henhouse - Patch)
+
 ## v6.0.5
 **Trouble at the Henhouse - Patch** - December 10, 2026
 jD's first week of 'Little Bones' clips from the setup page (jD, December 10, 2026).
