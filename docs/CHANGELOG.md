@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.0.5
+**Trouble at the Henhouse - Patch** - December 10, 2026
+jD's first week of 'Little Bones' clips from the setup page (jD, December 10, 2026).
+- **Start points** set by jD for Nos. 28 to 32 (December 13 to 17), pulled from the setup page with `scripts/pull-game-setup.js`. His pick for No. 26 (December 11) waits: that puzzle may already be in play east of Toronto, and he hasn't approved changing it mid-day.
+- **Two wrong songs swapped** (jD's approval by puzzle number): No. 27 'We Want to Be It' moves from the June 28, 2013 Hengelo tape to Halifax Metro Centre, February 2, 2013, and No. 33 'Nautical Disaster' from the September 21, 2015 Minneapolis tape to the Orpheum Theatre, Boston, November 10, 1994. Both old tapes have numbered files, not song names, and play a different song at that track. They're now on the skip list in `data/clip-starts.json`, so no new puzzle uses them. Their start points are still the 30% default until jD sets them.
+- **How:** `data/clip-starts.json`, `data/clip-pool.json`, `data/game-schedule-lock.json`; `APPROVED` in `scripts/check-game-schedule.js` (empty it after this push).
+- Cache bumped to `hh-v6.0.5`; footer label bumped to v6.0.5 (Trouble at the Henhouse - Patch)
+
 ## v6.0.4
 **Trouble at the Henhouse - Patch** - December 10, 2026
 A setup page for jD, so he can set up 'Little Bones' clips from his phone (jD, December 10, 2026). Puzzles No. 22 (December 7) and No. 23 (December 8) played the wrong song: Nos. 21 onward started 30% into the track because nobody had picked their start points, and the Hip Archive's track list can be a track off (the January 10, 2015 Toronto tape plays 'Courage (for Hugh MacLennan)' where it says 'Looking for a Place to Happen').
