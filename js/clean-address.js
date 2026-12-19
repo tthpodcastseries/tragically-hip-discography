@@ -57,13 +57,31 @@
   // that part of the address never counted as a new page view. Keep it that way: a page
   // view whose cleaned address matches the last one sent is not sent again.
   var lastPage = null;
+  var VIEW_FIELDS = ['website', 'hostname', 'screen', 'language', 'title', 'url', 'referrer', 'tag', 'id'];
+  function isPlainView(p) {
+    return Object.keys(p).every(function (k) { return VIEW_FIELDS.indexOf(k) !== -1; });
+  }
+  function cutAllText(obj, depth) {
+    if (!obj || typeof obj !== 'object' || depth > 5) return;
+    Object.keys(obj).forEach(function (k) {
+      if (k === 'url') return; // already cleaned, utm tags kept
+      var v = obj[k];
+      if (typeof v === 'string') obj[k] = cutQuery(v);
+      else if (v && typeof v === 'object') cutAllText(v, depth + 1);
+    });
+  }
 
   window.tthCleanAddress = function (type, payload) {
     try {
       if (!payload || typeof payload !== 'object') return payload;
       if (typeof payload.url === 'string') payload.url = cleanAddress(payload.url);
       if (typeof payload.referrer === 'string') payload.referrer = cutQuery(payload.referrer);
-      if (type === 'event' && !payload.name) {
+      // Page speed and error reports (v6.0.10, data-performance and data-errors) come
+      // through here too. An error's message or stack can hold an address with its "?"
+      // part, so every other piece of text in anything but a normal event is cut as well.
+      if (type !== 'event') cutAllText(payload, 0);
+      // Only a plain page view (no name, nothing but the usual fields) is checked for repeats
+      if (type === 'event' && !payload.name && isPlainView(payload)) {
         if (payload.url === lastPage) return false;
         lastPage = payload.url;
       }
