@@ -83,7 +83,7 @@ for (const page of pages) {
     if (/rel=["'](?:preconnect|dns-prefetch)["']/.test(tag)) continue;
     // The site's own canonical/og addresses are checked against the local files, so a new
     // page doesn't fail the audit before it has been pushed (v5.4.17)
-    const own = r.match(/^https:\/\/thehiphandbook\.tthpods\.com(\/[^#?]*)?/);
+    const own = r.match(/^https:\/\/thehiphandbook\.com(\/[^#?]*)?/);
     if (own) { if (!existsLocal(own[1] || '/')) problems.push(`${page}: own-site address has no local file -> ${r}`); }
     else if (/^https?:\/\//.test(r)) externals.add(r);
     else if (/^(mailto:|data:|#|javascript:|tel:|\$\{)/.test(r)) continue;
@@ -265,7 +265,7 @@ clips.puzzles.forEach((p, i) => {
 }
 
 // ---- 7. CSP img-src covers every external image host ----
-const SITE_HOST = 'thehiphandbook.tthpods.com';
+const SITE_HOST = 'thehiphandbook.com';
 const headersSrc = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
 const imgSrc = ((headersSrc.match(/img-src([^;]*)/) || [])[1] || '').trim().split(/\s+/);
 const imgAllowed = host => imgSrc.some(s => {
@@ -387,7 +387,7 @@ for (const f of pageFiles) {
   // (song cards come from scripts/build-og-cards.js and are renamed when they change)
   {
     const img = (html.match(/<meta property="og:image" content="([^"]+)">/) || [])[1] || '';
-    if (img.startsWith('https://thehiphandbook.tthpods.com/') && !fs.existsSync(path.join(ROOT, decodeURIComponent(img.slice('https://thehiphandbook.tthpods.com/'.length)))))
+    if (img.startsWith('https://thehiphandbook.com/') && !fs.existsSync(path.join(ROOT, decodeURIComponent(img.slice('https://thehiphandbook.com/'.length)))))
       problems.push(`${f}: og:image ${img} has no file - run node scripts/build-og-cards.js, then build-seo-pages.js`);
   }
   if (f.startsWith('song/') && !/<h1 id="spTitle">[^<$]+<\/h1>/.test(html)) problems.push(`${f}: song title missing from the page body`);

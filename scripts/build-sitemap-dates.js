@@ -23,7 +23,7 @@ const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const CHECK = process.argv.includes('--check');
-const SITE = 'https://thehiphandbook.tthpods.com';
+const SITE = 'https://thehiphandbook.com';
 const smPath = path.join(ROOT, 'sitemap.xml');
 
 const git = args => {

@@ -25,7 +25,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const SITE = 'https://thehiphandbook.tthpods.com';
+const SITE = 'https://thehiphandbook.com';
 const SHOWS_FILE = path.join(ROOT, 'data/podcast-shows.json');
 const FEED_FILE = path.join(ROOT, 'data/podcast-feed.json');
 const CHECK = process.argv.includes('--check');
@@ -170,7 +170,7 @@ function showJsonLd(cfg, show) {
     image: SITE + '/assets-optimized/podcasts/' + show.slug + '.jpg',
     inLanguage: 'en-CA',
     webFeed: cfg.feed,
-    publisher: { '@type': 'Organization', name: 'The Tragically Hip Podcast Series', url: 'https://home.tthpods.com' },
+    publisher: { '@type': 'Organization', name: 'The Tragically Hip Podcast Series', url: 'https://tthpods.com/home' },
   };
   return '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>';
 }
@@ -195,7 +195,7 @@ function head(h) {
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="${h.url}">${h.jsonLd ? '\n  ' + h.jsonLd : ''}
   <script src="/js/clean-address.js"></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.tthpods.com,forum-portal.tthpods.com" data-do-not-track="true" data-before-send="tthCleanAddress"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.com" data-do-not-track="true" data-before-send="tthCleanAddress"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png">

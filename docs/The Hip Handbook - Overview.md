@@ -10,7 +10,7 @@ What is checked and what is inferred: statements about the live site were tested
 
 ## 1. What it is
 
-**The Hip Handbook** (thehiphandbook.tthpods.com) is a free fan archive for The Tragically Hip, built and run by jD (Jamie Dew) of the TTH Podcast Series. It started as the "TTH Discography Web App", became "The Hip Compendium", and was renamed The Hip Handbook (compendium.tthpods.com is retired).
+**The Hip Handbook** (thehiphandbook.com) is a free fan archive for The Tragically Hip, built and run by jD (Jamie Dew) of the TTH Podcast Series. It started as the "TTH Discography Web App", became "The Hip Compendium", and was renamed The Hip Handbook (compendium.tthpods.com is retired).
 
 It puts the whole catalogue in one place:
 

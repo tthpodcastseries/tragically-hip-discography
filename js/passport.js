@@ -299,7 +299,7 @@
     const headline = name ? name + ' has seen The Hip live' : 'Seen The Hip live';
     const numSize = shows.length > 99 ? 0.82 : 1;
     const label = shows.length === 1 ? 'SHOW' : 'SHOWS';
-    const siteText = 'thehiphandbook.tthpods.com';
+    const siteText = 'thehiphandbook.com';
 
     if (landscape) {
       // Number on the left, the details on the right
@@ -395,7 +395,7 @@
     const file = new File([currentCard.blob], 'my-hip-passport-' + FORMATS[currentCard.format].file + '.png', { type: 'image/png' });
     const n = lastStats.shows.length;
     try {
-      await navigator.share({ files: [file], title: 'Yer Hip Passport', text: 'I\'ve been to ' + plural(n, 'show by The Hip', 'shows by The Hip') + '. Build yer own Passport at thehiphandbook.tthpods.com/my-shows' });
+      await navigator.share({ files: [file], title: 'Yer Hip Passport', text: 'I\'ve been to ' + plural(n, 'show by The Hip', 'shows by The Hip') + '. Build yer own Passport at thehiphandbook.com/my-shows' });
       track('Passport - Card shared');
     } catch (err) { /* cancelled */ }
   });

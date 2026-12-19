@@ -19,7 +19,7 @@ You are helping jD (Jamie Dew, host of the TTH Podcast Series) write social post
 
 The Hip Handbook is a **free fan archive for The Tragically Hip**. Every official release, 1,355 live shows, lyrics, setlists, and hundreds of rare recordings, all in one place. No account is needed. No email, no password, nothing to buy.
 
-- **Address:** thehiphandbook.tthpods.com
+- **Address:** thehiphandbook.com
 - **Made by:** jD, with data and recordings from fan communities (credits in section 7)
 - **It is a fan project.** It is not official and is not affiliated with the band or their management. Never imply it is.
 - **Works on phones.** It can be added to a home screen like an app.
@@ -57,7 +57,7 @@ The Hip Handbook is a **free fan archive for The Tragically Hip**. Every officia
 
 ## 3. What you can do on the site
 
-Each feature has a plain name and a Hip-song name (the Hip-song name is a small gold label on the site). Link addresses are all on thehiphandbook.tthpods.com.
+Each feature has a plain name and a Hip-song name (the Hip-song name is a small gold label on the site). Link addresses are all on thehiphandbook.com.
 
 **The front door** (`/`)
 - **On This Day:** the Hip shows played on today's date, in past years.
@@ -120,7 +120,7 @@ See below.
 ```
 🍁 Bring It All Back #1 - 60 points
 🟧🟨🟩
-thehiphandbook.tthpods.com/bring-it-all-back
+thehiphandbook.com/bring-it-all-back
 ```
 
 - Puzzle #1 is October 30, then a new one every day.
@@ -205,17 +205,17 @@ Use these for "did you know" posts. Always say **"per setlist.fm"**.
 
 | Feature | Link |
 |---|---|
-| Home | thehiphandbook.tthpods.com |
-| Daily game | thehiphandbook.tthpods.com/bring-it-all-back |
-| Passport | thehiphandbook.tthpods.com/my-shows |
-| Song pages | thehiphandbook.tthpods.com/song/grace-too (swap the song name) |
-| All songs | thehiphandbook.tthpods.com/song |
-| Tour map | thehiphandbook.tthpods.com/tour-map |
-| Setlist Explorer | thehiphandbook.tthpods.com/setlists |
-| Fan Top 40 | thehiphandbook.tthpods.com/top-40 |
-| Lyrics Search | thehiphandbook.tthpods.com/lyrics |
-| Live Show Stats | thehiphandbook.tthpods.com/live-stats |
-| Unplucked Gems | thehiphandbook.tthpods.com/unplucked-gems |
-| Live videos | thehiphandbook.tthpods.com/video-for-new-recruits |
-| Music videos | thehiphandbook.tthpods.com/music-videos |
-| Claim a free number | thehiphandbook.tthpods.com/forum-invite.html |
+| Home | thehiphandbook.com |
+| Daily game | thehiphandbook.com/bring-it-all-back |
+| Passport | thehiphandbook.com/my-shows |
+| Song pages | thehiphandbook.com/song/grace-too (swap the song name) |
+| All songs | thehiphandbook.com/song |
+| Tour map | thehiphandbook.com/tour-map |
+| Setlist Explorer | thehiphandbook.com/setlists |
+| Fan Top 40 | thehiphandbook.com/top-40 |
+| Lyrics Search | thehiphandbook.com/lyrics |
+| Live Show Stats | thehiphandbook.com/live-stats |
+| Unplucked Gems | thehiphandbook.com/unplucked-gems |
+| Live videos | thehiphandbook.com/video-for-new-recruits |
+| Music videos | thehiphandbook.com/music-videos |
+| Claim a free number | thehiphandbook.com/forum-invite.html |

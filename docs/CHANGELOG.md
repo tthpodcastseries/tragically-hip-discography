@@ -1,5 +1,16 @@
 # Changelog
 
+## v6.0.9
+**Trouble at the Henhouse - Patch** - December 19, 2026
+The Handbook moves to its own address, https://thehiphandbook.com (jD, December 19, 2026: "i'd like to move away from the prefixes").
+- **New address everywhere:** every canonical, share (og) and structured-data address, `sitemap.xml`, `robots.txt`, `llms.txt`, the game share lines, and the Passport card now say thehiphandbook.com. The build scripts that write them (`build-seo-pages.js`, `build-show-pages.js`, `build-podcasts.js`, `build-song-index.js`, `build-sitemap-dates.js`) use it too.
+- **Old addresses forward:** thehiphandbook.tthpods.com, www.thehiphandbook.com and the two Netlify addresses 301 to the same path on thehiphandbook.com, and forum-portal.tthpods.com still lands on the claim page (`_redirects`). The old rules that sent thehiphandbook.com to the tthpods address are gone.
+- **Umami:** the tag counts thehiphandbook.com only (`data-domains`). The old addresses never show a page any more, so they have nothing to count.
+- **The network's Home Page** link (footer, Yer Hip Links, `llms.txt`, the Radio Show publisher) is now https://tthpods.com/home.
+- **Members:** a browser keeps sign-ins per address, so a member types their membersHIP number once more on the new address. Nothing is lost on the server.
+- **Audit:** `audit-site.js` checks own-site addresses against thehiphandbook.com.
+- Cache bumped to `hh-v6.0.9`; footer label bumped to v6.0.9 (Trouble at the Henhouse - Patch)
+
 ## v6.0.8
 **Trouble at the Henhouse - Patch** - December 10, 2026
 'Are We Family' joins the setup page: Claude Code writes the puzzles, jD fixes the details and approves them (jD, December 10, 2026: "you write. i review.").

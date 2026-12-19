@@ -2886,7 +2886,7 @@ if (activeView) {
   setText('pageDesc', activeView.desc);
   document.title = activeView.seo || (activeView.label + ' (' + activeView.title + ') - The Hip Handbook');
   const canonical = document.querySelector('link[rel=canonical]');
-  if (canonical) canonical.href = 'https://thehiphandbook.tthpods.com' + activeView.path;
+  if (canonical) canonical.href = 'https://thehiphandbook.com' + activeView.path;
 }
 
 // Initial render

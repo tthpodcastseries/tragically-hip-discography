@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://thehiphandbook.tthpods.com';
+const SITE = 'https://thehiphandbook.com';
 const CHECK = process.argv.includes('--check');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const readJson = f => JSON.parse(read(f));
@@ -180,7 +180,7 @@ ${noindex ? '  <meta name="robots" content="noindex, follow">\n' : ''}  <meta pr
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="${url}">
   <script src="/js/clean-address.js"></script>
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.tthpods.com,forum-portal.tthpods.com" data-do-not-track="true" data-before-send="tthCleanAddress"></script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="5a328248-7e6f-4440-aa23-1add33d46f33" data-domains="thehiphandbook.com" data-do-not-track="true" data-before-send="tthCleanAddress"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png">

@@ -15,7 +15,7 @@
   const EPOCH = '2026-12-01';
   const TRIES = 6;
   const STORE_KEY = 'tth_mystery_v1';
-  const SHARE_URL = 'thehiphandbook.tthpods.com/mystery';
+  const SHARE_URL = 'thehiphandbook.com/mystery';
   const NAME = 'Mystery';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

@@ -24,7 +24,7 @@
   const DEFAULT_START = 0.3;
   const AUDIO_BASE = 'https://f006.backblazeb2.com/file/tth-audio';
   const STORE_KEY = 'tth_littlebones_v1';
-  const SHARE_URL = 'thehiphandbook.tthpods.com/little-bones';
+  const SHARE_URL = 'thehiphandbook.com/little-bones';
   const NAME = 'Little Bones';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

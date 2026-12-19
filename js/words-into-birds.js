@@ -19,7 +19,7 @@
   const REVEAL_COST = 10;
   const FLOOR_POINTS = 10; // a finished grid keeps at least this many
   const STORE_KEY = 'tth_birds_v1';
-  const SHARE_URL = 'thehiphandbook.tthpods.com/words-into-birds';
+  const SHARE_URL = 'thehiphandbook.com/words-into-birds';
   const NAME = 'Words Into Birds';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

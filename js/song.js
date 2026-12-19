@@ -15,7 +15,7 @@
   };
   const link = (text, href, cls) => { const a = el('a', cls, text); a.href = href; return a; };
 
-  const SITE = 'https://thehiphandbook.tthpods.com';
+  const SITE = 'https://thehiphandbook.com';
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const RECORDINGS_VISIBLE = 8;
   const ALSO_VISIBLE = 4;

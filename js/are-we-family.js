@@ -17,7 +17,7 @@
   // Points for a win by mistakes made (0-3); losing scores 0
   const LADDER = [100, 80, 60, 40];
   const STORE_KEY = 'tth_family_v1';
-  const SHARE_URL = 'thehiphandbook.tthpods.com/are-we-family';
+  const SHARE_URL = 'thehiphandbook.com/are-we-family';
   const NAME = 'Are We Family';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

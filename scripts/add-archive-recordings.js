@@ -109,7 +109,7 @@ async function b2Upload(key, file) {
 async function download(url, dest) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'TheHipHandbook/1.0 (thehiphandbook.tthpods.com)' } });
+      const res = await fetch(url, { headers: { 'User-Agent': 'TheHipHandbook/1.0 (thehiphandbook.com)' } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
       return;

@@ -4,7 +4,7 @@
 
 ## Who runs it
 
-- jD, a fan, and the founder of The Tragically Hip Podcast Series (est. 2018), a fan podcast network: https://home.tthpods.com
+- jD, a fan, and the founder of The Tragically Hip Podcast Series (est. 2018), a fan podcast network: https://tthpods.com/home
 - The Handbook is free and makes no money.
 - To reach jD, use the "Connect with jD" button at the bottom of any page.
 - The band's own site is https://thehip.com
@@ -23,33 +23,33 @@ The Tragically Hip formed in Kingston, Ontario in 1984: Gord Downie, Rob Baker, 
 
 ## Pages
 
-- [Home](https://thehiphandbook.tthpods.com/): search, the show of the day, and a way in to everything below
-- [Discography](https://thehiphandbook.tthpods.com/discography): every official release, with its track list
-- [Songs](https://thehiphandbook.tthpods.com/song): every song on an official release. Each has its own page at /song/ plus the song's name, for example [https://thehiphandbook.tthpods.com/song/bobcaygeon](https://thehiphandbook.tthpods.com/song/bobcaygeon), with its live history, albums, and recordings
-- [Lyrics Search](https://thehiphandbook.tthpods.com/lyrics): find a song from a word or phrase
-- [Setlist Explorer](https://thehiphandbook.tthpods.com/setlists): live shows and appearances by song, venue, city, tour, or year
-- [Live Show Stats](https://thehiphandbook.tthpods.com/live-stats): most-played songs, one-timers, longest gaps, openers, and closers
-- [On This Day](https://thehiphandbook.tthpods.com/on-this-day): any day of the year in The Tragically Hip's history: birthdays, anniversaries, notable factoids, shows (with recordings), and podcast episodes. A day has its own address, like /on-this-day#02-19
-- [Tour Map](https://thehiphandbook.tthpods.com/tour-map): every live show on a map, with recordings where one exists
-- [Live Show Player](https://thehiphandbook.tthpods.com/player): the Tour Map's player in its own small window, so a recording keeps playing while you browse the rest of the site
-- [Fan-Ranked Top 40](https://thehiphandbook.tthpods.com/top-40): the songs fans voted for in the 2025 countdown
-- [Unplucked Gems](https://thehiphandbook.tthpods.com/unplucked-gems): known unreleased recordings, demos, outtakes, and alternate versions
-- [Video For New Recruits](https://thehiphandbook.tthpods.com/video-for-new-recruits): concerts on YouTube, sorted by era
-- [Music Videos](https://thehiphandbook.tthpods.com/music-videos): the official music videos
-- [Yer Hip Passport](https://thehiphandbook.tthpods.com/my-shows): a fan marks the shows they were at and sees their own concert history
-- [Radio Show](https://thehiphandbook.tthpods.com/podcasts): every show from The Tragically Hip Podcast Series, with an episode guide for each
-- [Yer Hip Links](https://thehiphandbook.tthpods.com/links): fan communities and resources, picked by jD
-- [Privacy](https://thehiphandbook.tthpods.com/privacy): what the site keeps and where it goes
+- [Home](https://thehiphandbook.com/): search, the show of the day, and a way in to everything below
+- [Discography](https://thehiphandbook.com/discography): every official release, with its track list
+- [Songs](https://thehiphandbook.com/song): every song on an official release. Each has its own page at /song/ plus the song's name, for example [https://thehiphandbook.com/song/bobcaygeon](https://thehiphandbook.com/song/bobcaygeon), with its live history, albums, and recordings
+- [Lyrics Search](https://thehiphandbook.com/lyrics): find a song from a word or phrase
+- [Setlist Explorer](https://thehiphandbook.com/setlists): live shows and appearances by song, venue, city, tour, or year
+- [Live Show Stats](https://thehiphandbook.com/live-stats): most-played songs, one-timers, longest gaps, openers, and closers
+- [On This Day](https://thehiphandbook.com/on-this-day): any day of the year in The Tragically Hip's history: birthdays, anniversaries, notable factoids, shows (with recordings), and podcast episodes. A day has its own address, like /on-this-day#02-19
+- [Tour Map](https://thehiphandbook.com/tour-map): every live show on a map, with recordings where one exists
+- [Live Show Player](https://thehiphandbook.com/player): the Tour Map's player in its own small window, so a recording keeps playing while you browse the rest of the site
+- [Fan-Ranked Top 40](https://thehiphandbook.com/top-40): the songs fans voted for in the 2025 countdown
+- [Unplucked Gems](https://thehiphandbook.com/unplucked-gems): known unreleased recordings, demos, outtakes, and alternate versions
+- [Video For New Recruits](https://thehiphandbook.com/video-for-new-recruits): concerts on YouTube, sorted by era
+- [Music Videos](https://thehiphandbook.com/music-videos): the official music videos
+- [Yer Hip Passport](https://thehiphandbook.com/my-shows): a fan marks the shows they were at and sees their own concert history
+- [Radio Show](https://thehiphandbook.com/podcasts): every show from The Tragically Hip Podcast Series, with an episode guide for each
+- [Yer Hip Links](https://thehiphandbook.com/links): fan communities and resources, picked by jD
+- [Privacy](https://thehiphandbook.com/privacy): what the site keeps and where it goes
 
 ## Games
 
-- [The Games](https://thehiphandbook.tthpods.com/games): all six games on one page, one tab each, to play in a row
-- [Bring It All Back](https://thehiphandbook.tthpods.com/bring-it-all-back): daily. Guess the month and year of a real setlist
-- [(Un)Locked in the Trunk of a Car](https://thehiphandbook.tthpods.com/unlocked): daily. Name the song from scrambled words in its lyrics
-- [Little Bones](https://thehiphandbook.tthpods.com/little-bones): daily. Name the song from a short live clip
-- [Are We Family](https://thehiphandbook.tthpods.com/are-we-family): weekly. Sort sixteen songs into four hidden groups
-- [Mystery](https://thehiphandbook.tthpods.com/mystery): daily. Guess one hidden word from the world of The Tragically Hip, five to eight letters, in six tries
-- [Words Into Birds](https://thehiphandbook.tthpods.com/words-into-birds): weekly. A crossword about The Tragically Hip
+- [The Games](https://thehiphandbook.com/games): all six games on one page, one tab each, to play in a row
+- [Bring It All Back](https://thehiphandbook.com/bring-it-all-back): daily. Guess the month and year of a real setlist
+- [(Un)Locked in the Trunk of a Car](https://thehiphandbook.com/unlocked): daily. Name the song from scrambled words in its lyrics
+- [Little Bones](https://thehiphandbook.com/little-bones): daily. Name the song from a short live clip
+- [Are We Family](https://thehiphandbook.com/are-we-family): weekly. Sort sixteen songs into four hidden groups
+- [Mystery](https://thehiphandbook.com/mystery): daily. Guess one hidden word from the world of The Tragically Hip, five to eight letters, in six tries
+- [Words Into Birds](https://thehiphandbook.com/words-into-birds): weekly. A crossword about The Tragically Hip
 
 ## Where the information comes from
 
@@ -63,4 +63,4 @@ The Tragically Hip formed in Kingston, Ontario in 1984: Gord Downie, Rob Baker, 
 
 ## More
 
-- [Every address on the site](https://thehiphandbook.tthpods.com/sitemap.xml)
+- [Every address on the site](https://thehiphandbook.com/sitemap.xml)

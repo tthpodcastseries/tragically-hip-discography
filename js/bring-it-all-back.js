@@ -12,7 +12,7 @@
   const MAX_GUESSES = 5;
   // v2: a guess became { y, m } (month and year); v1 saves held bare years
   const STORE_KEY = 'tth_bia_v2';
-  const SHARE_URL = 'thehiphandbook.tthpods.com/bring-it-all-back';
+  const SHARE_URL = 'thehiphandbook.com/bring-it-all-back';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 

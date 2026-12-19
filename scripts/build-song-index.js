@@ -184,7 +184,7 @@ const START = '<!-- songs:start -->', END = '<!-- songs:end -->';
 // Dates already in the sitemap are kept; a new song is left undated for build-sitemap-dates.js
 const lastmods = Object.fromEntries([...sm.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
 const block = START + '\n' + songs.map(so => {
-  const loc = 'https://thehiphandbook.tthpods.com/song/' + so.s;
+  const loc = 'https://thehiphandbook.com/song/' + so.s;
   return `  <url>\n    <loc>${loc}</loc>\n${lastmods[loc] ? `    <lastmod>${lastmods[loc]}</lastmod>\n` : ''}    <priority>0.5</priority>\n  </url>`;
 }).join('\n') + '\n  ' + END;
 if (sm.includes(START)) sm = sm.replace(new RegExp(START + '[\\s\\S]*?' + END), () => block);

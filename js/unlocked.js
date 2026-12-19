@@ -44,7 +44,7 @@
   const SLIP = 5, OLD_COST = 10;
   const RULES = 5;
   const STORE_KEY = 'tth_unlocked_v1';
-  const SHARE_URL = 'thehiphandbook.tthpods.com/unlocked';
+  const SHARE_URL = 'thehiphandbook.com/unlocked';
   const NAME = '(Un)Locked in the Trunk of a Car';
   const SHORT = '(Un)Locked';
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

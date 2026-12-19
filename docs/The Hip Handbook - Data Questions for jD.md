@@ -393,10 +393,10 @@ Where it shows, in plain words:
 ## 4. Four official songs with no release on the site (DATA-11)
 
 **What the site shows today:** 'Dare Devil (Reprise)', 'Forest Edge', 'Problem Bears' and 'Ultra Mundane' are on the official song list and each has a song page, but no release on the site lists them, so the "First released on" card is empty and the song pages show 0 live plays. Song pages:
-- https://thehiphandbook.tthpods.com/song/dare-devil-reprise (its lyrics are borrowed from the "Day for Night" entry for 'Daredevil')
-- https://thehiphandbook.tthpods.com/song/forest-edge
-- https://thehiphandbook.tthpods.com/song/problem-bears
-- https://thehiphandbook.tthpods.com/song/ultra-mundane
+- https://thehiphandbook.com/song/dare-devil-reprise (its lyrics are borrowed from the "Day for Night" entry for 'Daredevil')
+- https://thehiphandbook.com/song/forest-edge
+- https://thehiphandbook.com/song/problem-bears
+- https://thehiphandbook.com/song/ultra-mundane
 
 For reference, the lyrics file has 'Forest Edge', 'Problem Bears' and 'Ultra Mundane' filed under "In Violet Light", but the site's "In Violet Light" track list has 11 tracks and none of these three: 'Are You Ready', 'Use It Up', 'The Darkest One', 'It's a Good Life If You Don't Weaken', 'Silver Jet', 'Throwing Off Glass', 'All Tore Up', 'Leave', 'A Beautiful Thing', 'The Dire Wolf', 'The Dark Canuck'.
 
@@ -444,7 +444,7 @@ FYI, no question needed: 275 of the 967 'Bring It All Back' shows have no tour n
 
 ## 6. The 'Fireworks' lyrics start with a website header (BRAND-07)
 
-**What the site shows today:** the lyrics for 'Fireworks' (https://thehiphandbook.tthpods.com/song/fireworks, and in lyrics search) start with the line "Tragically Hip Fireworks lyrics", then the first real line. It's in `data/lyrics.json` under "Phantom Power|||Fireworks". Lyrics are hand-edited, so this is your edit (or your OK for Claude Code to make it).
+**What the site shows today:** the lyrics for 'Fireworks' (https://thehiphandbook.com/song/fireworks, and in lyrics search) start with the line "Tragically Hip Fireworks lyrics", then the first real line. It's in `data/lyrics.json` under "Phantom Power|||Fireworks". Lyrics are hand-edited, so this is your edit (or your OK for Claude Code to make it).
 
 **The question:** OK to delete that first line, and nothing else?
 
