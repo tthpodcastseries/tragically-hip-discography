@@ -1,8 +1,28 @@
 # The Handbook's address is https://thehiphandbook.com (December 19, 2026). Every older
 # address forwards there, path and all, so old links, bookmarks and search results keep working.
 # Do not add a rule for https://thehiphandbook.com itself: it would loop.
-http://thehiphandbook.tthpods.com/*  https://thehiphandbook.com/:splat  301!
-https://thehiphandbook.tthpods.com/*  https://thehiphandbook.com/:splat  301!
+# The old address carries fans' saved things across first (v6.0.9, jD, December 19, 2026):
+# every page there shows moving.html, which hands the browser's game streaks, sign-in and
+# the rest to /carry-in on the new address, then opens the same page. Files and data 301.
+# Around mid-February 2027, once most regulars have been carried, replace this block with one
+# forced 301 of https://thehiphandbook.tthpods.com/* to https://thehiphandbook.com/:splat.
+http://thehiphandbook.tthpods.com/*  https://thehiphandbook.tthpods.com/:splat  301!
+https://thehiphandbook.tthpods.com/js/carry-keys.js  /js/carry-keys.js  200!
+https://thehiphandbook.tthpods.com/js/moving.js  /js/moving.js  200!
+https://thehiphandbook.tthpods.com/fonts/*  /fonts/:splat  200!
+https://thehiphandbook.tthpods.com/favicon.svg  /favicon.svg  200!
+https://thehiphandbook.tthpods.com/data/*  https://thehiphandbook.com/data/:splat  301!
+https://thehiphandbook.tthpods.com/assets-optimized/*  https://thehiphandbook.com/assets-optimized/:splat  301!
+https://thehiphandbook.tthpods.com/icons/*  https://thehiphandbook.com/icons/:splat  301!
+https://thehiphandbook.tthpods.com/css/*  https://thehiphandbook.com/css/:splat  301!
+https://thehiphandbook.tthpods.com/js/*  https://thehiphandbook.com/js/:splat  301!
+https://thehiphandbook.tthpods.com/robots.txt  https://thehiphandbook.com/robots.txt  301!
+https://thehiphandbook.tthpods.com/sitemap.xml  https://thehiphandbook.com/sitemap.xml  301!
+https://thehiphandbook.tthpods.com/llms.txt  https://thehiphandbook.com/llms.txt  301!
+https://thehiphandbook.tthpods.com/manifest.json  https://thehiphandbook.com/manifest.json  301!
+https://thehiphandbook.tthpods.com/on-this-day.webmanifest  https://thehiphandbook.com/on-this-day.webmanifest  301!
+https://thehiphandbook.tthpods.com/favicon.ico  https://thehiphandbook.com/favicon.ico  301!
+https://thehiphandbook.tthpods.com/*  /moving.html  200!
 http://www.thehiphandbook.com/*  https://thehiphandbook.com/:splat  301!
 https://www.thehiphandbook.com/*  https://thehiphandbook.com/:splat  301!
 # The old Netlify addresses forward too (audit SEC-11)
