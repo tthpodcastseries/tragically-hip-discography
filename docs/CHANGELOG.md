@@ -1,5 +1,12 @@
 # Changelog
 
+## v6.0.10
+**Trouble at the Henhouse - Patch** - December 19, 2026
+Umami now measures page speed and catches errors (jD approved the Umami Pro list, December 19, 2026).
+- **Umami tag:** every page adds `data-performance="true"` (Core Web Vitals: LCP, INP, CLS, FCP, TTFB) and `data-errors="true"` (uncaught script errors and failed promises). The two page builders that write the tag (`build-show-pages.js`, `build-podcasts.js`) and the templates `build-seo-pages.js` reads have it too. `js/clean-address.js` still cleans the address on every report, error reports included.
+- **Privacy:** the Umami paragraph now also says it measures how fast each page loads.
+- Cache bumped to `hh-v6.0.10`; footer label bumped to v6.0.10 (Trouble at the Henhouse - Patch)
+
 ## v6.0.9
 **Trouble at the Henhouse - Patch** - December 19, 2026
 The Handbook moves to its own address, https://thehiphandbook.com (jD, December 19, 2026: "i'd like to move away from the prefixes").
