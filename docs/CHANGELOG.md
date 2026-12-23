@@ -1,5 +1,21 @@
 # Changelog
 
+## v6.0.11
+**Trouble at the Henhouse - Patch** - December 23, 2026
+Six 'Little Bones' puzzles that played the wrong song move to other tapes (jD, December 23, 2026). No. 37 (December 22) said 'Yawning or Snarling' but played 'Twist My Arm': its tape has numbered files, not song names, and runs two tracks off the setlist. No. 37 has been played, so it stays as it was.
+- **Swapped, same song and same day** (jD's approval by puzzle number), each to a tape whose files carry the song names:
+  - No. 39 'Morning Moon' (played 'Yer Not the Ocean'): now House of Blues, Cleveland, May 31, 2009
+  - No. 40 'Wheat Kings' (played 'Heaven Is a Better Place Today'): now Ottawa City Hall, July 10, 2004
+  - No. 43 'Twist My Arm' (played 'Gift Shop'): now SkyDome, Toronto, June 21, 2003
+  - No. 50 'Fiddler's Green' (wrong by the tape's track order): now Abbotsford Centre, August 8, 2009
+  - No. 51 'Eldorado' (played 'Twist My Arm'): now House of Blues, Cleveland, November 2, 2012
+  - No. 53 'Bobcaygeon' (played 'Lionized'): now Historic Fort York, Toronto, June 23, 2006
+- **How they were checked:** Claude Code transcribed each new tape and matched the words to the Handbook's lyrics. The start points are the 30% default until jD sets them on the setup page.
+- **Skip list:** the six old tapes and No. 37's are in `data/clip-starts.json`, so no new puzzle uses them for those songs.
+- **Still to check:** at least 20 puzzles from No. 87 on have file tags that name a different song.
+- **How:** `data/clip-pool.json`, `data/clip-starts.json`, `data/game-schedule-lock.json`; `APPROVED` in `scripts/check-game-schedule.js` (empty it after this push).
+- Cache bumped to `hh-v6.0.11`; footer label bumped to v6.0.11 (Trouble at the Henhouse - Patch)
+
 ## v6.0.10
 **Trouble at the Henhouse - Patch** - December 19, 2026
 Umami now measures page speed and catches errors (jD approved the Umami Pro list, December 19, 2026).
